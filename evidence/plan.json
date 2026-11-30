@@ -1,0 +1,581 @@
+{
+ "plan": [
+  {
+   "archetype": "rendering",
+   "id": "c01-utils-rendering",
+   "partner": "termui",
+   "seam": "utils",
+   "tier": "standard"
+  },
+  {
+   "archetype": "type",
+   "id": "c02-termui-type",
+   "partner": "core.Parameter",
+   "seam": "termui",
+   "tier": "hard"
+  },
+  {
+   "archetype": "constraint",
+   "id": "c03-core-option-constraint",
+   "partner": "exceptions",
+   "seam": "core.Option",
+   "tier": "hard"
+  },
+  {
+   "archetype": "interaction",
+   "id": "c04-decorators-interaction",
+   "partner": "core.Option",
+   "seam": "decorators",
+   "tier": "standard"
+  },
+  {
+   "archetype": "source",
+   "id": "c05-types-source",
+   "partner": "formatting",
+   "seam": "types",
+   "tier": "hard"
+  },
+  {
+   "archetype": "introspection",
+   "id": "c06-formatting-introspection",
+   "partner": "decorators",
+   "seam": "formatting",
+   "tier": "standard"
+  },
+  {
+   "archetype": "composition",
+   "id": "c07-exceptions-composition",
+   "partner": "core.Context",
+   "seam": "exceptions",
+   "tier": "hard"
+  },
+  {
+   "archetype": "lifecycle",
+   "id": "c08-core-command-lifecycle",
+   "partner": "types",
+   "seam": "core.Command",
+   "tier": "hard"
+  },
+  {
+   "archetype": "rendering",
+   "id": "c09-core-context-rendering",
+   "partner": "utils",
+   "seam": "core.Context",
+   "tier": "standard"
+  },
+  {
+   "archetype": "constraint",
+   "id": "c10-core-group-constraint",
+   "partner": "exceptions",
+   "seam": "core.Group",
+   "tier": "hard"
+  },
+  {
+   "archetype": "interaction",
+   "id": "c11-core-interaction",
+   "partner": "termui",
+   "seam": "core",
+   "tier": "standard"
+  },
+  {
+   "archetype": "composition",
+   "id": "c12-core-parameter-composition",
+   "partner": "formatting",
+   "seam": "core.Parameter",
+   "tier": "hard"
+  },
+  {
+   "archetype": "source",
+   "id": "c13-termui-source",
+   "partner": "core.Group",
+   "seam": "termui",
+   "tier": "hard"
+  },
+  {
+   "archetype": "type",
+   "id": "c14-utils-type",
+   "partner": "core.Command",
+   "seam": "utils",
+   "tier": "standard"
+  },
+  {
+   "archetype": "introspection",
+   "id": "c15-types-introspection",
+   "partner": "core",
+   "seam": "types",
+   "tier": "hard"
+  },
+  {
+   "archetype": "lifecycle",
+   "id": "c16-decorators-lifecycle",
+   "partner": "types",
+   "seam": "decorators",
+   "tier": "standard"
+  },
+  {
+   "archetype": "source",
+   "id": "c17-formatting-source",
+   "partner": "core.Option",
+   "seam": "formatting",
+   "tier": "hard"
+  },
+  {
+   "archetype": "constraint",
+   "id": "c18-exceptions-constraint",
+   "partner": "core.Context",
+   "seam": "exceptions",
+   "tier": "hard"
+  },
+  {
+   "archetype": "type",
+   "id": "c19-core-command-type",
+   "partner": "utils",
+   "seam": "core.Command",
+   "tier": "standard"
+  },
+  {
+   "archetype": "introspection",
+   "id": "c20-core-group-introspection",
+   "partner": "decorators",
+   "seam": "core.Group",
+   "tier": "hard"
+  },
+  {
+   "archetype": "interaction",
+   "id": "c21-core-option-interaction",
+   "partner": "utils",
+   "seam": "core.Option",
+   "tier": "standard"
+  },
+  {
+   "archetype": "composition",
+   "id": "c22-core-context-composition",
+   "partner": "decorators",
+   "seam": "core.Context",
+   "tier": "hard"
+  },
+  {
+   "archetype": "rendering",
+   "id": "c23-core-parameter-rendering",
+   "partner": "formatting",
+   "seam": "core.Parameter",
+   "tier": "hard"
+  },
+  {
+   "archetype": "lifecycle",
+   "id": "c24-core-lifecycle",
+   "partner": "types",
+   "seam": "core",
+   "tier": "standard"
+  }
+ ],
+ "seams": [
+  {
+   "api": [
+    "Context.__init__(self, command: Command, parent: Context | None=None, info_name: str | None=None, obj: t.Any | None=None, auto_envvar_prefix: str | None=None, default_m",
+    "Context.protected_args(self)",
+    "Context.to_info_dict(self)",
+    "Context.scope(self, cleanup: bool=True)",
+    "Context.meta(self)",
+    "Context.make_formatter(self)",
+    "Context.with_resource(self, context_manager: AbstractContextManager[V])",
+    "Context.call_on_close(self, f: t.Callable[..., t.Any])",
+    "Context.close(self)",
+    "Context.command_path(self)",
+    "Context.find_root(self)",
+    "Context.find_object(self, object_type: type[V])",
+    "Context.ensure_object(self, object_type: type[V])",
+    "Context.lookup_default(self, name: str, call: t.Literal[True]=True)",
+    "Context.lookup_default(self, name: str, call: t.Literal[False]=...)",
+    "Context.lookup_default(self, name: str, call: bool=True)",
+    "Context.fail(self, message: str)",
+    "Context.abort(self)",
+    "Context.exit(self, code: int=0)",
+    "Context.get_usage(self)",
+    "Context.get_help(self)",
+    "Context.invoke(self, callback: t.Callable[..., V], /, *args: t.Any, **kwargs: t.Any)",
+    "Context.invoke(self, callback: Command, /, *args: t.Any, **kwargs: t.Any)",
+    "Context.invoke(self, callback: Command | t.Callable[..., V], /, *args: t.Any, **kwargs: t.Any)",
+    "Context.forward(self, cmd: Command, /, *args: t.Any, **kwargs: t.Any)",
+    "Context.set_parameter_source(self, name: str, source: ParameterSource)",
+    "Context.get_parameter_source(self, name: str)"
+   ],
+   "file": "src/click/core.py",
+   "id": "core.Context",
+   "lines": 745,
+   "methods": 27,
+   "symbols": [
+    "Context"
+   ],
+   "test_refs": 1562
+  },
+  {
+   "api": [
+    "Command.__init__(self, name: str | None, context_settings: cabc.MutableMapping[str, t.Any] | None=None, callback: t.Callable[..., t.Any] | None=None, params: list[Param",
+    "Command.to_info_dict(self, ctx: Context)",
+    "Command.get_usage(self, ctx: Context)",
+    "Command.get_params(self, ctx: Context)",
+    "Command.format_usage(self, ctx: Context, formatter: HelpFormatter)",
+    "Command.collect_usage_pieces(self, ctx: Context)",
+    "Command.get_help_option_names(self, ctx: Context)",
+    "Command.get_help_option(self, ctx: Context)",
+    "Command.make_parser(self, ctx: Context)",
+    "Command.get_help(self, ctx: Context)",
+    "Command.get_short_help_str(self, limit: int=45)",
+    "Command.format_help(self, ctx: Context, formatter: HelpFormatter)",
+    "Command.format_help_text(self, ctx: Context, formatter: HelpFormatter)",
+    "Command.format_options(self, ctx: Context, formatter: HelpFormatter)",
+    "Command.format_arguments(self, ctx: Context, formatter: HelpFormatter)",
+    "Command.format_epilog(self, ctx: Context, formatter: HelpFormatter)",
+    "Command.make_context(self, info_name: str | None, args: list[str], parent: Context | None=None, **extra: t.Any)",
+    "Command.parse_args(self, ctx: Context, args: list[str])",
+    "Command.invoke(self, ctx: Context)",
+    "Command.shell_complete(self, ctx: Context, incomplete: str)",
+    "Command.main(self, args: cabc.Sequence[str] | None=None, prog_name: str | None=None, complete_var: str | None=None, standalone_mode: t.Literal[True]=True, **extra: t.An",
+    "Command.main(self, args: cabc.Sequence[str] | None=None, prog_name: str | None=None, complete_var: str | None=None, standalone_mode: bool=..., **extra: t.Any)",
+    "Command.main(self, args: cabc.Sequence[str] | None=None, prog_name: str | None=None, complete_var: str | None=None, standalone_mode: bool=True, windows_expand_args: boo"
+   ],
+   "file": "src/click/core.py",
+   "id": "core.Command",
+   "lines": 694,
+   "methods": 23,
+   "symbols": [
+    "Command"
+   ],
+   "test_refs": 636
+  },
+  {
+   "api": [
+    "Group.__init__(self, name: str | None=None, commands: cabc.MutableMapping[str, Command] | cabc.Sequence[Command] | None=None, invoke_without_command: bool=False, no_a",
+    "Group.to_info_dict(self, ctx: Context)",
+    "Group.add_command(self, cmd: Command, name: str | None=None)",
+    "Group.command(self, __func: t.Callable[..., t.Any])",
+    "Group.command(self, *args: t.Any, **kwargs: t.Any)",
+    "Group.group(self, __func: t.Callable[..., t.Any])",
+    "Group.group(self, *args: t.Any, **kwargs: t.Any)",
+    "Group.result_callback(self, replace: bool=False)",
+    "Group.get_command(self, ctx: Context, cmd_name: str)",
+    "Group.list_commands(self, ctx: Context)",
+    "Group.collect_usage_pieces(self, ctx: Context)",
+    "Group.format_options(self, ctx: Context, formatter: HelpFormatter)",
+    "Group.format_commands(self, ctx: Context, formatter: HelpFormatter)",
+    "Group.parse_args(self, ctx: Context, args: list[str])",
+    "Group.invoke(self, ctx: Context)",
+    "Group.resolve_command(self, ctx: Context, args: list[str])",
+    "Group.shell_complete(self, ctx: Context, incomplete: str)"
+   ],
+   "file": "src/click/core.py",
+   "id": "core.Group",
+   "lines": 461,
+   "methods": 17,
+   "symbols": [
+    "Group"
+   ],
+   "test_refs": 965
+  },
+  {
+   "api": [
+    "Parameter.__init__(self, param_decls: cabc.Sequence[str] | None=None, type: types.ParamType[t.Any] | t.Any | None=None, required: bool=False, default: t.Any | t.Callable[",
+    "Parameter.to_info_dict(self)",
+    "Parameter.human_readable_name(self)",
+    "Parameter.make_metavar(self, ctx: Context)",
+    "Parameter.get_default(self, ctx: Context, call: t.Literal[True]=True)",
+    "Parameter.get_default(self, ctx: Context, call: bool=...)",
+    "Parameter.get_default(self, ctx: Context, call: bool=True)",
+    "Parameter.add_to_parser(self, parser: _OptionParser, ctx: Context)",
+    "Parameter.consume_value(self, ctx: Context, opts: cabc.Mapping[str, t.Any])",
+    "Parameter.type_cast_value(self, ctx: Context, value: t.Any)",
+    "Parameter.value_is_missing(self, value: t.Any)",
+    "Parameter.process_value(self, ctx: Context, value: t.Any)",
+    "Parameter.resolve_envvar_value(self, ctx: Context)",
+    "Parameter.value_from_envvar(self, ctx: Context)",
+    "Parameter.handle_parse_result(self, ctx: Context, opts: cabc.Mapping[str, t.Any], args: list[str])",
+    "Parameter.get_help_record(self, ctx: Context)",
+    "Parameter.get_usage_pieces(self, ctx: Context)",
+    "Parameter.get_error_hint(self, ctx: Context | None)",
+    "Parameter.shell_complete(self, ctx: Context, incomplete: str)"
+   ],
+   "file": "src/click/core.py",
+   "id": "core.Parameter",
+   "lines": 680,
+   "methods": 19,
+   "symbols": [
+    "Parameter"
+   ],
+   "test_refs": 53
+  },
+  {
+   "api": [
+    "Option.__init__(self, param_decls: cabc.Sequence[str] | None=None, show_default: bool | str | None=None, prompt: bool | str=False, confirmation_prompt: bool | str=Fals",
+    "Option.is_bool_flag(self)",
+    "Option.flag_activation_value(self)",
+    "Option.to_info_dict(self)",
+    "Option.get_default(self, ctx: Context, call: bool=True)",
+    "Option.get_error_hint(self, ctx: Context | None)",
+    "Option.add_to_parser(self, parser: _OptionParser, ctx: Context)",
+    "Option.get_help_spec(self, ctx: Context)",
+    "Option.get_help_record(self, ctx: Context)",
+    "Option.get_help_extra(self, ctx: Context)",
+    "Option.prompt_for_value(self, ctx: Context)",
+    "Option.resolve_envvar_value(self, ctx: Context)",
+    "Option.value_from_envvar(self, ctx: Context)",
+    "Option.consume_value(self, ctx: Context, opts: cabc.Mapping[str, Parameter])",
+    "Option.process_value(self, ctx: Context, value: t.Any)"
+   ],
+   "file": "src/click/core.py",
+   "id": "core.Option",
+   "lines": 805,
+   "methods": 15,
+   "symbols": [
+    "Option"
+   ],
+   "test_refs": 155
+  },
+  {
+   "api": [
+    "CommandCollection.__init__(self, name: str | None=None, sources: list[Group] | None=None, **kwargs: t.Any)",
+    "CommandCollection.add_source(self, group: Group)",
+    "CommandCollection.get_command(self, ctx: Context, cmd_name: str)",
+    "CommandCollection.list_commands(self, ctx: Context)",
+    "Argument.__init__(self, param_decls: cabc.Sequence[str], required: bool | None=None, help: str | None=None, **attrs: t.Any)",
+    "Argument.human_readable_name(self)",
+    "Argument.make_metavar(self, ctx: Context)",
+    "Argument.get_usage_pieces(self, ctx: Context)",
+    "Argument.get_help_record(self, ctx: Context)",
+    "Argument.get_error_hint(self, ctx: Context | None)",
+    "Argument.add_to_parser(self, parser: _OptionParser, ctx: Context)"
+   ],
+   "file": "src/click/core.py",
+   "id": "core",
+   "lines": 197,
+   "methods": 11,
+   "symbols": [
+    "ParameterSource",
+    "CommandCollection",
+    "Argument"
+   ],
+   "test_refs": 68
+  },
+  {
+   "api": [
+    "pass_context(f: t.Callable[te.Concatenate[Context, P], R])",
+    "pass_obj(f: t.Callable[te.Concatenate[T, P], R])",
+    "make_pass_decorator(object_type: type[T], ensure: bool=False)",
+    "command(name: _AnyCallable)",
+    "command(name: str | None, cls: type[CmdType], **attrs: t.Any)",
+    "command(name: None=None, *, cls: type[CmdType], **attrs: t.Any)",
+    "command(name: str | None=..., cls: None=None, **attrs: t.Any)",
+    "command(name: str | _AnyCallable | None=None, cls: type[CmdType] | None=None, **attrs: t.Any)",
+    "group(name: _AnyCallable)",
+    "group(name: str | None, cls: type[GrpType], **attrs: t.Any)",
+    "group(name: None=None, *, cls: type[GrpType], **attrs: t.Any)",
+    "group(name: str | None=..., cls: None=None, **attrs: t.Any)",
+    "group(name: str | _AnyCallable | None=None, cls: type[GrpType] | None=None, **attrs: t.Any)",
+    "argument(*param_decls: str, cls: type[Argument] | None=None, **attrs: t.Any)",
+    "option(*param_decls: str, cls: type[Option] | None=None, **attrs: t.Any)",
+    "confirmation_option(*param_decls: str, **kwargs: t.Any)",
+    "password_option(*param_decls: str, **kwargs: t.Any)",
+    "version_option(version: str | None=None, *param_decls: str, package_name: str | None=None, prog_name: str | None=None, message: str | None=None, **kwargs: t.Any",
+    "custom_version_option(callback: t.Callable[[Context], str], *param_decls: str, **kwargs: t.Any)",
+    "help_option(*param_decls: str, **kwargs: t.Any)"
+   ],
+   "file": "src/click/decorators.py",
+   "id": "decorators",
+   "lines": 493,
+   "methods": 20,
+   "symbols": [
+    "pass_context",
+    "pass_obj",
+    "make_pass_decorator",
+    "command",
+    "group",
+    "argument",
+    "option",
+    "confirmation_option",
+    "password_option",
+    "version_option",
+    "custom_version_option",
+    "help_option"
+   ],
+   "test_refs": 1132
+  },
+  {
+   "api": [
+    "ClickException.__init__(self, message: str)",
+    "ClickException.format_message(self)",
+    "ClickException.show(self, file: t.IO[t.Any] | None=None)",
+    "UsageError.__init__(self, message: str, ctx: Context | None=None)",
+    "UsageError.show(self, file: t.IO[t.Any] | None=None)",
+    "BadParameter.__init__(self, message: str, ctx: Context | None=None, param: Parameter | None=None, param_hint: cabc.Sequence[str] | str | None=None)",
+    "BadParameter.format_message(self)",
+    "MissingParameter.__init__(self, message: str | None=None, ctx: Context | None=None, param: Parameter | None=None, param_hint: cabc.Sequence[str] | str | None=None, param_type: s",
+    "MissingParameter.format_message(self)",
+    "NoSuchOption.__init__(self, option_name: str, message: str | None=None, possibilities: cabc.Iterable[str] | None=None, ctx: Context | None=None)",
+    "NoSuchOption.format_message(self)",
+    "NoSuchCommand.__init__(self, command_name: str, message: str | None=None, possibilities: cabc.Iterable[str] | None=None, ctx: Context | None=None)",
+    "NoSuchCommand.format_message(self)",
+    "BadOptionUsage.__init__(self, option_name: str, message: str, ctx: Context | None=None)",
+    "FileError.__init__(self, filename: str, hint: str | None=None)",
+    "FileError.format_message(self)"
+   ],
+   "file": "src/click/exceptions.py",
+   "id": "exceptions",
+   "lines": 301,
+   "methods": 16,
+   "symbols": [
+    "ClickException",
+    "UsageError",
+    "BadParameter",
+    "MissingParameter",
+    "NoSuchOption",
+    "NoSuchCommand",
+    "BadOptionUsage",
+    "BadArgumentUsage",
+    "FileError",
+    "Abort"
+   ],
+   "test_refs": 50
+  },
+  {
+   "api": [
+    "wrap_text(text: str, width: int=78, initial_indent: str='', subsequent_indent: str='', preserve_paragraphs: bool=False)",
+    "HelpFormatter.__init__(self, indent_increment: int=2, width: int | None=None, max_width: int | None=None)",
+    "HelpFormatter.write(self, string: str)",
+    "HelpFormatter.indent(self)",
+    "HelpFormatter.dedent(self)",
+    "HelpFormatter.write_usage(self, prog: str, args: str='', prefix: str | None=None)",
+    "HelpFormatter.write_heading(self, heading: str)",
+    "HelpFormatter.write_paragraph(self)",
+    "HelpFormatter.write_text(self, text: str)",
+    "HelpFormatter.write_dl(self, rows: cabc.Iterable[tuple[str, str]], col_max: int=30, col_spacing: int=2)",
+    "HelpFormatter.section(self, name: str)",
+    "HelpFormatter.indentation(self)",
+    "HelpFormatter.getvalue(self)"
+   ],
+   "file": "src/click/formatting.py",
+   "id": "formatting",
+   "lines": 267,
+   "methods": 13,
+   "symbols": [
+    "wrap_text",
+    "HelpFormatter"
+   ],
+   "test_refs": 107
+  },
+  {
+   "api": [
+    "prompt(text: str, default: str | None=None, hide_input: bool=False, confirmation_prompt: bool | str=False, type: None=None, value_proc: None=None, prompt_suffix",
+    "prompt(text: str, default: V | str | None=None, hide_input: bool=False, confirmation_prompt: bool | str=False, type: ParamType[V, str] | type[V] | None=None, va",
+    "confirm(text: str, default: bool | None=False, abort: bool=False, prompt_suffix: str=': ', show_default: bool=True, err: bool=False)",
+    "get_pager_file(color: bool | None=None)",
+    "echo_via_pager(text_or_generator: cabc.Iterable[str] | t.Callable[[], cabc.Iterable[str]] | str, color: bool | None=None)",
+    "progressbar(*, length: int, label: str | None=None, hidden: bool=False, show_eta: bool=True, show_percent: bool | None=None, show_pos: bool=False, fill_char: st",
+    "progressbar(iterable: cabc.Iterable[V] | None=None, length: int | None=None, label: str | None=None, hidden: bool=False, show_eta: bool=True, show_percent: bool",
+    "clear()",
+    "style(text: t.Any, fg: int | tuple[int, int, int] | str | None=None, bg: int | tuple[int, int, int] | str | None=None, bold: bool | None=None, dim: bool | None=",
+    "unstyle(text: str)",
+    "secho(message: t.Any | None=None, file: t.IO[t.AnyStr] | None=None, nl: bool=True, err: bool=False, color: bool | None=None, **styles: t.Any)",
+    "edit(text: bytes | bytearray, editor: str | None=None, env: cabc.Mapping[str, str] | None=None, require_save: bool=False, extension: str='.txt')",
+    "edit(text: str, editor: str | None=None, env: cabc.Mapping[str, str] | None=None, require_save: bool=True, extension: str='.txt')",
+    "edit(text: None=None, editor: str | None=None, env: cabc.Mapping[str, str] | None=None, require_save: bool=True, extension: str='.txt', filename: str | os.PathL",
+    "edit(text: str | bytes | bytearray | None=None, editor: str | None=None, env: cabc.Mapping[str, str] | None=None, require_save: bool=True, extension: str='.txt'",
+    "launch(url: str, wait: bool=False, locate: bool=False)",
+    "getchar(echo: bool=False)",
+    "pause(info: str | None=None, err: bool=False)"
+   ],
+   "file": "src/click/termui.py",
+   "id": "termui",
+   "lines": 806,
+   "methods": 18,
+   "symbols": [
+    "prompt",
+    "confirm",
+    "get_pager_file",
+    "echo_via_pager",
+    "progressbar",
+    "clear",
+    "style",
+    "unstyle",
+    "secho",
+    "edit",
+    "launch",
+    "getchar",
+    "pause"
+   ],
+   "test_refs": 279
+  },
+  {
+   "api": [
+    "ParamType.to_info_dict(self)",
+    "ParamType.get_metavar(self, param: Parameter, ctx: Context)",
+    "ParamType.get_missing_message(self, param: Parameter, ctx: Context | None)",
+    "ParamType.convert(self, value: _InputT_contra, param: Parameter | None, ctx: Context | None)",
+    "ParamType.split_envvar_value(self, rv: str)",
+    "ParamType.fail(self, message: str, param: Parameter | None=None, ctx: Context | None=None)",
+    "ParamType.shell_complete(self, ctx: Context, param: Parameter, incomplete: str)",
+    "Choice.__init__(self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool=True)",
+    "Choice.to_info_dict(self)",
+    "Choice.normalize_choice(self, choice: object, ctx: Context | None)",
+    "Choice.get_metavar(self, param: Parameter, ctx: Context)",
+    "Choice.get_missing_message(self, param: Parameter, ctx: Context | None)",
+    "Choice.convert(self, value: t.Any, param: Parameter | None, ctx: Context | None)",
+    "Choice.get_invalid_choice_message(self, value: t.Any, ctx: Context | None)",
+    "Choice.shell_complete(self, ctx: Context, param: Parameter, incomplete: str)",
+    "DateTime.__init__(self, formats: cabc.Sequence[str] | None=None)",
+    "DateTime.to_info_dict(self)",
+    "DateTime.get_metavar(self, param: Parameter, ctx: Context)",
+    "DateTime.convert(self, value: t.Any, param: Parameter | None, ctx: Context | None)",
+    "FloatRange.__init__(self, min: float | None=None, max: float | None=None, min_open: bool=False, max_open: bool=False, clamp: bool=False)",
+    "File.__init__(self, mode: str='r', encoding: str | None=None, errors: str | None='strict', lazy: bool | None=None, atomic: bool=False)",
+    "File.to_info_dict(self)",
+    "File.resolve_lazy_flag(self, value: str | os.PathLike[str])",
+    "File.convert(self, value: str | os.PathLike[str] | t.IO[t.Any], param: Parameter | None, ctx: Context | None)",
+    "File.shell_complete(self, ctx: Context, param: Parameter, incomplete: str)",
+    "Path.__init__(self, exists: bool=False, file_okay: bool=True, dir_okay: bool=True, writable: bool=False, readable: bool=True, resolve_path: bool=False, allow_dash: b",
+    "Path.to_info_dict(self)",
+    "Path.coerce_path_result(self, value: str | os.PathLike[str])",
+    "Path.convert(self, value: str | os.PathLike[str], param: Parameter | None, ctx: Context | None)",
+    "Path.shell_complete(self, ctx: Context, param: Parameter, incomplete: str)",
+    "Tuple.__init__(self, types: cabc.Sequence[type[t.Any] | ParamType[t.Any]])",
+    "Tuple.to_info_dict(self)",
+    "Tuple.name(self)",
+    "Tuple.arity(self)",
+    "Tuple.convert(self, value: t.Any, param: Parameter | None, ctx: Context | None)"
+   ],
+   "file": "src/click/types.py",
+   "id": "types",
+   "lines": 854,
+   "methods": 35,
+   "symbols": [
+    "ParamType",
+    "Choice",
+    "DateTime",
+    "IntRange",
+    "FloatRange",
+    "File",
+    "Path",
+    "Tuple"
+   ],
+   "test_refs": 429
+  },
+  {
+   "api": [
+    "echo(message: object=None, file: t.IO[t.Any] | None=None, nl: bool=True, err: bool=False, color: bool | None=None)",
+    "open_file(filename: str | os.PathLike[str], mode: str='r', encoding: str | None=None, errors: str | None='strict', lazy: bool=False, atomic: bool=False)",
+    "format_filename(filename: str | bytes | os.PathLike[str] | os.PathLike[bytes], shorten: bool=False)",
+    "get_app_dir(app_name: str, roaming: bool=True, force_posix: bool=False)"
+   ],
+   "file": "src/click/utils.py",
+   "id": "utils",
+   "lines": 229,
+   "methods": 4,
+   "symbols": [
+    "echo",
+    "open_file",
+    "format_filename",
+    "get_app_dir"
+   ],
+   "test_refs": 346
+  }
+ ]
+}

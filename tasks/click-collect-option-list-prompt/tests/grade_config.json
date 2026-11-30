@@ -1,0 +1,6 @@
+{
+ "package_dir": "src/click",
+ "test_dir": "tests",
+ "feature_timeout": 300,
+ "regression_timeout": 600
+}

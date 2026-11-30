@@ -95,3 +95,12 @@ def test_replay_never_calls_a_model(tmp_path):
 @pytest.mark.parametrize("msg", ["Claude usage limit reached", "extra usage required", "Your credit balance is too low"])
 def test_billing_messages_stop_the_run(msg):
     assert LIMIT.search(msg)
+
+
+def test_new_parameters_are_recognised(tmp_path):
+    from taskwright.factory import parameters, signature_params
+    (tmp_path / "m.py").write_text("class C:\n    def __init__(self, a): ...\n\ndef echo(message, nl=True): ...\n")
+    p = parameters(tmp_path)
+    assert p["C"] == {"self", "a"} and p["echo"] == {"message", "nl"}
+    assert signature_params("echo(message: object = None, nl: bool = True, line_prefix: str | None = None) -> None") - p["echo"] == {"line_prefix"}
+    assert signature_params("Option(..., requires=None)") == set()

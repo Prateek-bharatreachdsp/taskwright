@@ -10,7 +10,7 @@ from .gates import harbor
 from .llm import LIMIT
 from .validate import keep_log, slim, tasks_in
 
-DEFAULT_MODELS = ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"]
+DEFAULT_MODELS = ["claude-haiku-5-5", "claude-sonnet-5-5"]
 
 
 def main(cfg: Config, names: list[str] | None, models: list[str] | None, attempts: int) -> int:

@@ -88,6 +88,7 @@ task_license = "MIT"
 language = "{repo['language']}"
 test_runner = "{repo['test_runner']}"
 category = "feature-development"
+difficulty = "{meta['tier']}"
 feature_tests = {meta['n_f2p']}
 regression_tests = {meta['n_p2p']}
 

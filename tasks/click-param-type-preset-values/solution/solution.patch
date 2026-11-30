@@ -1,0 +1,275 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..a8c94d5 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -171,6 +171,12 @@ def iter_params_for_processing(
+     return sorted(declaration_order, key=sort_key)
+ 
+ 
++_PRESET_UNSUPPORTED_MESSAGE = (
++    "A type preset cannot be used with multiple, nargs other than 1, flags or"
++    " counters."
++)
++
++
+ class ParameterSource(enum.IntEnum):
+     """This is an :class:`~enum.IntEnum` that indicates the source of a
+     parameter's value.
+@@ -208,6 +214,8 @@ class ParameterSource(enum.IntEnum):
+     """Used a default provided by :attr:`Context.default_map`."""
+     DEFAULT = enum.auto()
+     """Used the default specified by the parameter."""
++    TYPE_PRESET = enum.auto()
++    """Used the preset supplied by the parameter's type."""
+ 
+ 
+ class Context:
+@@ -2561,6 +2569,10 @@ class Parameter(ABC):
+                 value = default_value
+                 source = ParameterSource.DEFAULT
+ 
++        if value is UNSET and self.type.preset is not None:
++            value = self.type.preset
++            source = ParameterSource.TYPE_PRESET
++
+         return value, source
+ 
+     def type_cast_value(self, ctx: Context, value: t.Any) -> t.Any:
+@@ -2784,6 +2796,7 @@ class Parameter(ABC):
+ 
+         with augment_usage_errors(ctx, param=self):
+             value, source = self.consume_value(ctx, opts)
++            consumed_unset = value is UNSET
+ 
+             # Record the source before processing so eager callbacks and type
+             # conversion can inspect it. Restored after arbitration if this
+@@ -2833,6 +2846,13 @@ class Parameter(ABC):
+             or more_explicit
+             or (same_source and not auto_would_downgrade_explicit)
+         )
++        if (
++            is_winner
++            and not slot_empty
++            and consumed_unset
++            and existing_source == ParameterSource.TYPE_PRESET
++        ):
++            is_winner = False
+ 
+         if is_winner:
+             if self.expose_value:
+@@ -3033,6 +3053,13 @@ class Option(Parameter):
+             is_flag, flag_value
+         )
+ 
++        # A type preset cannot be combined with multi-value, flag or count options.
++        # Checked against the type stored by ``Parameter.__init__``.
++        if self.type.preset is not None and (
++            self.multiple or self.nargs != 1 or self.is_flag or count
++        ):
++            raise TypeError(_PRESET_UNSUPPORTED_MESSAGE)
++
+         # Phase 3: type inference. Override the type set by :meth:`Parameter.__init__`
+         # when this option is a flag or a count.
+         self.type = self._pick_type(type, flag_value, count, self.is_flag)
+@@ -3450,6 +3477,9 @@ class Option(Parameter):
+         finally:
+             ctx.resilient_parsing = resilient
+ 
++        if default_value is UNSET and self.type.preset is not None:
++            default_value = self.type.preset
++
+         show_default = False
+         show_default_is_str = False
+ 
+@@ -3535,6 +3565,9 @@ class Option(Parameter):
+ 
+         # If show_default is given, provide this to `prompt` as well,
+         # otherwise we use `prompt`'s default behavior
++        if default is UNSET and self.type.preset is not None:
++            default = self.type.preset
++
+         prompt_kwargs: t.Any = {}
+         if self.show_default is not None:
+             prompt_kwargs["show_default"] = self.show_default
+@@ -3717,19 +3750,29 @@ class Argument(Parameter):
+         help: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
++        if "multiple" in attrs:
++            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
++
++        has_preset = types.convert_type(attrs.get("type")).preset is not None
++
++        arg_nargs = attrs.get("nargs")
++        if has_preset and arg_nargs is not None and arg_nargs != 1:
++            raise TypeError(_PRESET_UNSUPPORTED_MESSAGE)
++
+         # Auto-detect the requirement status of the argument if not explicitly set.
+         if required is None:
+             # The argument gets automatically required if it has no explicit default
+             # value set and is setup to match at least one value.
+             if attrs.get("default", UNSET) is UNSET:
+-                required = attrs.get("nargs", 1) > 0
++                # A type preset supplies a value, so the argument is optional.
++                if has_preset:
++                    required = False
++                else:
++                    required = attrs.get("nargs", 1) > 0
+             # If the argument has a default value, it is not required.
+             else:
+                 required = False
+ 
+-        if "multiple" in attrs:
+-            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+-
+         super().__init__(param_decls, required=required, help=help, **attrs)
+ 
+     @property
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..e1cc8a8 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -105,6 +105,24 @@ class ParamType(t.Generic[_ValueT_co, _InputT_contra], abc.ABC):
+     #: Windows).
+     envvar_list_splitter: t.ClassVar[str | None] = None
+ 
++    #: a value supplied by the type itself when no other source gives one.
++    #: ``None`` means no preset. It has the lowest precedence, below the
++    #: parameter's own default.
++    preset: t.Any = None
++
++    def _set_preset(self, preset: t.Any) -> None:
++        """Convert ``preset`` with this type and store it as :attr:`preset`.
++
++        :raises ValueError: If the preset is not a valid value.
++        """
++        if preset is None:
++            return
++
++        try:
++            self.preset = self.convert(preset, None, None)
++        except BadParameter as e:
++            raise ValueError(f"Invalid preset: {e.message}") from e
++
+     if sys.version_info < (3, 13):
+         # ``_InputT_contra`` carries its ``Any`` default only for type
+         # checkers: ``TypeVar(default=...)`` (PEP 696) is unavailable at
+@@ -332,11 +350,13 @@ if t.TYPE_CHECKING:
+     class ChoiceInfoDict(ParamTypeInfoDict, t.Generic[_ValueT_co]):
+         choices: tuple[_ValueT_co, ...]
+         case_sensitive: bool
++        preset: t.NotRequired[_ValueT_co]
+ else:
+ 
+     class ChoiceInfoDict(ParamTypeInfoDict):
+         choices: tuple[t.Any, ...]
+         case_sensitive: bool
++        preset: t.NotRequired[t.Any]
+ 
+ 
+ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+@@ -373,18 +393,27 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+     case_sensitive: bool
+ 
+     def __init__(
+-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
++        self,
++        choices: cabc.Iterable[_ValueT_co],
++        case_sensitive: bool = True,
++        preset: t.Any = None,
+     ) -> None:
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
++        self._set_preset(preset)
+ 
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+-        return {
++        info_dict: ChoiceInfoDict[_ValueT_co] = {
+             "choices": self.choices,
+             "case_sensitive": self.case_sensitive,
+             **super().to_info_dict(),
+         }
+ 
++        if self.preset is not None:
++            info_dict["preset"] = self.preset
++
++        return info_dict
++
+     def _normalized_mapping(
+         self, ctx: Context | None = None
+     ) -> cabc.Mapping[_ValueT_co, str]:
+@@ -619,6 +648,7 @@ if t.TYPE_CHECKING:
+         min_open: bool
+         max_open: bool
+         clamp: bool
++        preset: t.NotRequired[_FloatValueT_co]
+ else:
+ 
+     class NumberRangeInfoDict(ParamTypeInfoDict):
+@@ -627,6 +657,7 @@ else:
+         min_open: bool
+         max_open: bool
+         clamp: bool
++        preset: t.NotRequired[t.Any]
+ 
+ 
+ class _NumberRangeBase(
+@@ -654,7 +685,7 @@ class _NumberRangeBase(
+         self.clamp = clamp
+ 
+     def to_info_dict(self) -> NumberRangeInfoDict[_FloatValueT_co]:
+-        return {
++        info_dict: NumberRangeInfoDict[_FloatValueT_co] = {
+             "min": self.min,
+             "max": self.max,
+             "min_open": self.min_open,
+@@ -663,6 +694,11 @@ class _NumberRangeBase(
+             **super().to_info_dict(),
+         }
+ 
++        if self.preset is not None:
++            info_dict["preset"] = self.preset
++
++        return info_dict
++
+     def convert(
+         self, value: _ValueT_contra, param: Parameter | None, ctx: Context | None
+     ) -> _FloatValueT_co:
+@@ -758,6 +794,20 @@ class IntRange(_NumberRangeBase[int, int], IntParamType):
+ 
+     name = "integer range"
+ 
++    def __init__(
++        self,
++        min: int | None = None,
++        max: int | None = None,
++        min_open: bool = False,
++        max_open: bool = False,
++        clamp: bool = False,
++        preset: t.Any = None,
++    ) -> None:
++        super().__init__(
++            min=min, max=max, min_open=min_open, max_open=max_open, clamp=clamp
++        )
++        self._set_preset(preset)
++
+     def _clamp(self, bound: int, dir: t.Literal[1, -1], open: bool) -> int:
+         if not open:
+             return bound
+@@ -798,6 +848,7 @@ class FloatRange(_NumberRangeBase[float, float], FloatParamType):
+         min_open: bool = False,
+         max_open: bool = False,
+         clamp: bool = False,
++        preset: t.Any = None,
+     ) -> None:
+         super().__init__(
+             min=min, max=max, min_open=min_open, max_open=max_open, clamp=clamp
+@@ -806,6 +857,8 @@ class FloatRange(_NumberRangeBase[float, float], FloatParamType):
+         if (min_open or max_open) and clamp:
+             raise TypeError("Clamping is not supported for open bounds.")
+ 
++        self._set_preset(preset)
++
+     def _clamp(self, bound: float, dir: t.Literal[1, -1], open: bool) -> float:
+         if not open:
+             return bound

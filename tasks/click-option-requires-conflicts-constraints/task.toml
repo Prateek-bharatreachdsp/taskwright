@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+# Only the package source leaves the agent's sandbox. Grading happens in a fresh one.
+artifacts = [{ source = "/app/src/click", destination = "src/click", exclude = ["__pycache__"] }]
+
+[task]
+name = "taskwright/click-option-requires-conflicts-constraints"
+description = "Add requires/conflicts_with constraints between options"
+keywords = ["feature", "python", "click", "constraint"]
+
+[metadata]
+repository = "pallets/click"
+repository_url = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_tag = "8.5.1"
+repository_license = "BSD-3-Clause"
+task_license = "MIT"
+language = "python"
+test_runner = "pytest"
+category = "feature-development"
+difficulty = "hard"
+feature_tests = 76
+regression_tests = 2441
+
+[metadata.taskwright]
+version = "0.1.0"
+subsystem = "core.Option"
+archetype = "constraint"
+rules = 14
+solution_sha256 = "80c7e8afc2461b0fd8597bbdabe7433853537b9a71afb5ac9901d1d96e3dd93d"
+
+[agent]
+user = "agent"
+timeout_sec = 2700.0
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 1200.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 10240

@@ -1,0 +1,334 @@
+{
+ "cell": {
+  "archetype": "rendering",
+  "id": "c01-utils-rendering",
+  "partner": "termui",
+  "seam": "utils",
+  "tier": "standard"
+ },
+ "events": [
+  {
+   "rules": 12,
+   "stage": "design",
+   "title": "Add a line_prefix option to echo, secho and echo_via_pager"
+  },
+  {
+   "blocking": 0,
+   "issues": [
+    {
+     "problem": "The stripping condition is wrong for this commit. echo calls should_strip_ansi(file, resolve_color_default(color)). With color=False it strips even on a terminal. With color=None it follows the context's color setting first and the terminal check second. With color=True it never strips. The 'not a terminal and color is not True' wording does not match that logic.",
+     "rule": "R7",
+     "severity": "minor",
+     "suggestion": "Replace the parenthetical with: 'When echo would strip ANSI codes under its existing rule (should_strip_ansi(file, resolve_color_default(color)) is true, e.g. color=False, or color=None on a non-terminal), escape codes inside line_prefix are removed together with those in the message. When that rule says not to strip (e.g. color=True), they are kept exactly.'"
+    },
+    {
+     "problem": "The order of checks is only partly defined. R5 says the check runs before stream lookup. The R6 bytes check has no position relative to the 'no stream attached' early return (`file is None`, then `return`) in echo. In secho, R5 has no position relative to style(), which can raise on bad style arguments. R6 does not say whether b'' with nl=False counts as a bytes message.",
+     "rule": "R5/R6",
+     "severity": "minor",
+     "suggestion": "Add: 'Validation order in echo is: R5, then R6 (any bytes/bytearray message, including empty, with a non-empty line_prefix raises TypeError), then stream lookup. secho validates line_prefix (R5) before calling style(), and R6 applies to bytes messages in secho because they reach echo unstyled.'"
+    },
+    {
+     "problem": "The spec says empty chunks write nothing. The current code writes and flushes every chunk, including empty ones. It does not say how the prefix is split across pager.write calls, or whether the per-write flush is kept. A hidden test that records writes or flushes on a fake pager could disagree with an implementation on this.",
+     "rule": "R10",
+     "severity": "minor",
+     "suggestion": "Add: 'Only the concatenation of everything written to the pager file is specified. The number and boundaries of write() calls are unspecified. The pager is still flushed after writes so generators stream, and the prefix is written only when the first character of its line is about to be written, not ahead of time.'"
+    }
+   ],
+   "minor": 3,
+   "round": 1,
+   "stage": "critic"
+  },
+  {
+   "broken": 0,
+   "round": 0,
+   "stage": "regression",
+   "tests": [],
+   "tree": "ref"
+  },
+  {
+   "functions": 49,
+   "stage": "tests"
+  },
+  {
+   "failing": 0,
+   "round": 1,
+   "stage": "reconcile",
+   "tree": "ref"
+  },
+  {
+   "passed": 53,
+   "stage": "blind",
+   "total": 53
+  },
+  {
+   "failing": 0,
+   "round": 1,
+   "stage": "reconcile",
+   "tree": "blind"
+  },
+  {
+   "failing": 0,
+   "round": 1,
+   "stage": "reconcile",
+   "tree": "ref"
+  },
+  {
+   "killed": 57,
+   "round": 0,
+   "run": 64,
+   "score": 0.8906,
+   "stage": "mutation"
+  },
+  {
+   "added": 6,
+   "decisions": {
+    "equivalent": 0,
+    "test": 7,
+    "unspecified": 0
+   },
+   "dropped": {},
+   "label": "mutants1",
+   "stage": "strengthen"
+  },
+  {
+   "killed": 64,
+   "round": 1,
+   "run": 64,
+   "score": 1.0,
+   "stage": "mutation"
+  },
+  {
+   "killed": 12,
+   "stage": "sabotage",
+   "variants": 12
+  },
+  {
+   "broken": 0,
+   "round": 0,
+   "stage": "regression",
+   "tests": [],
+   "tree": "ref"
+  },
+  {
+   "runs": 10,
+   "stage": "repeat",
+   "tests": [],
+   "unstable": 0
+  },
+  {
+   "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+   "passing": 0,
+   "stage": "novelty",
+   "tests": [],
+   "upstream": "main"
+  },
+  {
+   "f2p": 53,
+   "guards": 6,
+   "rules": 12,
+   "stage": "accepted"
+  },
+  {
+   "stage": "emitted",
+   "task": "click-echo-line-prefix",
+   "tree": "3050b5bcba5430009bf4e23d98a0da3927686115a3ff7bd03a22f0a159bcd476"
+  }
+ ],
+ "reason": "",
+ "replay_drift": [],
+ "slug": "echo-line-prefix",
+ "stats": {
+  "blind_final": {
+   "passed": 53,
+   "total": 53
+  },
+  "blind_first_try": {
+   "passed": 53,
+   "total": 53
+  },
+  "f2p": 53,
+  "guards": 6,
+  "mutation": {
+   "generated": 64,
+   "killed": 64,
+   "killed_by_feature": 64,
+   "killed_by_regression": 0,
+   "run": 64,
+   "score": 1.0,
+   "survivors": [],
+   "survivors_equivalent_or_unspecified": 0,
+   "survivors_open": 0
+  },
+  "patch_added": 48,
+  "patch_files": [
+   "src/click/termui.py",
+   "src/click/utils.py"
+  ],
+  "rules": 12,
+  "sabotage": {
+   "detail": [
+    {
+     "by": "feature",
+     "description": "Off-by-one: the prefix is also inserted after the final newline of T (the newline is not excluded from the replace), so a trailing newline gets a dangling prefix line.",
+     "id": "S1",
+     "killed": true,
+     "rule": "R1",
+     "rules_hit": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      9
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "With nl=False and a message ending in newline, a prefix is written after that final newline.",
+     "id": "S2",
+     "killed": true,
+     "rule": "R2",
+     "rules_hit": [
+      2
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Empty message with nl=True: the output is just \"\\n\" and the prefix branch is skipped, so no prefix is written.",
+     "id": "S3",
+     "killed": true,
+     "rule": "R3",
+     "rules_hit": [
+      3
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Empty-string line_prefix is treated as set, so echo(b\"raw\", line_prefix=\"\") raises instead of behaving as today.",
+     "id": "S4",
+     "killed": true,
+     "rule": "R4",
+     "rules_hit": [
+      4
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Type check only rejects bytes; other non-str values such as int slip through and fail later with a different error message.",
+     "id": "S5",
+     "killed": true,
+     "rule": "R5",
+     "rules_hit": [
+      5
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Missed corner: bytearray messages are not rejected when a prefix is set, so they reach string concatenation and fail with an unrelated error.",
+     "id": "S6",
+     "killed": true,
+     "rule": "R6",
+     "rules_hit": [
+      6
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Forgotten interaction with colour override: with color=True the prefix is dropped entirely instead of being kept with its escape codes.",
+     "id": "S7",
+     "killed": true,
+     "rule": "R7",
+     "rules_hit": [
+      7,
+      8
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Wrong precedence: the prefix is placed inside the style() call, so it is styled and sits after the opening escape code.",
+     "id": "S8",
+     "killed": true,
+     "rule": "R8",
+     "rules_hit": [
+      8,
+      9
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Wrong stream: err=True without an explicit file writes to stdout instead of stderr.",
+     "id": "S9",
+     "killed": true,
+     "rule": "R9",
+     "rules_hit": [
+      9
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Line state is reset for every chunk, so a line split across generator chunks gets two prefixes.",
+     "id": "S10",
+     "killed": true,
+     "rule": "R10",
+     "rules_hit": [
+      10,
+      12
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "The always-appended final newline is never prefixed, so text ending in newline does not produce the extra prefixed empty line.",
+     "id": "S11",
+     "killed": true,
+     "rule": "R11",
+     "rules_hit": [
+      10,
+      11
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "The pager is opened with color forced on, so ANSI codes in the prefix are kept even when color resolves to off.",
+     "id": "S12",
+     "killed": true,
+     "rule": "R12",
+     "rules_hit": [
+      12
+     ],
+     "triage": null
+    }
+   ],
+   "killed": 12,
+   "variants": 12
+  },
+  "test_functions": 55,
+  "tests_per_rule": {
+   "R1": 6,
+   "R10": 5,
+   "R11": 3,
+   "R12": 2,
+   "R2": 3,
+   "R3": 4,
+   "R4": 3,
+   "R5": 8,
+   "R6": 5,
+   "R7": 3,
+   "R8": 3,
+   "R9": 4
+  }
+ },
+ "status": "accepted",
+ "title": "Add a line_prefix option to echo, secho and echo_via_pager"
+}

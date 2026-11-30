@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+# Only the package source leaves the agent's sandbox. Grading happens in a fresh one.
+artifacts = [{ source = "/app/src/click", destination = "src/click", exclude = ["__pycache__"] }]
+
+[task]
+name = "taskwright/click-param-type-preset-values"
+description = "Add a lowest-precedence preset value to Choice, IntRange and FloatRange"
+keywords = ["feature", "python", "click", "source"]
+
+[metadata]
+repository = "pallets/click"
+repository_url = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_tag = "8.5.1"
+repository_license = "BSD-3-Clause"
+task_license = "MIT"
+language = "python"
+test_runner = "pytest"
+category = "feature-development"
+difficulty = "hard"
+feature_tests = 82
+regression_tests = 2446
+
+[metadata.taskwright]
+version = "0.1.0"
+subsystem = "types"
+archetype = "source"
+rules = 16
+solution_sha256 = "2aec79cb968cba7b88bfb77d6737ae6b8ba3c42f9d5ec8ad181bf4f9221b03d7"
+
+[agent]
+user = "agent"
+timeout_sec = 2700.0
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 1200.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 10240

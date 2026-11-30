@@ -41,6 +41,8 @@ main = "08b803cf32ceb2ae6a772c62d5da42757a897d44"
 [plan]
 seed = 20261130
 tasks = 5
+# Difficulty of consecutive slots, repeated as needed.
+tiers = ["standard", "hard", "hard", "standard", "hard"]
 # Generic feature archetypes. Nothing here is specific to click.
 archetypes = [
   { id = "constraint", text = "a declarative rule that relates two or more inputs or components and is checked automatically" },
@@ -54,17 +56,28 @@ archetypes = [
 ]
 
 [models]
+# Opus only where judgement pays off most (one or two calls per task).
 designer = "claude-opus-5-5"
-implementer = "claude-opus-5-5"
-adjudicator = "claude-opus-5-5"
 critic = "claude-sonnet-5-5"
+implementer = "claude-sonnet-5-5"
 tester = "claude-sonnet-5-5"
-blind = "claude-sonnet-5-5"
-saboteur = "claude-sonnet-5-5"
+adjudicator = "claude-sonnet-5-5"
+blind = "claude-haiku-5-5"
+saboteur = "claude-haiku-5-5"
+
+[effort]
+designer = "medium"
+critic = "medium"
+implementer = "medium"
+tester = "medium"
+adjudicator = "low"
+blind = "medium"
+saboteur = "low"
 
 [budget]
-calls = 300
-agent_runs = 45
+# Hard caps, enforced in code before every call.
+calls = 120
+agent_runs = 10
 
 [gates]
 baseline_runs = 10
@@ -73,6 +86,6 @@ min_rules = 8
 min_tests_per_rule = 1
 min_mutation_score = 0.85
 max_critic_rounds = 2
-max_reconcile_rounds = 3
-max_strengthen_rounds = 2
-max_mutants = 160
+max_reconcile_rounds = 2
+max_strengthen_rounds = 1
+max_mutants = 120

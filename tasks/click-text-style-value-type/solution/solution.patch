@@ -1,0 +1,516 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..7de703b 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -64,6 +64,8 @@ from .types import IntRange as IntRange
+ from .types import ParamType as ParamType
+ from .types import Path as Path
+ from .types import STRING as STRING
++from .types import TextStyle as TextStyle
++from .types import TextStyleParamType as TextStyleParamType
+ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..8dec358 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -3420,6 +3420,35 @@ class Option(Parameter):
+ 
+         return self.get_help_spec(ctx), help
+ 
++    def _canonical_style_default(self, ctx: Context, default: t.Any) -> str | None:
++        """Return the canonical help text for the default of an option
++        using :class:`~click.TextStyleParamType`, or ``None`` if the
++        default should be rendered the usual way.
++        """
++        if (
++            not isinstance(self.type, types.TextStyleParamType)
++            or self.is_flag
++            or self.count
++            or self.nargs != 1
++        ):
++            return None
++
++        is_sequence = isinstance(default, (list, tuple))
++
++        try:
++            if not self.multiple and not is_sequence:
++                canonical = str(self.type.convert(default, self, ctx))
++                return canonical if canonical else '""'
++
++            if self.multiple and is_sequence:
++                return ", ".join(
++                    str(self.type.convert(item, self, ctx)) for item in default
++                )
++        except Exception:
++            return None
++
++        return None
++
+     def get_help_extra(self, ctx: Context) -> types.OptionHelpExtra:
+         extra: types.OptionHelpExtra = {}
+ 
+@@ -3466,6 +3495,12 @@ class Option(Parameter):
+         ):
+             if show_default_is_str:
+                 default_string = f"({self.show_default})"
++            elif inspect.isfunction(default_value):
++                default_string = _("(dynamic)")
++            elif (
++                canonical := self._canonical_style_default(ctx, default_value)
++            ) is not None:
++                default_string = canonical
+             elif isinstance(default_value, (list, tuple)):
+                 default_string = ", ".join(str(d) for d in default_value)
+             elif isinstance(default_value, enum.Enum):
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..cf91391 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -21,6 +21,8 @@ from .globals import resolve_color_default
+ from .types import Choice
+ from .types import convert_type
+ from .types import ParamType
++from .types import TextStyle
++from .types import TextStyleParamType
+ from .utils import _LazyFile
+ from .utils import echo
+ 
+@@ -121,7 +123,17 @@ def _build_prompt(
+         if isinstance(show_default, str):
+             default_preview = f" [({show_default})]"
+         elif default is not None:
+-            default_preview = f" [{_format_default(default)}]"
++            preview: object = _format_default(default)
++
++            if isinstance(type, TextStyleParamType) and isinstance(
++                default, (str, TextStyle)
++            ):
++                try:
++                    preview = str(type.convert(default, None, None))
++                except Exception:
++                    pass
++
++            default_preview = f" [{preview}]"
+     return f"{prompt}{default_preview}{suffix}"
+ 
+ 
+@@ -651,6 +663,7 @@ def style(
+     reverse: bool | None = None,
+     strikethrough: bool | None = None,
+     reset: bool = True,
++    text_style: TextStyle | str | None = None,
+ ) -> str:
+     """Styles a text with ANSI styles and returns the new string.  By
+     default the styling is self contained which means that at the end
+@@ -712,6 +725,12 @@ def style(
+     :param reset: by default a reset-all code is added at the end of the
+                   string which means that styles do not carry over.  This
+                   can be disabled to compose styles.
++    :param text_style: a :class:`TextStyle` or style spec string used as
++        a base. Explicit color and attribute arguments that are not
++        ``None`` override its fields.
++
++    .. versionchanged:: 8.6
++        Added the ``text_style`` parameter.
+ 
+     .. versionchanged:: 8.5.0
+         All invalid color values raise :exc:`ValueError`. 256-color index
+@@ -732,6 +751,29 @@ def style(
+ 
+     .. versionadded:: 2.0
+     """
++    if text_style is not None:
++        if isinstance(text_style, str):
++            text_style = TextStyle.parse(text_style)
++        elif not isinstance(text_style, TextStyle):
++            raise TypeError(
++                _("text_style must be a TextStyle, a string or None, not {type}.").format(
++                    type=type(text_style).__name__
++                )
++            )
++
++        fg = text_style.fg if fg is None else fg
++        bg = text_style.bg if bg is None else bg
++        bold = text_style.bold if bold is None else bold
++        dim = text_style.dim if dim is None else dim
++        underline = text_style.underline if underline is None else underline
++        overline = text_style.overline if overline is None else overline
++        italic = text_style.italic if italic is None else italic
++        blink = text_style.blink if blink is None else blink
++        reverse = text_style.reverse if reverse is None else reverse
++        strikethrough = (
++            text_style.strikethrough if strikethrough is None else strikethrough
++        )
++
+     if not isinstance(text, str):
+         text = str(text)
+ 
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..36b2898 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1308,6 +1308,362 @@ class Tuple(CompositeParamType[tuple[t.Any, ...]]):
+         )
+ 
+ 
++_STYLE_COLOR_NAMES: t.Final = frozenset(
++    {
++        "black",
++        "red",
++        "green",
++        "yellow",
++        "blue",
++        "magenta",
++        "cyan",
++        "white",
++        "reset",
++        "bright_black",
++        "bright_red",
++        "bright_green",
++        "bright_yellow",
++        "bright_blue",
++        "bright_magenta",
++        "bright_cyan",
++        "bright_white",
++    }
++)
++_STYLE_COLOR_FIELDS: t.Final = ("fg", "bg")
++_STYLE_ATTR_FIELDS: t.Final = (
++    "bold",
++    "dim",
++    "underline",
++    "overline",
++    "italic",
++    "blink",
++    "reverse",
++    "strikethrough",
++)
++_STYLE_FIELDS: t.Final = _STYLE_COLOR_FIELDS + _STYLE_ATTR_FIELDS
++_HEX_DIGITS: t.Final = frozenset("0123456789abcdefABCDEF")
++
++
++def _normalize_style_color(value: t.Any) -> str | int | tuple[int, int, int]:
++    """Validate a color and return it as a plain ``str``, ``int`` or
++    tuple of three plain ``int``. Raises :exc:`ValueError` otherwise.
++    """
++
++    def as_int(v: t.Any) -> int | None:
++        if isinstance(v, int) and not isinstance(v, bool):
++            number = int.__int__(v)
++            if 0 <= number <= 255:
++                return number
++        return None
++
++    if isinstance(value, str):
++        name = str.__str__(value)
++        if name in _STYLE_COLOR_NAMES:
++            return name
++    elif isinstance(value, (tuple, list)):
++        if len(value) == 3:
++            parts = [as_int(v) for v in value]
++            if all(p is not None for p in parts):
++                return t.cast("tuple[int, int, int]", tuple(parts))
++    else:
++        number = as_int(value)
++        if number is not None:
++            return number
++
++    raise ValueError(_("Unknown color {value!r}").format(value=value))
++
++
++def _parse_style_color(text: str) -> str | int | tuple[int, int, int] | None:
++    """Parse the color part of a style token, or return ``None`` if it
++    is not valid.
++    """
++    lowered = text.lower()
++
++    if lowered in _STYLE_COLOR_NAMES:
++        return lowered
++
++    if text.isascii() and text.isdigit():
++        digits = text.lstrip("0")
++
++        if len(digits) <= 3 and int(digits or "0") <= 255:
++            return int(digits or "0")
++
++        return None
++
++    if len(text) == 7 and text[0] == "#" and all(c in _HEX_DIGITS for c in text[1:]):
++        return (int(text[1:3], 16), int(text[3:5], 16), int(text[5:7], 16))
++
++    return None
++
++
++class TextStyle:
++    """An immutable value holding the arguments accepted by
++    :func:`click.style`. A field that is ``None`` is not set.
++
++    A style can be parsed from a compact spec with :meth:`parse`, such as
++    ``"fg:red bg:#0a0b0c bold no-italic"``, and ``str(style)`` returns
++    the canonical spec, which parses back to an equal style.
++
++    :param fg: foreground color, a name, 0-255 or an RGB tuple.
++    :param bg: background color, same values as ``fg``.
++    :param bold: enable or disable bold.
++    :param dim: enable or disable dim.
++    :param underline: enable or disable underline.
++    :param overline: enable or disable overline.
++    :param italic: enable or disable italic.
++    :param blink: enable or disable blinking.
++    :param reverse: enable or disable reverse video.
++    :param strikethrough: enable or disable strikethrough.
++
++    .. versionadded:: 8.6
++    """
++
++    __slots__ = _STYLE_FIELDS
++
++    fg: str | int | tuple[int, int, int] | None
++    bg: str | int | tuple[int, int, int] | None
++    bold: bool | None
++    dim: bool | None
++    underline: bool | None
++    overline: bool | None
++    italic: bool | None
++    blink: bool | None
++    reverse: bool | None
++    strikethrough: bool | None
++
++    def __init__(
++        self,
++        *,
++        fg: int | tuple[int, int, int] | str | None = None,
++        bg: int | tuple[int, int, int] | str | None = None,
++        bold: bool | None = None,
++        dim: bool | None = None,
++        underline: bool | None = None,
++        overline: bool | None = None,
++        italic: bool | None = None,
++        blink: bool | None = None,
++        reverse: bool | None = None,
++        strikethrough: bool | None = None,
++    ) -> None:
++        values = {
++            "fg": fg,
++            "bg": bg,
++            "bold": bold,
++            "dim": dim,
++            "underline": underline,
++            "overline": overline,
++            "italic": italic,
++            "blink": blink,
++            "reverse": reverse,
++            "strikethrough": strikethrough,
++        }
++
++        for name, value in values.items():
++            if name in _STYLE_COLOR_FIELDS:
++                if value is not None:
++                    value = _normalize_style_color(value)
++            elif value is not None and value is not True and value is not False:
++                raise TypeError(
++                    _("{name} must be True, False or None, got {value!r}.").format(
++                        name=name, value=value
++                    )
++                )
++
++            object.__setattr__(self, name, value)
++
++    def __setattr__(self, name: str, value: t.Any) -> t.NoReturn:
++        raise AttributeError(_("TextStyle is immutable."))
++
++    def __delattr__(self, name: str) -> t.NoReturn:
++        raise AttributeError(_("TextStyle is immutable."))
++
++    def _astuple(self) -> tuple[t.Any, ...]:
++        return tuple(getattr(self, name) for name in _STYLE_FIELDS)
++
++    def __eq__(self, other: object) -> bool:
++        if not isinstance(other, TextStyle):
++            return NotImplemented
++
++        return self._astuple() == other._astuple()
++
++    def __hash__(self) -> int:
++        return hash(self._astuple())
++
++    def __copy__(self) -> TextStyle:
++        return self
++
++    def __deepcopy__(self, memo: t.Any) -> TextStyle:
++        return self
++
++    def __str__(self) -> str:
++        tokens: list[str] = []
++
++        for name in _STYLE_COLOR_FIELDS:
++            color = getattr(self, name)
++
++            if color is None:
++                continue
++
++            if isinstance(color, tuple):
++                color = "#{:02x}{:02x}{:02x}".format(*color)
++
++            tokens.append(f"{name}:{color}")
++
++        for name in _STYLE_ATTR_FIELDS:
++            flag = getattr(self, name)
++
++            if flag is None:
++                continue
++
++            tokens.append(name if flag else f"no-{name}")
++
++        return " ".join(tokens)
++
++    def __repr__(self) -> str:
++        return f"TextStyle({str(self)!r})"
++
++    @classmethod
++    def parse(cls, value: str) -> TextStyle:
++        """Parse a whitespace-separated style spec such as
++        ``"fg:red bg:#0a0b0c bold no-italic"``.
++
++        :raises ValueError: if a token is unknown or invalid, or sets a
++            field more than once.
++        """
++        fields: dict[str, t.Any] = {}
++
++        for token in value.split():
++            lowered = token.lower()
++            name: str
++            result: t.Any
++
++            if lowered in _STYLE_ATTR_FIELDS:
++                name, result = lowered, True
++            elif lowered.startswith("no-") and lowered[3:] in _STYLE_ATTR_FIELDS:
++                name, result = lowered[3:], False
++            elif lowered[:3] in ("fg:", "bg:"):
++                name = lowered[:2]
++                text = token[3:]
++                result = _parse_style_color(text)
++
++                if result is None:
++                    raise ValueError(
++                        _("Unknown color {value!r}.").format(value=text)
++                    )
++            else:
++                raise ValueError(
++                    _("Unknown style token {token!r}.").format(token=token)
++                )
++
++            if name in fields:
++                raise ValueError(
++                    _("Style field {name!r} is set more than once.").format(name=name)
++                )
++
++            fields[name] = result
++
++        return cls(**fields)
++
++    def merge(self, other: TextStyle) -> TextStyle:
++        """Return a new style with each field taken from ``other`` if it
++        is set there, otherwise from this style.
++        """
++        values = self.to_kwargs()
++        values.update(other.to_kwargs())
++        return TextStyle(**values)
++
++    def to_kwargs(self) -> dict[str, t.Any]:
++        """Return a new dict of the fields that are set, suitable for
++        ``click.style(**kwargs)``.
++        """
++        return {
++            name: getattr(self, name)
++            for name in _STYLE_FIELDS
++            if getattr(self, name) is not None
++        }
++
++    def apply(self, text: t.Any, reset: bool = True) -> str:
++        """Style ``text``, the same as ``click.style(text,
++        text_style=self, reset=reset)``.
++        """
++        from .termui import style
++
++        return style(text, reset=reset, text_style=self)
++
++
++class TextStyleInfoDict(ParamTypeInfoDict):
++    base: str
++
++
++class TextStyleParamType(ParamType[TextStyle, str]):
++    """Converts a style spec, or a :class:`TextStyle`, to a
++    :class:`TextStyle` layered on top of ``base``.
++
++    :param base: style that every converted value is merged onto. A
++        string is parsed immediately.
++
++    .. versionadded:: 8.6
++    """
++
++    name = "style"
++
++    def __init__(self, base: TextStyle | str | None = None) -> None:
++        if base is None:
++            base = TextStyle()
++        elif isinstance(base, str):
++            base = TextStyle.parse(base)
++        elif not isinstance(base, TextStyle):
++            raise TypeError(
++                _("base must be a TextStyle, a string or None, not {type}.").format(
++                    type=type(base).__name__
++                )
++            )
++
++        self.base: TextStyle = base
++
++    def to_info_dict(self) -> TextStyleInfoDict:  # type: ignore[override]
++        info = super().to_info_dict()
++        return {**info, "base": str(self.base)}
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> TextStyle:
++        if isinstance(value, TextStyle):
++            return self.base.merge(value)
++
++        if isinstance(value, str):
++            try:
++                parsed = TextStyle.parse(value)
++            except ValueError as e:
++                self.fail(
++                    _("{value!r} is not a valid style: {message}").format(
++                        value=value, message=e
++                    ),
++                    param,
++                    ctx,
++                )
++
++            return self.base.merge(parsed)
++
++        self.fail(
++            _("{value!r} is not a valid style: expected a string or TextStyle.").format(
++                value=value
++            ),
++            param,
++            ctx,
++        )
++
++    def split_envvar_value(self, rv: str) -> cabc.Sequence[str]:
++        """Split on commas, stripping each piece and dropping empty
++        ones.
++        """
++        pieces = ((rv or "").split(","))
++        return [p.strip() for p in pieces if p.strip()]
++
++    def __repr__(self) -> str:
++        return f"TextStyleParamType({str(self.base)!r})"
++
++
+ def _guess_type(
+     ty: type[t.Any] | ParamType[t.Any] | None,
+     default: t.Any | None,

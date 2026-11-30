@@ -45,6 +45,35 @@ def identifiers(root: Path) -> set[str]:
     return out
 
 
+def parameters(root: Path) -> dict[str, set[str]]:
+    """Parameter names of every function and class (through __init__), by simple name."""
+    out: dict[str, set[str]] = {}
+
+    def args(fn) -> set[str]:
+        a = fn.args
+        return {x.arg for x in [*a.posonlyargs, *a.args, *a.kwonlyargs]}
+
+    for p in root.rglob("*.py"):
+        for n in ast.walk(ast.parse(p.read_text())):
+            if isinstance(n, ast.FunctionDef):
+                out.setdefault(n.name, set()).update(args(n))
+            elif isinstance(n, ast.ClassDef):
+                for m in n.body:
+                    if isinstance(m, ast.FunctionDef) and m.name == "__init__":
+                        out.setdefault(n.name, set()).update(args(m))
+    return out
+
+
+def signature_params(sig: str) -> set[str]:
+    """Parameter names in a signature written by the designer, e.g. "f(a, b: int = 1)"."""
+    inner = sig[sig.find("(") + 1: sig.rfind(")")] if "(" in sig else ""
+    try:
+        fn = ast.parse(f"def _({inner}): ...").body[0]
+    except SyntaxError:
+        return set()
+    return {x.arg for x in [*fn.args.posonlyargs, *fn.args.args, *fn.args.kwonlyargs]}
+
+
 class Context:
     """Facts shared by every candidate."""
 
@@ -56,6 +85,8 @@ class Context:
         self.upstream = {name: repo.checkout(cfg, self.work / f"upstream-{name}", sha_)
                          for name, sha_ in cfg.upstream["pins"].items()}
         self.base_names = identifiers(self.base / cfg.repo["src"])
+        self.base_params = parameters(self.base / cfg.repo["src"])
+        self.upstream_params = [parameters(p / cfg.repo["src"]) for p in self.upstream.values()]
         self.upstream_names = set().union(*(identifiers(p / cfg.repo["src"]) for p in self.upstream.values()))
         self.baseline = baseline(cfg, self.base)
         self.seams = survey.survey(cfg, self.base)
@@ -155,7 +186,8 @@ class Candidate:
             "design", **self.common, seam=seam.id, file=seam.file, symbols=", ".join(seam.symbols[:12]),
             archetype=arch, partner=partner.id, partner_symbols=", ".join(partner.symbols[:8]),
             taken="\n".join(f"- {t}" for t in taken) or "(none yet)",
-            forbidden=", ".join(new_up[:200]) or "(none)"), cwd=self.ctx.base, schema=schemas.SPEC)
+            forbidden=", ".join(new_up[:200]) or "(none)")
+            + (prompt("hard") if self.cell.tier == "hard" else ""), cwd=self.ctx.base, schema=schemas.SPEC)
         self.spec = resp.data
         if not self.spec.get("feasible"):
             raise Reject(f"designer found no sensible feature for this slot: {self.spec.get('reason', '')[:300]}")
@@ -184,19 +216,30 @@ class Candidate:
 
     def static_issues(self) -> list[dict]:
         out = []
+        changed: set[str] = set()
 
         def issue(rule, problem, suggestion):
             out.append({"rule": rule, "severity": "blocking", "problem": problem, "suggestion": suggestion})
 
         for api in self.spec["public_api"]:
             name = api["name"].split("(")[0].split(".")[-1].strip()
-            if api["name"].endswith("__init__") or name.startswith("__"):
+            if name.startswith("__"):
+                name = api["name"].split("(")[0].split(".")[-2].strip() if "." in api["name"] else name
+            if name in self.ctx.base_params:  # an existing callable may only gain new parameters
+                new = signature_params(api["signature"]) - self.ctx.base_params[name]
+                clash = sorted(n for n in new for up in self.ctx.upstream_params if n in up.get(name, set()))
+                if clash:
+                    issue("public_api", f"`{name}` already has {', '.join(clash)} upstream", "use a different name")
+                elif not new and name not in changed:
+                    changed.add(name)
                 continue
             where = [w for w, names in (("the starting commit", self.ctx.base_names),
                                         ("upstream main", self.ctx.upstream_names)) if name in names]
             if where:
                 issue("public_api", f"the name `{name}` already occurs in {' and '.join(where)}",
                       "introduce a name that is not used anywhere in the source")
+        if len(changed) == len(self.spec["public_api"]):
+            issue("public_api", "nothing in the public interface is new", "add a new name or a new parameter")
         ids = [r["id"] for r in self.spec["rules"]]
         if ids != [f"R{i + 1}" for i in range(len(ids))] or len(ids) > 16:
             issue("rules", "rule ids must be R1, R2, ... in order, at most 16", "renumber the rules")
@@ -233,6 +276,7 @@ class Candidate:
         self.reconcile("ref")
         self.mutate()
         self.sabotage()
+        self.close_gaps()
         self.finish()
 
     def confine(self, tree: str) -> None:
@@ -244,7 +288,13 @@ class Candidate:
 
     def check_test_file(self) -> None:
         if not self.test_path.exists():
-            raise Reject("test author did not create the test file")
+            # Models sometimes save the right file in the wrong folder. Move it; never edit it.
+            found = sorted(p for p in (self.dir / "tests").rglob(self.test_name) if ".git" not in p.parts)
+            if len(found) != 1:
+                raise Reject("test author did not create the test file")
+            self.log("tests", relocated=str(found[0].relative_to(self.dir / "tests")))
+            self.test_path.parent.mkdir(parents=True, exist_ok=True)
+            found[0].rename(self.test_path)
         text = self.test_text
         repo.reset(self.dir / "tests")
         self.test_path.write_text(text)
@@ -403,6 +453,7 @@ class Candidate:
         for s in res["survivors"]:
             s["triage"] = decided.get(s["id"] + s["new"], {"decision": "untriaged", "reason": ""})
         excused = sum(s["triage"]["decision"] in ("equivalent", "unspecified") for s in res["survivors"])
+        self.mutants, self.decided = res, decided
         self.stats["mutation"] = {
             "generated": res["generated"], "run": res["run"], "killed": res["killed"], "score": res["score"],
             "killed_by_feature": res["killed_by_feature"], "killed_by_regression": res["killed_by_regression"],
@@ -475,6 +526,7 @@ class Candidate:
             with ThreadPoolExecutor(sandbox.workers()) as ex:
                 list(ex.map(one, variants))
 
+        self.variants, self.grade_variants = variants, grade_all
         grade_all()
         self.log("sabotage", variants=len(variants), killed=sum(v["killed"] for v in variants))
         alive = [v for v in variants if not v["killed"]]
@@ -491,6 +543,54 @@ class Candidate:
             "detail": [{k: v.get(k) for k in ("id", "rule", "description", "killed", "by", "rules_hit", "triage")}
                        for v in variants]}
         self.save()
+
+    def close_gaps(self) -> None:
+        """One last look at every broken implementation the tests still accept."""
+        settled = ("equivalent", "unspecified")
+        open_m = [s for s in self.mutants["survivors"] if s["triage"]["decision"] not in settled]
+        open_v = [v for v in self.variants
+                  if not v["killed"] and (v.get("triage") or {}).get("decision") not in settled]
+        if not open_m and not open_v:
+            return
+        items = []
+        for n, s in enumerate(open_m, 1):
+            lines = (self.dir / "ref" / s["file"]).read_text().splitlines()
+            a = max(0, s["line"] - 12)
+            ctx = "\n".join(f"{j + 1:5d} {x}" for j, x in list(enumerate(lines))[a: s["line"] + 8])
+            items.append(f"### M{n}\n{s['file']} line {s['line']}: replace `{s['old'][:200]}` with "
+                         f"`{s['new'][:200] or '(nothing)'}`\n```python\n{ctx}\n```")
+        for v in open_v:
+            items.append(f"### {v['id']}\nViolates {v['rule']}: {v['description']}\nIn {v['file']} replace\n"
+                         f"```python\n{v['search']}\n```\nwith\n```python\n{v['replace']}\n```")
+        head = ("You have looked at these before and said a test could catch them, but every current test still passes "
+                "with the change applied. Either the added test does not reach the changed line with a value for which "
+                "it matters, or the change cannot be observed (for example the line is unreachable, the value is always "
+                "passed explicitly, or the library fills in the same information elsewhere). Trace the path again and "
+                "either write a test that really fails, or decide \"equivalent\" or \"unspecified\" and say exactly why.\n\n")
+        dec = self.strengthen("closing", head + "\n\n".join(items))
+        patch = self.patch()
+        res = mutation.run(self.cfg, self.dir / "ref", patch, self.tests_dir(), self.cfg.gates["max_mutants"])
+        for n, s in enumerate(open_m, 1):
+            if f"M{n}" in dec:
+                self.decided[s["id"] + s["new"]] = dec[f"M{n}"]
+        for s in res["survivors"]:
+            s["triage"] = self.decided.get(s["id"] + s["new"], {"decision": "untriaged", "reason": ""})
+        excused = sum(s["triage"]["decision"] in settled for s in res["survivors"])
+        self.stats["mutation"].update(
+            killed=res["killed"], score=res["score"], killed_by_feature=res["killed_by_feature"],
+            killed_by_regression=res["killed_by_regression"], survivors_equivalent_or_unspecified=excused,
+            survivors_open=len(res["survivors"]) - excused,
+            survivors=[{k: s[k] for k in ("id", "old", "new", "triage")} for s in res["survivors"]])
+        if self.variants:
+            self.grade_variants()
+            for v in open_v:
+                v["triage"] = dec.get(v["id"]) or v.get("triage")
+            self.stats["sabotage"].update(
+                killed=sum(v["killed"] for v in self.variants),
+                detail=[{k: v.get(k) for k in ("id", "rule", "description", "killed", "by", "rules_hit", "triage")}
+                        for v in self.variants])
+        self.log("closing", killed=res["killed"], run=res["run"], open=len(res["survivors"]) - excused,
+                 saboteurs_killed=self.stats["sabotage"]["killed"], saboteurs=len(self.variants))
 
     # ---- 4. final gates and emission ------------------------------------------------------
 
@@ -549,7 +649,7 @@ class Candidate:
     def emit(self, root: Path) -> Path:
         patch = self.patch()
         meta = {"task_id": self.task_id, "version": __version__, "subsystem": self.cell.seam,
-                "archetype": self.cell.archetype, "solution_sha256": sha(patch)}
+                "archetype": self.cell.archetype, "tier": self.cell.tier, "solution_sha256": sha(patch)}
         return package.emit(self.cfg, root / self.task_id, self.spec, patch, {self.test_name: self.test_text},
                             self.f2p, self.p2p, meta)
 

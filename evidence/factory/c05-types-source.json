@@ -1,0 +1,509 @@
+{
+ "cell": {
+  "archetype": "source",
+  "id": "c05-types-source",
+  "partner": "formatting",
+  "seam": "types",
+  "tier": "hard"
+ },
+ "events": [
+  {
+   "rules": 14,
+   "stage": "design",
+   "title": "Add a lowest-precedence preset value to Choice, IntRange and FloatRange"
+  },
+  {
+   "blocking": 5,
+   "issues": [
+    {
+     "problem": "the name `IntRange` already occurs in the starting commit and upstream main",
+     "rule": "public_api",
+     "severity": "blocking",
+     "suggestion": "introduce a name that is not used anywhere in the source"
+    },
+    {
+     "problem": "Option.__init__ replaces the user's type via _pick_type() for flags and counters (core.py:3038). `count=True` swaps in an IntRange(min=0), and some flag configurations replace the type too. A check that reads the final `self.type` would not see a Choice or IntRange preset passed with `count=True`. Such an option would silently drop the preset instead of raising. The doc also does not say what happens when other constructor errors apply at the same time. Argument already raises its own TypeError for `multiple`, and Option._validate raises other errors.",
+     "rule": "R8",
+     "severity": "blocking",
+     "suggestion": "Add: \"The check inspects the type the caller passed (after convert_type, before Option._pick_type replaces it) and runs before Option._validate. Argument's existing `multiple` TypeError is raised first. Otherwise the R8 TypeError is raised before any other validation error. `is_flag` means the final resolved `self.is_flag`, including auto-inferred flags.\""
+    },
+    {
+     "problem": "The doc never says where the preset step lives or how it interacts with Context.invoke. `Parameter.get_default` must not return the preset (Compatibility section), but `Context.invoke` (core.py:895) fills missing kwargs from `param.get_default(ctx)`. `ctx.invoke(other_cmd)` would therefore pass None for a preset type, while a normal CLI run gives the preset. One engineer could add the preset to the invoke path and another could leave it out.",
+     "rule": "R2",
+     "severity": "blocking",
+     "suggestion": "Add: \"The preset step is implemented in Parameter.consume_value, after the default step, and only when value is UNSET and `self.type.preset is not None`. Context.invoke is unchanged. Params filled by ctx.invoke still use get_default and get None, not the preset.\""
+    },
+    {
+     "problem": "R9 says that apart from Enum members, everything else shows `str(value)`. The existing default-formatting code has more branches. An empty string shows as `\"\"`, and list/tuple values are joined with \", \". An empty `default_string` is dropped. For a Choice with `preset=''`, str() would omit the default, while the existing rules show `\"\"`. \"No default of its own\" is also unclear for `default=None`. R3 says None blocks the preset, so help must not show the preset in that case.",
+     "rule": "R9",
+     "severity": "blocking",
+     "suggestion": "Replace the formatting sentence with: \"The preset is formatted by the same branches as the existing default (Enum -> .name, '' -> '\\\"\\\"', otherwise str()). It is used only when `self.get_default(ctx, call=False) is UNSET`, so an explicit `default=None` or a default_map entry (even None) suppresses it.\""
+    },
+    {
+     "problem": "The doc leaves the prompt behaviour partly open. (a) With `prompt_required=False` and `required` unset, Option.consume_value does not prompt. The doc does not say whether the preset is used with source TYPE_PRESET, which is what the code gives. (b) `prompt_for_value` calls get_default, which returns UNSET and never the preset. The doc does not say the preset replaces it only when that result is UNSET. (c) An explicit `default=None` blocks the preset (R3), so the prompt default should be None. (d) How an Enum-valued preset is rendered in the prompt is not defined. `click.prompt` would show `str(member)`, which differs from R9's `.name`.",
+     "rule": "R6",
+     "severity": "blocking",
+     "suggestion": "Add: \"If `prompt_required=False` and the option is not required, no prompt occurs and the value is the preset with source TYPE_PRESET. prompt_for_value uses the preset as the prompt default only when get_default(ctx) is UNSET; `default=None` gives no prompt default. The prompt shows the preset as `str(preset)` and is not special-cased for Enums. A string `show_default` is passed to prompt() as it is today.\""
+    },
+    {
+     "problem": "Argument computes `required` in `__init__` from `attrs.get('default')` and `attrs.get('nargs')` before the type is converted. The doc does not say how the preset is detected there. `type` may be a ParamType instance, a Python type, or absent. The doc also does not say what happens for `nargs=-1` or `nargs=0` with a preset. R8 raises for those, but the required computation runs first.",
+     "rule": "R7",
+     "severity": "minor",
+     "suggestion": "Add: \"Argument.__init__ raises the R8 TypeError first, then sets required=False if required is None, default is unset and `convert_type(attrs.get('type')).preset is not None`.\""
+    },
+    {
+     "problem": "Feature-switch groups, where several options share one parameter name, arbitrate with `source < existing_source` and with `source == DEFAULT` (core.py:2822-2835). A TYPE_PRESET option competing with a DEFAULT option has no defined winner. TYPE_PRESET also isn't covered by the `auto_would_downgrade_explicit` logic.",
+     "rule": "R2",
+     "severity": "minor",
+     "suggestion": "Add: \"In shared-name arbitration TYPE_PRESET ranks below DEFAULT, so a DEFAULT value wins over a TYPE_PRESET value. Two TYPE_PRESET sources tie as same_source does today.\""
+    },
+    {
+     "problem": "Two details of the constructor conversion are open. First, the message is `'Invalid preset: ' + <conversion error message>`, but BadParameter has both `.message` and a `str()` form, and the doc doesn't name which. Second, conversions that raise something other than BadParameter are not covered. IntRange(preset=object()) raises TypeError from int(), and IntRange(preset=4.7) silently truncates to 4. Choice also converts with ctx=None, so a Context.token_normalize_func is not applied at construction.",
+     "rule": "R1",
+     "severity": "minor",
+     "suggestion": "Add: \"Only click.BadParameter is caught, and the ValueError uses `f'Invalid preset: {e.message}'` and is raised `from e`. Other exceptions propagate unchanged. Conversion at construction uses no Context, so token_normalize_func is ignored then and applied normally at invocation.\""
+    },
+    {
+     "problem": "The doc says 'preset' is included only when not None, but it does not say whether the stored value goes in unchanged. The stored value could be an Enum member or a clamped number. The ChoiceInfoDict/NumberRangeInfoDict TypedDicts and `ParamType.to_info_dict` for custom subclasses (which have `preset` as a class attribute) are not mentioned.",
+     "rule": "R14",
+     "severity": "minor",
+     "suggestion": "Add: \"Choice and the range types add `'preset': self.preset` (the stored converted object, not a string) only when it is not None. The base ParamType.to_info_dict and custom subclasses are unchanged and never emit 'preset'.\""
+    }
+   ],
+   "minor": 4,
+   "round": 1,
+   "stage": "critic"
+  },
+  {
+   "round": 1,
+   "rules": 16,
+   "stage": "revise",
+   "title": "Add a lowest-precedence preset value to Choice, IntRange and FloatRange"
+  },
+  {
+   "blocking": 2,
+   "issues": [
+    {
+     "problem": "R8 says errors raised inside `Parameter.__init__` still propagate before the preset TypeError. R7 says Argument raises the R8 TypeError before it computes `required`, which happens before `super().__init__()` runs. For Argument, R8 therefore fires before Parameter.__init__ errors (`_parse_decls` 'Name defined twice' or 'Argument is marked as exposed…', and the composite-type `nargs` ValueError). The two rules contradict. Tests for the ordering could go either way. R7 also does not say how to read `nargs` when it is None or absent.",
+     "rule": "R7/R8 (Argument ordering)",
+     "severity": "blocking",
+     "suggestion": "Reword R8 to: 'For Option, the check runs after `Parameter.__init__` returns, so errors raised inside Parameter.__init__ propagate first. For Argument, the check runs in `Argument.__init__` before `super().__init__()` is called, immediately after the existing `multiple` TypeError. It uses `convert_type(attrs.get(\"type\"))` and treats `nargs` as 1 when it is None or absent. Parameter.__init__ errors therefore come after it.'"
+    },
+    {
+     "problem": "Arbitration in `handle_parse_result` lets a parameter with a lower source number win. A shared-name parameter that resolves to UNSET (no default and no preset, source DEFAULT) has source DEFAULT, which is more explicit than TYPE_PRESET. It would win and overwrite the preset value with None. An example is `--level` with a preset and a second option `--lvl` with the same name and no default. The text says 'a DEFAULT … value always wins', which does not say whether an UNSET one counts. The DEFAULT-only guard (`auto_would_downgrade_explicit`) does not help here.",
+     "rule": "R16",
+     "severity": "blocking",
+     "suggestion": "Add to R16: 'Arbitration compares sources only. A same-name parameter that resolves to UNSET with source DEFAULT still beats a TYPE_PRESET value, because the enum order is the only rule. The result is None with source DEFAULT. (Or, if the intent is the opposite: a DEFAULT-source parameter whose value is UNSET never replaces a TYPE_PRESET value.)' Pick one and add a test example."
+    },
+    {
+     "problem": "R1 requires conversion 'after all other constructor attributes are set' and, for FloatRange, after the open-bound/clamp TypeError check. Today `FloatRange.__init__` calls `_NumberRangeBase.__init__` first and checks afterwards. If the base `__init__` converts, the preset is converted before the check. With open bounds and clamp, that would raise RuntimeError from `_clamp` instead of the TypeError. Subclasses of Choice or the range types that set their own attributes after `super().__init__()` would also convert too early. Neither case is specified.",
+     "rule": "R1",
+     "severity": "minor",
+     "suggestion": "Add: 'The conversion runs at the end of each public constructor (`Choice.__init__`, `IntRange`/`_NumberRangeBase.__init__`, and `FloatRange.__init__` after its TypeError check), not in a shared hook that runs before the FloatRange check. Behaviour for user subclasses that finish initialisation after calling `super().__init__()` is unspecified.'"
+    },
+    {
+     "problem": "The spec does not say that `preset` is also in the type dict reached through `Option.to_info_dict()['type']` for the range types. It also does not say whether `to_info_dict` must return the stored object itself or a copy, or what `Argument.to_info_dict()['type']` shows. Dict key order is not stated either.",
+     "rule": "R14",
+     "severity": "minor",
+     "suggestion": "Add: 'The `preset` key is added after the existing keys. The value is the same object as `self.preset`, not a copy. Equality of dicts is the only ordering guarantee.'"
+    },
+    {
+     "problem": "The prompt example uses `show_choices=False`. With the default `show_choices=True`, `prompt()` renders the choices before the default (`Level (low, high) [low]: `). R6 says the prompt shows the preset 'through `click.prompt`'s normal rendering', but it never says that choices still appear. A test written without `show_choices=False` could expect the wrong text.",
+     "rule": "R6",
+     "severity": "minor",
+     "suggestion": "Add: 'With the default `show_choices=True` the prompt text is `Level (low, high) [low]: `; the example uses `show_choices=False` only to keep the text short.'"
+    }
+   ],
+   "minor": 3,
+   "round": 2,
+   "stage": "critic"
+  },
+  {
+   "round": 2,
+   "rules": 16,
+   "stage": "revise",
+   "title": "Add a lowest-precedence preset value to Choice, IntRange and FloatRange"
+  },
+  {
+   "broken": 0,
+   "round": 0,
+   "stage": "regression",
+   "tests": [],
+   "tree": "ref"
+  },
+  {
+   "functions": 84,
+   "stage": "tests"
+  },
+  {
+   "failing": 3,
+   "implementation_wrong": 0,
+   "round": 1,
+   "spec_unclear": 0,
+   "stage": "reconcile",
+   "test_wrong": 3,
+   "tree": "ref",
+   "verdicts": [
+    {
+     "reason": "The document says the dict without a preset is exactly what it is today. In 8.5.1 Choice.to_info_dict returns the choices as a tuple, so the test's list is wrong.",
+     "test": "test_r00_choice_and_range_without_preset_info_dict",
+     "verdict": "test_wrong"
+    },
+    {
+     "reason": "R6 says a string show_default is passed to prompt() as it is today. Today that renders as \"[(custom)]\", and the document never says the brackets hold the bare string.",
+     "test": "test_r06_string_show_default",
+     "verdict": "test_wrong"
+    },
+    {
+     "reason": "The document says get_default is unchanged and never returns the preset. R6 also says get_default returns UNSET when there is no default, so UNSET is correct and None is not.",
+     "test": "test_r15_get_default_never_returns_preset",
+     "verdict": "test_wrong"
+    }
+   ]
+  },
+  {
+   "failing": 0,
+   "round": 2,
+   "stage": "reconcile",
+   "tree": "ref"
+  },
+  {
+   "passed": 92,
+   "stage": "blind",
+   "total": 92
+  },
+  {
+   "failing": 0,
+   "round": 1,
+   "stage": "reconcile",
+   "tree": "blind"
+  },
+  {
+   "failing": 0,
+   "round": 1,
+   "stage": "reconcile",
+   "tree": "ref"
+  },
+  {
+   "killed": 78,
+   "round": 0,
+   "run": 82,
+   "score": 0.9512,
+   "stage": "mutation"
+  },
+  {
+   "added": 0,
+   "decisions": {
+    "equivalent": 2,
+    "test": 2,
+    "unspecified": 0
+   },
+   "dropped": {},
+   "label": "mutants1",
+   "stage": "strengthen"
+  },
+  {
+   "killed": 78,
+   "round": 1,
+   "run": 82,
+   "score": 0.9512,
+   "stage": "mutation"
+  },
+  {
+   "killed": 10,
+   "stage": "sabotage",
+   "variants": 12
+  },
+  {
+   "added": 2,
+   "decisions": {
+    "equivalent": 0,
+    "test": 2,
+    "unspecified": 0
+   },
+   "dropped": {},
+   "label": "sabotage",
+   "stage": "strengthen"
+  },
+  {
+   "after": "strengthen",
+   "killed": 10,
+   "stage": "sabotage",
+   "variants": 12
+  },
+  {
+   "broken": 0,
+   "round": 0,
+   "stage": "regression",
+   "tests": [],
+   "tree": "ref"
+  },
+  {
+   "runs": 10,
+   "stage": "repeat",
+   "tests": [],
+   "unstable": 0
+  },
+  {
+   "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+   "passing": 0,
+   "stage": "novelty",
+   "tests": [],
+   "upstream": "main"
+  },
+  {
+   "f2p": 82,
+   "guards": 12,
+   "rules": 16,
+   "stage": "accepted"
+  },
+  {
+   "stage": "emitted",
+   "task": "click-param-type-preset-values",
+   "tree": "5a40d19154322828b162d1c8db4fd53f29c218020222429c415ca98942e59c5b"
+  }
+ ],
+ "reason": "",
+ "replay_drift": [],
+ "slug": "param-type-preset-values",
+ "stats": {
+  "blind_final": {
+   "passed": 82,
+   "total": 82
+  },
+  "blind_first_try": {
+   "passed": 92,
+   "total": 92
+  },
+  "f2p": 82,
+  "guards": 12,
+  "mutation": {
+   "generated": 82,
+   "killed": 78,
+   "killed_by_feature": 75,
+   "killed_by_regression": 3,
+   "run": 82,
+   "score": 0.9512,
+   "survivors": [
+    {
+     "id": "core.py:218:const:6739",
+     "new": "\"Used the preset supplied by the parameter's type.XX\"",
+     "old": "\"\"\"Used the preset supplied by the parameter's type.\"\"\"",
+     "triage": {
+      "decision": "equivalent",
+      "id": "M1",
+      "reason": "Only an attribute docstring changes; not observable."
+     }
+    },
+    {
+     "id": "core.py:3754:const:146276",
+     "new": "\"__init__() got an unexpected keyword argument 'multiple'.XX\"",
+     "old": "\"__init__() got an unexpected keyword argument 'multiple'.\"",
+     "triage": {
+      "decision": "test",
+      "id": "M2",
+      "reason": "Document says the existing multiple TypeError is unchanged; test checks exact message."
+     }
+    },
+    {
+     "id": "core.py:3771:const:147118",
+     "new": "2",
+     "old": "1",
+     "triage": {
+      "decision": "equivalent",
+      "id": "M3",
+      "reason": "Default nargs 1 vs 2 both give >0 true; absent nargs is required either way."
+     }
+    },
+    {
+     "id": "core.py:3771:compare:147120",
+     "new": " >= ",
+     "old": " > ",
+     "triage": {
+      "decision": "test",
+      "id": "M4",
+      "reason": "Auto-detection of requiredness with nargs=0 differs (> vs >=); existing auto-detection must be kept."
+     }
+    }
+   ],
+   "survivors_equivalent_or_unspecified": 2,
+   "survivors_open": 2
+  },
+  "patch_added": 103,
+  "patch_files": [
+   "src/click/core.py",
+   "src/click/types.py"
+  ],
+  "rules": 16,
+  "sabotage": {
+   "detail": [
+    {
+     "by": "regression",
+     "description": "FloatRange converts the preset before the open-bound/clamp TypeError check, so min_open=True, clamp=True with a preset raises the wrong error (or a RuntimeError from _clamp) instead of the unchanged TypeError.",
+     "id": "S1",
+     "killed": false,
+     "rule": "R1",
+     "rules_hit": [],
+     "triage": {
+      "decision": "test",
+      "id": "S1",
+      "reason": "Added test that FloatRange(min_open, clamp, preset) raises the unchanged TypeError."
+     }
+    },
+    {
+     "by": "feature",
+     "description": "Choice stores the raw preset instead of the converted matching choice, so case-insensitive and Enum-name matching are not applied to .preset.",
+     "id": "S2",
+     "killed": true,
+     "rule": "R1",
+     "rules_hit": [
+      1,
+      14
+     ],
+     "triage": null
+    },
+    {
+     "by": "regression",
+     "description": "The ValueError message for an invalid preset uses str(e) instead of the raw e.message, so the 'Invalid value: ' prefix leaks into 'Invalid preset: ...'.",
+     "id": "S3",
+     "killed": false,
+     "rule": "R1",
+     "rules_hit": [],
+     "triage": {
+      "decision": "test",
+      "id": "S3",
+      "reason": "Added test asserting exact ValueError message 'Invalid preset: ...' without prefix."
+     }
+    },
+    {
+     "by": "feature",
+     "description": "A value supplied by the type preset is reported with source DEFAULT instead of TYPE_PRESET.",
+     "id": "S4",
+     "killed": true,
+     "rule": "R2",
+     "rules_hit": [
+      2,
+      3,
+      4,
+      6,
+      13,
+      16
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "An explicit default=None (or None from a callable/default_map) no longer blocks the preset; the preset is applied whenever the consumed value is None.",
+     "id": "S5",
+     "killed": true,
+     "rule": "R3",
+     "rules_hit": [
+      3
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Prompt default ignores the preset when show_default=False, so the preset is no longer offered as the prompt default in that case.",
+     "id": "S6",
+     "killed": true,
+     "rule": "R6",
+     "rules_hit": [
+      6
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "An argument whose type has a preset and no explicit default is still made required, ignoring the preset when computing requiredness.",
+     "id": "S7",
+     "killed": true,
+     "rule": "R7",
+     "rules_hit": [
+      7,
+      8
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Option does not reject count=True combined with a preset type, so the TypeError is skipped for counters.",
+     "id": "S8",
+     "killed": true,
+     "rule": "R8",
+     "rules_hit": [
+      8
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Argument rejects only nargs > 1, so nargs=-1 with a preset type is accepted instead of raising the TypeError.",
+     "id": "S9",
+     "killed": true,
+     "rule": "R8",
+     "rules_hit": [
+      8
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Help extra shows the preset only when show_default is truthy at the option level, so Context.show_default=True no longer reveals the preset when the option leaves show_default unset.",
+     "id": "S10",
+     "killed": true,
+     "rule": "R9",
+     "rules_hit": [
+      9
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Choice.to_info_dict stores str(preset) rather than the same stored object, so Enum members and other non-string presets are changed in the info dict.",
+     "id": "S11",
+     "killed": true,
+     "rule": "R14",
+     "rules_hit": [
+      14
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "A parameter that resolves to a real value from a later declaration does not replace an existing TYPE_PRESET slot value, because the consumed_unset condition is dropped from the arbitration guard.",
+     "id": "S12",
+     "killed": true,
+     "rule": "R16",
+     "rules_hit": [
+      16
+     ],
+     "triage": null
+    }
+   ],
+   "killed": 10,
+   "variants": 12
+  },
+  "test_functions": 86,
+  "tests_per_rule": {
+   "R1": 12,
+   "R10": 1,
+   "R11": 2,
+   "R12": 2,
+   "R13": 2,
+   "R14": 6,
+   "R15": 2,
+   "R16": 4,
+   "R2": 6,
+   "R3": 4,
+   "R4": 3,
+   "R5": 2,
+   "R6": 10,
+   "R7": 7,
+   "R8": 7,
+   "R9": 10
+  }
+ },
+ "status": "accepted",
+ "title": "Add a lowest-precedence preset value to Choice, IntRange and FloatRange"
+}

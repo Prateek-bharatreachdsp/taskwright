@@ -1,0 +1,489 @@
+{
+ "cell": {
+  "archetype": "type",
+  "id": "c02-termui-type",
+  "partner": "core.Parameter",
+  "seam": "termui",
+  "tier": "hard"
+ },
+ "events": [
+  {
+   "rules": 12,
+   "stage": "design",
+   "title": "Add a parseable TextStyle value and a TextStyleParamType for options"
+  },
+  {
+   "blocking": 4,
+   "issues": [
+    {
+     "problem": "When one token is both invalid and a duplicate, the document does not say which error wins. Examples are 'fg:red fg:pink' and 'fg:red fg:'. R3 says the first bad token from the left is reported, but it does not give the order of checks within a token. One engineer may validate the value first and the other may check for duplicates first.",
+     "rule": "R3",
+     "severity": "blocking",
+     "suggestion": "Add: 'Within a single token, the token is first classified and its value validated (Unknown style token, then Unknown color). Only a syntactically valid token is then checked for duplication. So `fg:red fg:pink` gives \"Unknown color 'pink'.\" and `fg:red fg:blue` gives \"Style field 'fg' is set more than once.\"'"
+    },
+    {
+     "problem": "R8 and R12 say the callback receives the base merged in 'for every source'. In click, type_cast_value returns None for a missing single value, or () for multiple or nargs=-1, so convert is never called. A non-required option with no value from any source therefore gets None, not the base. The two engineers could disagree on whether the base is applied, for example by adding a default of TextStyle().",
+     "rule": "R8",
+     "severity": "blocking",
+     "suggestion": "Add: 'When no source supplies a value, the existing behaviour is unchanged: the callback and ctx.params get None (or () for multiple or nargs=-1), and base is not applied. The base is merged only into values that are actually converted.'"
+    },
+    {
+     "problem": "The fallback when conversion fails is ambiguous for multiple=True with a list default where only some items are invalid. It could mean 'str of each raw item' or 'convert what you can'. R9 also gives no rule for an empty-canonical item in a multiple default, or for an empty list. The existing `if default_string:` check in Option.get_help_extra (core.py:3488) silently drops an empty result. Only the single-value case is specified, as '[default: \"\"]'.",
+     "rule": "R9",
+     "severity": "blocking",
+     "suggestion": "Add: 'For multiple=True, if any item fails to convert, the whole default falls back to the existing rendering, which is \", \".join(str(d) for d in default). An item whose canonical form is empty is rendered as an empty string in the join. If the joined result is empty, no default is shown, as before. The rule applies when isinstance(option.type, TextStyleParamType), subclasses included. It applies only to single-value and multiple=True options. For nargs != 1 the existing rendering is kept.'"
+    },
+    {
+     "problem": "R10 does not say how the prompt preview interacts with the show_default argument of click.prompt. _build_prompt (termui.py:108) shows no preview when show_default is False. When show_default is a str it shows '[(that string)]'. The canonical preview could be applied wrongly in those cases. It is also unclear whether the 'raw default' fallback uses the existing _format_default path.",
+     "rule": "R10",
+     "severity": "blocking",
+     "suggestion": "Add: 'The canonical preview replaces the raw default only when the existing code would show the default preview (show_default truthy and not a str, and default is not None). show_default=False shows no preview. A str show_default still shows \"[(text)]\". On conversion failure the existing preview, including _format_default, is used unchanged.'"
+    },
+    {
+     "problem": "split_envvar_value is also called for default_map strings when nargs != 1 (core.py:2555-2556). With this type, such strings would now be split on commas. This conflicts with, or at least is not covered by, the Out of scope line 'Changing how default_map strings are split'. The document also does not say what an all-empty envvar such as ',' produces for a multiple option.",
+     "rule": "R8",
+     "severity": "minor",
+     "suggestion": "Add: 'split_envvar_value also applies to default_map strings for nargs != 1, because the existing code calls it. default_map strings for multiple=True with nargs == 1 are not split. An envvar that yields no pieces, such as \",\", gives an empty tuple for multiple=True. It is not treated as unset, and no error is raised.'"
+    },
+    {
+     "problem": "The phrase 'keyword-only-in-practice' is vague. The signature puts text_style as the last positional-or-keyword parameter, after reset. The TypeError message for a bad type is not given. The order of validation relative to other arguments is not given either.",
+     "rule": "R5",
+     "severity": "minor",
+     "suggestion": "Replace with: 'text_style is a normal positional-or-keyword parameter added after reset. Callers should pass it by keyword. Any type other than TextStyle, str or None raises TypeError, and tests may check only the exception class. text_style is validated before any ANSI output is built.'"
+    },
+    {
+     "problem": "The example `'... no-italic fg2' [:-4]` is an obfuscated way of writing the string. It is easy to misread, and it invites a wrong guess about whether trailing garbage is tolerated. 'only ASCII digits' also leaves open whether '+5' or '-1' is a digit token. By the rule they are invalid colours, but the document never states this.",
+     "rule": "R2",
+     "severity": "minor",
+     "suggestion": "Write the literal '  FG:Bright_Red  bg:#FFaa00 Bold no-italic'. Add: 'Signs, underscores and non-ASCII digits are not digits here, so fg:+5 and fg:-1 give \"Unknown color\". An int is any digit string with value <= 255, so leading zeros are allowed.'"
+    },
+    {
+     "problem": "Immutability is underspecified. It does not say whether deleting an attribute, setting a new attribute name, or copy and pickle are covered. Whether the constructor argument order matters is also not stated. The 'Comparing with non-TextStyle returns False' wording does not say whether __eq__ returns NotImplemented or False.",
+     "rule": "R1",
+     "severity": "minor",
+     "suggestion": "Add: 'Setting or deleting any attribute, including names that are not fields, raises AttributeError. copy.copy and copy.deepcopy return an equal instance. `ts == 5` is False and `ts != 5` is True.'"
+    },
+    {
+     "problem": "The behaviour is not defined when base is neither a str, a TextStyle nor None, for example base=5. convert's treatment of None, which ParamType.__call__ short-circuits, is also not mentioned.",
+     "rule": "R6",
+     "severity": "minor",
+     "suggestion": "Add: 'A base that is not TextStyle, str or None raises TypeError at construction. type(None) is never passed to convert, because ParamType.__call__ returns None for None.'"
+    }
+   ],
+   "minor": 5,
+   "round": 1,
+   "stage": "critic"
+  },
+  {
+   "round": 1,
+   "rules": 13,
+   "stage": "revise",
+   "title": "Add a parseable TextStyle value and a TextStyleParamType for options"
+  },
+  {
+   "blocking": 2,
+   "issues": [
+    {
+     "problem": "The spec says default_map strings for multiple=True with nargs == 1 are not split, but it never says what happens to them. In this checkout the str reaches type_cast_value (core.py:2617), where _check_iter rejects a str. The result is BadParameter 'Value must be an iterable.' before TextStyleParamType.convert runs. One engineer could add special handling and the other could leave it as is, so the hidden tests could disagree.",
+     "rule": "R8",
+     "severity": "blocking",
+     "suggestion": "Add: 'A default_map str for an option with multiple=True and nargs == 1 is not split and keeps today's behaviour. That means a usage error (exit 2) with message \"Invalid value for '--x': Value must be an iterable.\" The type's convert is not called. A default_map list of strs is converted item by item.'"
+    },
+    {
+     "problem": "The spec covers a list or tuple default only for multiple=True. It does not say what happens when multiple=True has a non-list default (a bare str or TextStyle, for example from default_map). It also leaves open nargs == 1 with multiple=False and a list or tuple default. The existing code takes the list/tuple branch before anything else, so the precedence among the new and old branches is unclear. The spec does not say what the nargs == 1 and multiple=True check means for options where is_flag or count is set.",
+     "rule": "R10",
+     "severity": "blocking",
+     "suggestion": "Add: 'The canonical rendering applies only when the option is not a flag or count, nargs == 1, and either (multiple is False and the default is neither list nor tuple) or (multiple is True and the default is a list or tuple). Every other combination keeps the existing rendering, including multiple=True with a str default (str(default)) and multiple=False with a list or tuple default (the joined str of its items). The canonical branch is checked after the callable case and before the str-equals-empty and other branches.'"
+    },
+    {
+     "problem": "'If conversion fails' does not name the exception to catch. convert() raises BadParameter, but a default of an odd type (e.g. a bool or int) also takes the R7 fail path. A custom subclass could raise something else.",
+     "rule": "R10",
+     "severity": "minor",
+     "suggestion": "Say: 'If type.convert raises BadParameter (or any Exception), the help falls back to the existing rendering. A failed conversion never propagates out of get_help_extra.'"
+    },
+    {
+     "problem": "The spec says base is 'always a TextStyle' but does not say whether the attribute can be reassigned. It also does not say whether the base is copied or stored by identity. The R13 requirement that conversion never changes self.base is only partly testable without that.",
+     "rule": "R6",
+     "severity": "minor",
+     "suggestion": "Add: 'self.base is a plain read-only-by-convention attribute set once in __init__. A TextStyle passed as base is stored as the same object, which is safe because TextStyle is immutable.'"
+    },
+    {
+     "problem": "The empty-pieces envvar case (',' gives ()) is only stated for non-required options. For a required option, value_is_missing(()) is true, so MissingParameter is raised. The spec does not say this. It also does not say how it works with nargs != 1 and multiple=True, where the pieces are batched by nargs.",
+     "rule": "R8",
+     "severity": "minor",
+     "suggestion": "Add: 'For a required option an envvar with no pieces raises MissingParameter (exit 2), because () counts as missing. For nargs != 1 the pieces from split_envvar_value are used as in existing behaviour (batched by nargs when multiple=True).'"
+    },
+    {
+     "problem": "'param_type' is hardcoded as 'TextStyle'. The base ParamType.to_info_dict derives it from the class name. A subclass named differently would give another value, and the spec says subclasses count in R10. The spec does not say whether subclasses must keep 'TextStyle'.",
+     "rule": "R12",
+     "severity": "minor",
+     "suggestion": "Say: 'to_info_dict returns param_type \"TextStyle\" for TextStyleParamType itself. Subclasses inherit the method and the value is derived as in ParamType.to_info_dict (class name up to \"ParamType\"), unless they override it.'"
+    },
+    {
+     "problem": "The spec gives no pickling or ordering behaviour, and does not say whether a str subclass or numpy-style int is accepted as a colour. 'int that is not a bool' leaves open int subclasses. It does not say whether tuple/list elements that are bool or out of range raise ValueError (the spec says any other non-None colour does, so this is likely intended). It does not say whether stored int fg stays an int, or whether an exact-type str is required.",
+     "rule": "R1",
+     "severity": "minor",
+     "suggestion": "Add: 'A str subclass or int subclass other than bool is treated like its base type. Stored values are normalised to plain str, int or tuple of int. A list or tuple with the wrong length, or with a bool or out-of-range element, raises ValueError \"Unknown color {value!r}\".'"
+    },
+    {
+     "problem": "The R11 example expected output assumes the prompt is written without a trailing newline after the empty input. It also does not say how a TextStyle default (not a str) behaves, or how hide_input and confirmation_prompt interact with the preview.",
+     "rule": "R11",
+     "severity": "minor",
+     "suggestion": "Add: 'A TextStyle default is previewed with str(type.convert(default)) in the same way. The preview does not depend on hide_input. confirmation_prompt text is built without a default and is unchanged.'"
+    }
+   ],
+   "minor": 6,
+   "round": 2,
+   "stage": "critic"
+  },
+  {
+   "round": 2,
+   "rules": 13,
+   "stage": "revise",
+   "title": "Add a parseable TextStyle value and a TextStyleParamType for options"
+  },
+  {
+   "broken": 0,
+   "round": 0,
+   "stage": "regression",
+   "tests": [],
+   "tree": "ref"
+  },
+  {
+   "relocated": "test_text_style_value_type.py",
+   "stage": "tests"
+  },
+  {
+   "functions": 54,
+   "stage": "tests"
+  },
+  {
+   "failing": 2,
+   "implementation_wrong": 0,
+   "round": 1,
+   "spec_unclear": 0,
+   "stage": "reconcile",
+   "test_wrong": 2,
+   "tree": "ref",
+   "verdicts": [
+    {
+     "reason": "The document says nothing about click.style raising TypeError for an unknown colour. Existing click behaviour, which the document keeps unchanged, raises ValueError 'Unknown color ...', and R1 uses the same message and exception type.",
+     "test": "test_r00_style_unknown_color_still_errors",
+     "verdict": "test_wrong"
+    },
+    {
+     "reason": "R3 says the error is for the first bad token from the left. In 'fg:pink xx', 'fg:pink' is bad first, so 'Unknown color 'pink'.' is correct. The test expects the later token 'xx' to win, which contradicts the document.",
+     "test": "test_r03_first_bad_token_wins",
+     "verdict": "test_wrong"
+    }
+   ]
+  },
+  {
+   "failing": 1,
+   "implementation_wrong": 0,
+   "round": 2,
+   "spec_unclear": 0,
+   "stage": "reconcile",
+   "test_wrong": 1,
+   "tree": "ref",
+   "verdicts": [
+    {
+     "reason": "R3 says the first bad token from the left raises, and a duplicate is checked as soon as a token passes classification and validation. In 'bold bold fg:zz' the second 'bold' is a duplicate and comes before the bad fg:zz token, so the duplicate-field error is correct. The test's first case (fg:pink xx) is fine.",
+     "test": "test_r03_first_bad_token_wins",
+     "verdict": "test_wrong"
+    }
+   ]
+  },
+  {
+   "passed": 54,
+   "stage": "blind",
+   "total": 54
+  },
+  {
+   "failing": 0,
+   "round": 1,
+   "stage": "reconcile",
+   "tree": "blind"
+  },
+  {
+   "failing": 0,
+   "round": 1,
+   "stage": "reconcile",
+   "tree": "ref"
+  },
+  {
+   "killed": 104,
+   "round": 0,
+   "run": 120,
+   "score": 0.8667,
+   "stage": "mutation"
+  },
+  {
+   "added": 5,
+   "decisions": {
+    "equivalent": 2,
+    "test": 13,
+    "unspecified": 1
+   },
+   "dropped": {},
+   "label": "mutants1",
+   "stage": "strengthen"
+  },
+  {
+   "killed": 117,
+   "round": 1,
+   "run": 120,
+   "score": 0.975,
+   "stage": "mutation"
+  },
+  {
+   "killed": 11,
+   "stage": "sabotage",
+   "variants": 11
+  },
+  {
+   "broken": 0,
+   "round": 0,
+   "stage": "regression",
+   "tests": [],
+   "tree": "ref"
+  },
+  {
+   "runs": 10,
+   "stage": "repeat",
+   "tests": [],
+   "unstable": 0
+  },
+  {
+   "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+   "passing": 0,
+   "stage": "novelty",
+   "tests": [],
+   "upstream": "main"
+  },
+  {
+   "f2p": 53,
+   "guards": 6,
+   "rules": 13,
+   "stage": "accepted"
+  },
+  {
+   "stage": "emitted",
+   "task": "click-text-style-value-type",
+   "tree": "57b535fbfb067c604ba456c7b81bd67646cad50f9e831a0d6bd287ccf9eea282"
+  }
+ ],
+ "reason": "",
+ "replay_drift": [],
+ "slug": "text-style-value-type",
+ "stats": {
+  "blind_final": {
+   "passed": 53,
+   "total": 53
+  },
+  "blind_first_try": {
+   "passed": 54,
+   "total": 54
+  },
+  "f2p": 53,
+  "guards": 6,
+  "mutation": {
+   "generated": 302,
+   "killed": 117,
+   "killed_by_feature": 116,
+   "killed_by_regression": 1,
+   "run": 120,
+   "score": 0.975,
+   "survivors": [
+    {
+     "id": "core.py:3498:if-false:135647",
+     "new": "False",
+     "old": "inspect.isfunction(default_value)",
+     "triage": {
+      "decision": "equivalent",
+      "id": "M2",
+      "reason": "a function default can never convert, so fallback still shows (dynamic)"
+     }
+    },
+    {
+     "id": "types.py:1394:const:45896",
+     "new": "8",
+     "old": "7",
+     "triage": {
+      "decision": "equivalent",
+      "id": "M13",
+      "reason": "slice end 7 vs 8 on a length-7 string gives same result"
+     }
+    },
+    {
+     "id": "types.py:1478:const:48667",
+     "new": "'TextStyle is immutable.XX'",
+     "old": "\"TextStyle is immutable.\"",
+     "triage": {
+      "decision": "unspecified",
+      "id": "M14",
+      "reason": "immutability error wording is not quoted"
+     }
+    }
+   ],
+   "survivors_equivalent_or_unspecified": 3,
+   "survivors_open": 0
+  },
+  "patch_added": 436,
+  "patch_files": [
+   "src/click/__init__.py",
+   "src/click/core.py",
+   "src/click/termui.py",
+   "src/click/types.py"
+  ],
+  "rules": 13,
+  "sabotage": {
+   "detail": [
+    {
+     "by": "feature",
+     "description": "Integer range check is off by one: 255 is rejected as a colour index, so fg=255 raises 'Unknown color 255'.",
+     "id": "S1",
+     "killed": true,
+     "rule": "R1",
+     "rules_hit": [
+      1,
+      2,
+      4
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Hex colour check only validates the first six characters, so a seven-character token such as '#0a0b0g' is accepted without error.",
+     "id": "S2",
+     "killed": true,
+     "rule": "R2",
+     "rules_hit": [
+      2,
+      3
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Duplicate-field check only fires when the earlier value was True, so 'bold no-bold' and 'fg:red bg:blue' pass while 'bold dim no-bold' still fails on the wrong field.",
+     "id": "S3",
+     "killed": true,
+     "rule": "R3",
+     "rules_hit": [
+      3
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Canonical string emits colour fields in the wrong order (bg before fg), so str() no longer matches the required fg, bg, attribute order.",
+     "id": "S4",
+     "killed": true,
+     "rule": "R4",
+     "rules_hit": [
+      4
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "An explicit dim argument can no longer override text_style: an explicit dim=False is ignored and the base dim wins, and explicit None is not handled as 'use the base'.",
+     "id": "S5",
+     "killed": true,
+     "rule": "R5",
+     "rules_hit": [
+      5
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Passing a TextStyle as base stores a reparsed copy rather than the same object, so self.base is not identical to the argument.",
+     "id": "S6",
+     "killed": true,
+     "rule": "R6",
+     "rules_hit": [
+      6
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Wrong text for the non-str, non-TextStyle conversion failure, so the message no longer matches the required BadParameter text.",
+     "id": "S7",
+     "killed": true,
+     "rule": "R7",
+     "rules_hit": [
+      7
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "split_envvar_value keeps empty pieces, so 'fg:red bold, ,bg:blue,' yields extra empty values and ',' no longer yields ().",
+     "id": "S8",
+     "killed": true,
+     "rule": "R8",
+     "rules_hit": [
+      8
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "An empty canonical default is rendered as nothing instead of '\"\"', so the help shows '[default: ]'.",
+     "id": "S9",
+     "killed": true,
+     "rule": "R10",
+     "rules_hit": [
+      10
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Prompt preview ignores the type's base because it converts with a fresh TextStyleParamType(), so the default shows 'fg:green' instead of 'fg:green dim'.",
+     "id": "S10",
+     "killed": true,
+     "rule": "R11",
+     "rules_hit": [
+      11
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "base in to_info_dict uses repr, so it becomes \"TextStyle('fg:red')\" instead of the canonical spec string.",
+     "id": "S11",
+     "killed": true,
+     "rule": "R12",
+     "rules_hit": [
+      12
+     ],
+     "triage": null
+    }
+   ],
+   "killed": 11,
+   "variants": 11
+  },
+  "test_functions": 59,
+  "tests_per_rule": {
+   "R1": 9,
+   "R10": 5,
+   "R11": 4,
+   "R12": 2,
+   "R13": 2,
+   "R2": 5,
+   "R3": 3,
+   "R4": 4,
+   "R5": 5,
+   "R6": 4,
+   "R7": 4,
+   "R8": 5,
+   "R9": 1
+  }
+ },
+ "status": "accepted",
+ "title": "Add a parseable TextStyle value and a TextStyleParamType for options"
+}

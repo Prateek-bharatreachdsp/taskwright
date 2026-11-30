@@ -1,0 +1,603 @@
+{
+ "cell": {
+  "archetype": "interaction",
+  "id": "c04-decorators-interaction",
+  "partner": "core.Option",
+  "seam": "decorators",
+  "tier": "standard"
+ },
+ "events": [
+  {
+   "rules": 14,
+   "stage": "design",
+   "title": "Add click.collect_option to interactively prompt for a list of values"
+  },
+  {
+   "blocking": 1,
+   "issues": [
+    {
+     "problem": "The rule says callable defaults are 'called once'. At this commit that is not true if collection re-resolves the default. Parameter.consume_value already calls self.get_default(ctx) (core.py:2559), and for default_map it calls ctx.lookup_default. Calling Option.get_default again when collection starts calls a callable default a second time. One engineer may reuse the value from normal consumption. Another may call get_default again. A hidden test that counts calls would pass for one and fail for the other.",
+     "rule": "R7",
+     "severity": "blocking",
+     "suggestion": "Replace the clause with: 'The default used for the empty-line case is the value already resolved by normal consumption (Option.get_default / default_map); a callable default is invoked exactly once per command invocation, never a second time by the prompt loop.' If you do not want to promise that, write: 'A callable default may be invoked more than once; tests must not count calls.'"
+    },
+    {
+     "problem": "The rule only covers a 'non-empty sequence' default. A default_map value that is a str is split by consume_value only when it flows through normal consumption (core.py:2555). Option.get_default returns the raw string. A scalar str default is also unspecified, so it is unclear whether it counts as one item, is split, or is an error.",
+     "rule": "R7",
+     "severity": "minor",
+     "suggestion": "Add: 'If the resolved default is a str, it is split with type.split_envvar_value, as for a normal multiple option. Any other non-iterable default is passed to normal type conversion and fails as it would for click.option.'"
+    },
+    {
+     "problem": "click.prompt cannot end on an empty line when default is None. It loops until EOF (termui.py:263-270). With a non-None sentinel default, an empty string would be sent through value_proc, so type=int would print an \"Error: '' is not a valid integer\" line. The spec never says that the terminating empty line is not converted or validated. It also does not say that an empty line is never reported as an error, or that the terminator is never counted for unique.",
+     "rule": "R5/R6",
+     "severity": "minor",
+     "suggestion": "Add to R5: 'An empty line is never passed to type conversion, never prints an Error line, and is never compared for uniqueness, whatever the option type (int, Choice, etc.).'"
+    },
+    {
+     "problem": "R5 says an accepted default has source PROMPT. R9 then talks about 'values that did not come from prompting (command line, environment, or an accepted default)'. These contradict each other: an accepted default is both prompted and not prompted. It is unclear whether the max_items and min_items checks apply to an accepted default.",
+     "rule": "R5/R9/R10",
+     "severity": "minor",
+     "suggestion": "Reword R9 as: 'For values that were not typed item by item (command line, environment, or a default accepted with an empty first line, even though its source is PROMPT), the max_items check applies.' State explicitly in R10 that the min_items check also applies to an accepted default."
+    },
+    {
+     "problem": "The text says 'Aborted!' goes to stderr, but the example asserts it is 'in output'. Whether result.output contains stderr depends on how CliRunner is built. The stream for the prompt text and the Error lines is also not repeated in R6.",
+     "rule": "R14",
+     "severity": "minor",
+     "suggestion": "Write: 'Aborted!' is written to stderr by Click's normal main() handler; tests must assert it on result.stderr, or on result.output only if the runner mixes the streams. State in R6 that the 'Error: ...' lines and the prompts go to stdout."
+    },
+    {
+     "problem": "'Passing' a forbidden argument is not defined for a value of None or False, for example prompt=None or multiple=False. The check could be by key presence or by value. The type and validity of min_items and max_items, for example bool or float, are also unspecified.",
+     "rule": "R2",
+     "severity": "minor",
+     "suggestion": "Write: 'A forbidden argument is rejected whenever its name is present in kwargs, whatever its value, including None and False.' Add: 'min_items and max_items are not type-checked beyond the comparisons in R3.'"
+    },
+    {
+     "problem": "Condition (b) in R4 repeats (a), because the source already shows command line or environment. The case of an environment variable that is set but empty is not stated. At this commit resolve_envvar_value treats an empty string as unset (core.py:2733), so prompting starts.",
+     "rule": "R4/R8",
+     "severity": "minor",
+     "suggestion": "Delete (b), or add to R8: 'An envvar that is unset or set to the empty string counts as not supplied, and interactive collection starts.'"
+    },
+    {
+     "problem": "The rule order is only partly given. R11 puts required before min_items, and R13 puts the callback after all checks. Nothing says where max_items sits relative to required, or that these checks all run inside process_value before the callback. Parameter.process_value runs the required check and then the callback (core.py:2664-2677), so the count checks need a defined insertion point. Whether the count checks run in resilient_parsing mode is also unstated.",
+     "rule": "R10/R11/R13",
+     "severity": "minor",
+     "suggestion": "Add: 'Order of processing: type conversion, then required (R11), then max_items and min_items, then the callback. A failure at any step stops later steps. In resilient_parsing mode the count checks follow Click's usual rule that errors are swallowed and the value becomes empty.'"
+    }
+   ],
+   "minor": 7,
+   "round": 1,
+   "stage": "critic"
+  },
+  {
+   "round": 1,
+   "rules": 14,
+   "stage": "revise",
+   "title": "Add click.collect_option to interactively prompt for a list of values"
+  },
+  {
+   "blocking": 1,
+   "issues": [
+    {
+     "problem": "R13 says type conversion runs on 'values not already converted at prompt time'. Click's Parameter.process_value always calls type_cast_value on whatever it receives. The spec never says whether typed entries are converted a second time. One engineer would re-convert them, and the other would skip that. A test with a counting type, a FuncParamType or a non-idempotent type (str→object, or a ParamType whose convert rejects already-converted values) can tell the two apart. The spec also doesn't say how a custom type_cast_value override is handled.",
+     "rule": "R13",
+     "severity": "blocking",
+     "suggestion": "Add: 'Entries collected interactively are converted exactly once, at prompt time, and are not passed through the option's type again. Values from the command line, environment, default_map or default are converted exactly once, in process_value. A type's convert() is called exactly once per accepted entry.'"
+    },
+    {
+     "problem": "The messages use `'<opt>'` without saying how it is built. Click's BadParameter hint for an option with several names is `'-t' / '--tag'`, not `'--tag'`. The spec also doesn't say the errors are BadParameter or that they are raised inside process_value, so the usage line and 'Try --help' output are open.",
+     "rule": "R9/R10",
+     "severity": "minor",
+     "suggestion": "Say: 'Both errors are raised as click.BadParameter(message, ctx=ctx, param=self) from process_value, so `<opt>` is Click's normal param hint (e.g. `'--tag'`, or `'-t' / '--tag'` for several names), and the usual usage line and `Try ... --help` hint are printed.'"
+    },
+    {
+     "problem": "In resilient_parsing mode, process_value errors are swallowed and handle_parse_result sets the value to UNSET (core.py:2818). The document doesn't say what the command, or ctx.params, receives in that case. It also doesn't say whether the callback is skipped.",
+     "rule": "R13",
+     "severity": "minor",
+     "suggestion": "Add: 'In resilient_parsing mode, a failed required/max_items/min_items check results in the same value Click produces for any swallowed processing error (UNSET in ctx.params). The callback is not called.'"
+    },
+    {
+     "problem": "A whitespace-only environment value (e.g. TAGS=' ') is non-empty, so it counts as supplied. It splits to an empty sequence, and the source is ENVIRONMENT with no prompt. The result is (), which hits R11 or R10. The spec doesn't say so, and a reader could assume it prompts.",
+     "rule": "R8",
+     "severity": "minor",
+     "suggestion": "Add: 'An environment value that is non-empty but splits to no items (e.g. whitespace only) is still a supplied value: no prompt, source ENVIRONMENT, result (), then R11/R10 apply.'"
+    },
+    {
+     "problem": "nargs is forbidden, but type=(int, str) or click.Tuple(...) makes Option set nargs>1 implicitly. That bypasses R2 and the out-of-scope statement, and prompt-time conversion of such an item is undefined.",
+     "rule": "R2",
+     "severity": "minor",
+     "suggestion": "Add: 'A composite type (a tuple of types or click.Tuple) is unsupported. Behaviour is unspecified and not tested.' Or require a TypeError when `type` is a tuple or a Tuple instance."
+    },
+    {
+     "problem": "The label is not specified for an empty item_prompt (''). The order of prompts when several collect_options, or other prompting options, are on one command is also not stated.",
+     "rule": "R4",
+     "severity": "minor",
+     "suggestion": "Add: 'item_prompt is used verbatim, including the empty string (prompt is then \" 1: \"). Only None selects the name-derived label. Prompting happens during each option's own value processing, so prompts follow Click's normal parameter processing order.'"
+    },
+    {
+     "problem": "The order of the duplicate check and the type conversion is implicit. If conversion fails, is the duplicate message ever shown? The same raw text typed twice with a failing conversion is unspecified.",
+     "rule": "R12",
+     "severity": "minor",
+     "suggestion": "Add: 'For each line, conversion happens first (R6). Only if conversion succeeds is the converted value compared with earlier converted entries. The comparison uses ==. An entry that fails conversion is never recorded.'"
+    }
+   ],
+   "minor": 6,
+   "round": 2,
+   "stage": "critic"
+  },
+  {
+   "round": 2,
+   "rules": 14,
+   "stage": "revise",
+   "title": "Add click.collect_option to interactively prompt for a list of values"
+  },
+  {
+   "broken": 0,
+   "round": 0,
+   "stage": "regression",
+   "tests": [],
+   "tree": "ref"
+  },
+  {
+   "relocated": "test_collect_option_list_prompt.py",
+   "stage": "tests"
+  },
+  {
+   "functions": 61,
+   "stage": "tests"
+  },
+  {
+   "failing": 2,
+   "implementation_wrong": 0,
+   "round": 1,
+   "spec_unclear": 0,
+   "stage": "reconcile",
+   "test_wrong": 2,
+   "tree": "ref",
+   "verdicts": [
+    {
+     "reason": "The document says only that a multiple=True option with prompt=True asks once and returns a single string, and that existing behaviour is unchanged. In Click 8.5.1 that combination doesn't give the result the test expects, and the document doesn't require the test's expected output. The test also doesn't exercise collect_option.",
+     "test": "test_r00_multiple_prompt_true_asks_once",
+     "verdict": "test_wrong"
+    },
+    {
+     "reason": "R14 says the option is shown exactly as with click.option. The two commands are named 'a' and 'b', so the usage lines differ, and that difference has nothing to do with the option.",
+     "test": "test_r14_help_same_as_option",
+     "verdict": "test_wrong"
+    }
+   ]
+  },
+  {
+   "failing": 0,
+   "round": 2,
+   "stage": "reconcile",
+   "tree": "ref"
+  },
+  {
+   "passed": 69,
+   "stage": "blind",
+   "total": 69
+  },
+  {
+   "failing": 0,
+   "round": 1,
+   "stage": "reconcile",
+   "tree": "blind"
+  },
+  {
+   "failing": 0,
+   "round": 1,
+   "stage": "reconcile",
+   "tree": "ref"
+  },
+  {
+   "killed": 108,
+   "round": 0,
+   "run": 120,
+   "score": 0.9,
+   "stage": "mutation"
+  },
+  {
+   "added": 12,
+   "decisions": {
+    "equivalent": 0,
+    "test": 12,
+    "unspecified": 0
+   },
+   "dropped": {},
+   "label": "mutants1",
+   "stage": "strengthen"
+  },
+  {
+   "killed": 113,
+   "round": 1,
+   "run": 120,
+   "score": 0.9417,
+   "stage": "mutation"
+  },
+  {
+   "killed": 16,
+   "stage": "sabotage",
+   "variants": 17
+  },
+  {
+   "added": 2,
+   "decisions": {
+    "equivalent": 0,
+    "test": 1,
+    "unspecified": 0
+   },
+   "dropped": {},
+   "label": "sabotage",
+   "stage": "strengthen"
+  },
+  {
+   "after": "strengthen",
+   "killed": 16,
+   "stage": "sabotage",
+   "variants": 17
+  },
+  {
+   "broken": 0,
+   "round": 0,
+   "stage": "regression",
+   "tests": [],
+   "tree": "ref"
+  },
+  {
+   "runs": 10,
+   "stage": "repeat",
+   "tests": [],
+   "unstable": 0
+  },
+  {
+   "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+   "passing": 0,
+   "stage": "novelty",
+   "tests": [],
+   "upstream": "main"
+  },
+  {
+   "f2p": 79,
+   "guards": 4,
+   "rules": 14,
+   "stage": "accepted"
+  },
+  {
+   "stage": "emitted",
+   "task": "click-collect-option-list-prompt",
+   "tree": "57e5266f796ffffd1538dae73b0ac0c1a57e88579db6878bc9bab47f0c822c77"
+  }
+ ],
+ "reason": "",
+ "replay_drift": [],
+ "slug": "collect-option-list-prompt",
+ "stats": {
+  "blind_final": {
+   "passed": 79,
+   "total": 79
+  },
+  "blind_first_try": {
+   "passed": 69,
+   "total": 69
+  },
+  "f2p": 79,
+  "guards": 4,
+  "mutation": {
+   "generated": 131,
+   "killed": 113,
+   "killed_by_feature": 113,
+   "killed_by_regression": 0,
+   "run": 120,
+   "score": 0.9417,
+   "survivors": [
+    {
+     "id": "decorators.py:445:const:14273",
+     "new": "1",
+     "old": "0",
+     "triage": {
+      "decision": "test",
+      "id": "M1",
+      "reason": "min_items default must be 0; empty input succeeds"
+     }
+    },
+    {
+     "id": "decorators.py:447:const:14337",
+     "new": "True",
+     "old": "False",
+     "triage": {
+      "decision": "test",
+      "id": "M2",
+      "reason": "unique default False; duplicates allowed"
+     }
+    },
+    {
+     "id": "decorators.py:527:if-false:16732",
+     "new": "False",
+     "old": "converted is None",
+     "triage": {
+      "decision": "test",
+      "id": "M5",
+      "reason": "None default_map value gives ()"
+     }
+    },
+    {
+     "id": "decorators.py:531:drop-kwarg:16881",
+     "new": "",
+     "old": "ctx=ctx,",
+     "triage": {
+      "decision": "test",
+      "id": "M6",
+      "reason": "MissingParameter needs ctx for usage output"
+     }
+    },
+    {
+     "id": "decorators.py:540:drop-kwarg:17198",
+     "new": "",
+     "old": "ctx=ctx,",
+     "triage": {
+      "decision": "test",
+      "id": "M8",
+      "reason": "usage output requires ctx"
+     }
+    },
+    {
+     "id": "decorators.py:541:drop-kwarg:17223",
+     "new": "",
+     "old": "param=self,",
+     "triage": {
+      "decision": "test",
+      "id": "M9",
+      "reason": "param hint requires param"
+     }
+    },
+    {
+     "id": "decorators.py:549:drop-kwarg:17483",
+     "new": "",
+     "old": "ctx=ctx,",
+     "triage": {
+      "decision": "test",
+      "id": "M11",
+      "reason": "usage output requires ctx for min error"
+     }
+    }
+   ],
+   "survivors_equivalent_or_unspecified": 0,
+   "survivors_open": 7
+  },
+  "patch_added": 196,
+  "patch_files": [
+   "src/click/__init__.py",
+   "src/click/decorators.py"
+  ],
+  "rules": 14,
+  "sabotage": {
+   "detail": [
+    {
+     "by": "feature",
+     "description": "Option is created with multiple=False, so command-line values come back as a single string instead of a tuple.",
+     "id": "S1",
+     "killed": true,
+     "rule": "R1",
+     "rules_hit": [
+      1,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Forbidden-argument check reverses the listed order, so when several forbidden arguments are given the last one is reported instead of the first.",
+     "id": "S2",
+     "killed": true,
+     "rule": "R2",
+     "rules_hit": [
+      2
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "max_items=0 is accepted; the lower-bound check uses < 0 instead of < 1.",
+     "id": "S3",
+     "killed": true,
+     "rule": "R3",
+     "rules_hit": [
+      3
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Interactive collection also runs when resilient_parsing is True, so prompts appear during shell completion.",
+     "id": "S4",
+     "killed": true,
+     "rule": "R4",
+     "rules_hit": [
+      4
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "An empty item_prompt string is treated as None, so the derived label is used instead of the verbatim empty label.",
+     "id": "S5",
+     "killed": true,
+     "rule": "R4",
+     "rules_hit": [
+      4
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Choice lists are never shown in item prompts because show_choices is hard-coded to False.",
+     "id": "S6",
+     "killed": true,
+     "rule": "R4",
+     "rules_hit": [
+      4
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "A whitespace-only line terminates collection instead of being recorded as an entry.",
+     "id": "S7",
+     "killed": true,
+     "rule": "R5",
+     "rules_hit": [
+      5
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Source is only set to PROMPT when at least one item was collected, so an empty interactive result is reported as DEFAULT/MISSING.",
+     "id": "S8",
+     "killed": true,
+     "rule": "R5",
+     "rules_hit": [
+      5,
+      7
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Typed entries are not converted at prompt time; raw strings reach the callback and invalid entries are never re-asked.",
+     "id": "S9",
+     "killed": true,
+     "rule": "R6",
+     "rules_hit": [
+      5,
+      6,
+      12,
+      13
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Already-converted interactive items are converted a second time in type_cast_value, so each typed entry's convert() runs twice.",
+     "id": "S10",
+     "killed": true,
+     "rule": "R6",
+     "rules_hit": [
+      6
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "When the user accepts the default with an empty first line, the default is dropped and the result is always an empty tuple.",
+     "id": "S11",
+     "killed": true,
+     "rule": "R7",
+     "rules_hit": [
+      7,
+      9,
+      10
+     ],
+     "triage": null
+    },
+    {
+     "by": "regression",
+     "description": "An environment value that splits to no items (e.g. whitespace only) is treated as missing and triggers a prompt.",
+     "id": "S12",
+     "killed": false,
+     "rule": "R8",
+     "rules_hit": [],
+     "triage": {
+      "decision": "test",
+      "id": "S12",
+      "reason": "Violates R8: whitespace-only env value must not prompt; added tests supplying input and min_items to detect a prompt."
+     }
+    },
+    {
+     "by": "feature",
+     "description": "Interactive collection shows one extra prompt beyond max_items because the loop bound uses <= instead of <.",
+     "id": "S13",
+     "killed": true,
+     "rule": "R9",
+     "rules_hit": [
+      9
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "A tuple with exactly max_items items is rejected because the upper-bound check uses >= instead of >.",
+     "id": "S14",
+     "killed": true,
+     "rule": "R9",
+     "rules_hit": [
+      9
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "The min_items check is skipped for an empty tuple, so min_items > 0 with no values gives () without an error.",
+     "id": "S15",
+     "killed": true,
+     "rule": "R10",
+     "rules_hit": [
+      8,
+      10
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "required=True does not fail on an empty result, so the Missing option error never fires.",
+     "id": "S16",
+     "killed": true,
+     "rule": "R11",
+     "rules_hit": [
+      11
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Duplicate detection compares the raw typed text instead of the converted value, so '1' and '01' are not treated as duplicates.",
+     "id": "S17",
+     "killed": true,
+     "rule": "R12",
+     "rules_hit": [
+      12
+     ],
+     "triage": null
+    }
+   ],
+   "killed": 16,
+   "variants": 17
+  },
+  "test_functions": 74,
+  "tests_per_rule": {
+   "R1": 4,
+   "R10": 6,
+   "R11": 3,
+   "R12": 6,
+   "R13": 4,
+   "R14": 2,
+   "R2": 4,
+   "R3": 5,
+   "R4": 8,
+   "R5": 5,
+   "R6": 4,
+   "R7": 6,
+   "R8": 8,
+   "R9": 5
+  }
+ },
+ "status": "accepted",
+ "title": "Add click.collect_option to interactively prompt for a list of values"
+}

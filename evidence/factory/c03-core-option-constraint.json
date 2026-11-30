@@ -1,0 +1,589 @@
+{
+ "cell": {
+  "archetype": "constraint",
+  "id": "c03-core-option-constraint",
+  "partner": "exceptions",
+  "seam": "core.Option",
+  "tier": "hard"
+ },
+ "events": [
+  {
+   "rules": 14,
+   "stage": "design",
+   "title": "Add requires/conflicts_with constraints between options"
+  },
+  {
+   "blocking": 0,
+   "issues": [
+    {
+     "problem": "The spec doesn't say which unknown name is reported when several exist. It also doesn't say whether the check also covers names that are valid but only in another list. Two engineers could iterate in different orders, for example conflicts_with before requires, or all options' requires before any conflicts_with. They would then raise different TypeErrors.",
+     "rule": "R3",
+     "severity": "minor",
+     "suggestion": "Add: \"Options are visited in `command.get_params(ctx)` order. For each option, its `requires` entries are checked in list order, then its `conflicts_with` entries in list order. The first unknown name raises the TypeError.\""
+    },
+    {
+     "problem": "Several construction cases are left open. These are an empty string entry, duplicate entries inside one list, non-str entries, and a name duplicated across both lists more than once. Only the case of a single duplicate is defined.",
+     "rule": "R1",
+     "severity": "minor",
+     "suggestion": "Add: \"Entries are stored as given, without de-duplication or validation. A non-str entry raises TypeError. An empty string is not special-cased, so it is later reported as unknown by R3. If several names appear in both lists, `other` is the first such name in `requires` order.\""
+    },
+    {
+     "problem": "The spec says when the group callback runs relative to chained subcommands. It doesn't say what happens with a violation in a non-chain subcommand. In the code, the group callback runs (`super().invoke(ctx)`) before `cmd.make_context`, so it has already run when the subcommand's constraints fail.",
+     "rule": "R12",
+     "severity": "minor",
+     "suggestion": "Add: \"In non-chain mode, a violation in the subcommand's context is raised after the group callback has run. The subcommand callback does not run, and the usage line shown is the subcommand's.\""
+    },
+    {
+     "problem": "Prompting depends on what has already been processed. An option that gets its value from an envvar or auto_envvar, or that conflicts with such an option, is processed in declaration order alongside the other options not given on the command line. A prompting option declared before an env-provided conflicting option will therefore prompt, and R6 then raises a conflict. This is deterministic but easy to implement differently, for example by pre-scanning the sources.",
+     "rule": "R11",
+     "severity": "minor",
+     "suggestion": "Add: \"The check uses only the parameters already processed when the option is processed. It does not look ahead. Example: `b` has prompt=True and is declared before `a`. `a` conflicts with `b` and gets its value from an envvar. `b` is processed first, so it prompts. Then `a` raises the conflict.\""
+    },
+    {
+     "problem": "The spec doesn't say that `types.OptionHelpExtra` (a TypedDict in types.py) gains the new keys. It also doesn't say whether the new labels `requires:` and `conflicts with:` go through `_()` for translation like the existing labels do. Names that match no parameter are filtered by looking at `ctx.command.get_params(ctx)`, and the spec doesn't say so.",
+     "rule": "R13",
+     "severity": "minor",
+     "suggestion": "Add: \"`OptionHelpExtra` gains optional keys `requires: tuple[str, ...]` and `conflicts_with: tuple[str, ...]`. The labels are wrapped in `_()`. Names are resolved against `ctx.command.get_params(ctx)`.\""
+    }
+   ],
+   "minor": 5,
+   "round": 1,
+   "stage": "critic"
+  },
+  {
+   "broken": 0,
+   "round": 0,
+   "stage": "regression",
+   "tests": [],
+   "tree": "ref"
+  },
+  {
+   "functions": 77,
+   "stage": "tests"
+  },
+  {
+   "failing": 2,
+   "implementation_wrong": 0,
+   "round": 1,
+   "spec_unclear": 0,
+   "stage": "reconcile",
+   "test_wrong": 2,
+   "tree": "ref",
+   "verdicts": [
+    {
+     "reason": "`click.option(\"--json\")` isn't a flag, so it takes a value. In `['--json', '--table']`, `--table` is consumed as the value of `--json`, and `table` is never provided. Exit code 0 is therefore correct.",
+     "test": "test_r04_false_bool_flag_does_not_conflict",
+     "verdict": "test_wrong"
+    },
+    {
+     "reason": "The help record text is correct. Click's help formatter wraps it at the terminal width, and it split the bracket text across two lines. The document doesn't say the rendered output stays on one line.",
+     "test": "test_r13_help_record_text",
+     "verdict": "test_wrong"
+    }
+   ]
+  },
+  {
+   "failing": 0,
+   "round": 2,
+   "stage": "reconcile",
+   "tree": "ref"
+  },
+  {
+   "passed": 77,
+   "stage": "blind",
+   "total": 77
+  },
+  {
+   "failing": 0,
+   "round": 1,
+   "stage": "reconcile",
+   "tree": "blind"
+  },
+  {
+   "failing": 0,
+   "round": 1,
+   "stage": "reconcile",
+   "tree": "ref"
+  },
+  {
+   "killed": 103,
+   "round": 0,
+   "run": 120,
+   "score": 0.8583,
+   "stage": "mutation"
+  },
+  {
+   "added": 6,
+   "decisions": {
+    "equivalent": 7,
+    "test": 10,
+    "unspecified": 0
+   },
+   "dropped": {
+    "ref": [
+     "test_r02_option_without_opts_uses_name"
+    ]
+   },
+   "label": "mutants1",
+   "stage": "strengthen"
+  },
+  {
+   "killed": 110,
+   "round": 1,
+   "run": 120,
+   "score": 0.9167,
+   "stage": "mutation"
+  },
+  {
+   "killed": 22,
+   "stage": "sabotage",
+   "variants": 22
+  },
+  {
+   "broken": 0,
+   "round": 0,
+   "stage": "regression",
+   "tests": [],
+   "tree": "ref"
+  },
+  {
+   "runs": 10,
+   "stage": "repeat",
+   "tests": [],
+   "unstable": 0
+  },
+  {
+   "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+   "passing": 0,
+   "stage": "novelty",
+   "tests": [],
+   "upstream": "main"
+  },
+  {
+   "f2p": 76,
+   "guards": 7,
+   "rules": 14,
+   "stage": "accepted"
+  },
+  {
+   "stage": "emitted",
+   "task": "click-option-requires-conflicts-constraints",
+   "tree": "f2ddf5cd54bda794d53fcf6dd55a7f2b692981220219a562fdabb122f3dfd893"
+  }
+ ],
+ "reason": "",
+ "replay_drift": [],
+ "slug": "option-requires-conflicts-constraints",
+ "stats": {
+  "blind_final": {
+   "passed": 76,
+   "total": 76
+  },
+  "blind_first_try": {
+   "passed": 77,
+   "total": 77
+  },
+  "f2p": 76,
+  "guards": 7,
+  "mutation": {
+   "generated": 140,
+   "killed": 110,
+   "killed_by_feature": 110,
+   "killed_by_regression": 0,
+   "run": 120,
+   "score": 0.9167,
+   "survivors": [
+    {
+     "id": "core.py:164:if-true:4846",
+     "new": "True",
+     "old": "candidates",
+     "triage": {
+      "decision": "test",
+      "id": "M1",
+      "reason": "Option with no opts would crash on max([]); test with name-only option."
+     }
+    },
+    {
+     "id": "core.py:167:return-none:4918",
+     "new": "None",
+     "old": "param.name or \"\"",
+     "triage": {
+      "decision": "test",
+      "id": "M2",
+      "reason": "Name-only option display name falls back to name; test checks message."
+     }
+    },
+    {
+     "id": "core.py:167:bool:4928",
+     "new": " and ",
+     "old": " or ",
+     "triage": {
+      "decision": "test",
+      "id": "M3",
+      "reason": "Same name-only fallback test catches empty-string name."
+     }
+    },
+    {
+     "id": "core.py:183:return-none:5346",
+     "new": "None",
+     "old": "False",
+     "triage": {
+      "decision": "equivalent",
+      "id": "M4",
+      "reason": "False vs None both falsy; only used as boolean."
+     }
+    },
+    {
+     "id": "core.py:192:return-none:5635",
+     "new": "None",
+     "old": "False",
+     "triage": {
+      "decision": "equivalent",
+      "id": "M8",
+      "reason": "False vs None both falsy; used as boolean."
+     }
+    },
+    {
+     "id": "core.py:3661:if-true:141226",
+     "new": "True",
+     "old": "self.requires or self.conflicts_with",
+     "triage": {
+      "decision": "equivalent",
+      "id": "M12",
+      "reason": "Extra keys only added when names shown; unconstrained options produce nothing either way."
+     }
+    },
+    {
+     "id": "core.py:3865:if-false:149883",
+     "new": "False",
+     "old": "self.name is None",
+     "triage": {
+      "decision": "equivalent",
+      "id": "M14",
+      "reason": "Option name is never None."
+     }
+    },
+    {
+     "id": "core.py:3866:const:149921",
+     "new": "True",
+     "old": "False",
+     "triage": {
+      "decision": "equivalent",
+      "id": "M15",
+      "reason": "Unreachable branch since name is never None."
+     }
+    },
+    {
+     "id": "core.py:3866:return-none:149921",
+     "new": "None",
+     "old": "False",
+     "triage": {
+      "decision": "equivalent",
+      "id": "M16",
+      "reason": "Unreachable branch; None and False both falsy."
+     }
+    },
+    {
+     "id": "core.py:3878:drop-stmt:150238",
+     "new": "pass",
+     "old": "names.discard(self.name)",
+     "triage": {
+      "decision": "equivalent",
+      "id": "M17",
+      "reason": "Self name can never be in the names set (self-reference forbidden)."
+     }
+    }
+   ],
+   "survivors_equivalent_or_unspecified": 7,
+   "survivors_open": 3
+  },
+  "patch_added": 229,
+  "patch_files": [
+   "src/click/__init__.py",
+   "src/click/core.py",
+   "src/click/exceptions.py",
+   "src/click/types.py"
+  ],
+  "rules": 14,
+  "sabotage": {
+   "detail": [
+    {
+     "by": "feature",
+     "description": "Self-reference check ignores conflicts_with, so a self-conflict is accepted.",
+     "id": "S1",
+     "killed": true,
+     "rule": "R1",
+     "rules_hit": [
+      1
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Duplicate check between requires and conflicts_with skips the last requires entry (off by one).",
+     "id": "S2",
+     "killed": true,
+     "rule": "R1",
+     "rules_hit": [
+      1
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "requires/conflicts_with normalization sorts names, so the stored order is not the order given.",
+     "id": "S3",
+     "killed": true,
+     "rule": "R1",
+     "rules_hit": [
+      1,
+      13
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Display name picks the shortest opt instead of the longest.",
+     "id": "S4",
+     "killed": true,
+     "rule": "R2",
+     "rules_hit": [
+      2,
+      5
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Display name combines opts and secondary_opts instead of using opts first, so '--no-x' can be picked for a flag.",
+     "id": "S5",
+     "killed": true,
+     "rule": "R2",
+     "rules_hit": [
+      4
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Unknown-name check is skipped under resilient_parsing (shell completion), so bad names go unreported there.",
+     "id": "S6",
+     "killed": true,
+     "rule": "R3",
+     "rules_hit": [
+      3
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Known-name set only includes Options, so an Argument reference is wrongly reported as unknown.",
+     "id": "S7",
+     "killed": true,
+     "rule": "R3",
+     "rules_hit": [
+      2,
+      5,
+      13
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Boolean-flag False exception applies to every Option, so a plain option whose value is False stops counting as provided.",
+     "id": "S8",
+     "killed": true,
+     "rule": "R4",
+     "rules_hit": [
+      4
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "ENVIRONMENT source is dropped from the provided sources, so env-var values do not satisfy requires/conflicts.",
+     "id": "S9",
+     "killed": true,
+     "rule": "R4",
+     "rules_hit": [
+      4
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Requires rules are checked even when the declaring option was not provided (the gate is missing).",
+     "id": "S10",
+     "killed": true,
+     "rule": "R5",
+     "rules_hit": [
+      5,
+      6,
+      8,
+      11,
+      12
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Violation of a requires rule is reported with constraint 'conflicts_with'.",
+     "id": "S11",
+     "killed": true,
+     "rule": "R5",
+     "rules_hit": [
+      5
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Conflict message names the other parameter first, breaking the declaring-option-first rule.",
+     "id": "S12",
+     "killed": true,
+     "rule": "R6",
+     "rules_hit": [
+      4,
+      6,
+      8,
+      11
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "OptionConstraintError is raised without ctx, so the usage line and 'Try --help' hint are lost.",
+     "id": "S13",
+     "killed": true,
+     "rule": "R7",
+     "rules_hit": [
+      7,
+      12
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "requires entries are checked in reverse list order, so a different violation can be reported first.",
+     "id": "S14",
+     "killed": true,
+     "rule": "R8",
+     "rules_hit": [
+      8
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Constraint check runs during resilient parsing, so shell completion raises violations.",
+     "id": "S15",
+     "killed": true,
+     "rule": "R9",
+     "rules_hit": [
+      9
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "PROMPT source is dropped, so a prompted value does not satisfy requires.",
+     "id": "S16",
+     "killed": true,
+     "rule": "R10",
+     "rules_hit": [
+      10,
+      11
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Prompt suppression for conflicts is removed, so a conflicting option still prompts.",
+     "id": "S17",
+     "killed": true,
+     "rule": "R11",
+     "rules_hit": [
+      11
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Reverse conflict direction uses requires instead of conflicts_with, so conflict relations declared on the other option are missed.",
+     "id": "S18",
+     "killed": true,
+     "rule": "R11",
+     "rules_hit": [
+      11
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Help omits no hidden-check, so hidden options are listed in requires/conflicts_with help.",
+     "id": "S19",
+     "killed": true,
+     "rule": "R13",
+     "rules_hit": [
+      13
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Help text reads 'requires <names>' without the colon.",
+     "id": "S20",
+     "killed": true,
+     "rule": "R13",
+     "rules_hit": [
+      13
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "Help extra keys are set even when the shown tuple is empty.",
+     "id": "S21",
+     "killed": true,
+     "rule": "R13",
+     "rules_hit": [
+      13
+     ],
+     "triage": null
+    },
+    {
+     "by": "feature",
+     "description": "to_info_dict always includes 'requires', even when the option has none.",
+     "id": "S22",
+     "killed": true,
+     "rule": "R14",
+     "rules_hit": [
+      14
+     ],
+     "triage": null
+    }
+   ],
+   "killed": 22,
+   "variants": 22
+  },
+  "test_functions": 83,
+  "tests_per_rule": {
+   "R1": 7,
+   "R10": 2,
+   "R11": 8,
+   "R12": 5,
+   "R13": 7,
+   "R14": 3,
+   "R2": 4,
+   "R3": 6,
+   "R4": 12,
+   "R5": 5,
+   "R6": 5,
+   "R7": 4,
+   "R8": 6,
+   "R9": 3
+  }
+ },
+ "status": "accepted",
+ "title": "Add requires/conflicts_with constraints between options"
+}

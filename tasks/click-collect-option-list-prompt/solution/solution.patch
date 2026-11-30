@@ -1,0 +1,232 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..e79be40 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -25,6 +25,7 @@ from .decorators import make_pass_decorator as make_pass_decorator
+ from .decorators import option as option
+ from .decorators import pass_context as pass_context
+ from .decorators import pass_obj as pass_obj
++from .decorators import collect_option as collect_option
+ from .decorators import password_option as password_option
+ from .decorators import version_option as version_option
+ from .exceptions import Abort as Abort
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..4144ed9 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -5,13 +5,19 @@ import typing as t
+ from functools import update_wrapper
+ from gettext import gettext as _
+ 
++from ._utils import UNSET
+ from .core import Argument
+ from .core import Command
+ from .core import Context
+ from .core import Group
+ from .core import Option
+ from .core import Parameter
++from .core import ParameterSource
++from .exceptions import BadParameter
++from .exceptions import MissingParameter
++from .exceptions import UsageError
+ from .globals import get_current_context
++from .termui import prompt
+ from .utils import echo
+ 
+ if t.TYPE_CHECKING:
+@@ -418,6 +424,195 @@ def password_option(*param_decls: str, **kwargs: t.Any) -> t.Callable[[FC], FC]:
+     return option(*param_decls, **kwargs)
+ 
+ 
++class _Converted(tuple):  # type: ignore[type-arg]
++    """Marks a tuple whose items were already converted by the option type."""
++
++    __slots__ = ()
++
++
++class _CollectOption(Option):
++    """An option with ``multiple=True`` that interactively collects its items
++    when no value comes from the command line or the environment.
++
++    :meta private:
++    """
++
++    def __init__(
++        self,
++        param_decls: t.Sequence[str] | None = None,
++        *,
++        item_prompt: str | None = None,
++        min_items: int = 0,
++        max_items: int | None = None,
++        unique: bool = False,
++        **attrs: t.Any,
++    ) -> None:
++        super().__init__(param_decls, **attrs)
++        self.item_prompt = item_prompt
++        self.min_items = min_items
++        self.max_items = max_items
++        self.unique = unique
++
++    def _collect(self, ctx: Context) -> list[t.Any]:
++        """Prompt for items one at a time until an empty line is entered."""
++        if self.item_prompt is not None:
++            label = self.item_prompt
++        else:
++            assert self.name is not None
++            label = self.name.replace("_", " ").capitalize()
++
++        items: list[t.Any] = []
++        end = object()
++
++        def value_proc(raw: str) -> t.Any:
++            if raw == "":
++                return end
++
++            converted = self.type(raw, param=self, ctx=ctx)
++
++            if self.unique and any(converted == item for item in items):
++                raise UsageError(
++                    _("{raw!r} was already entered.").format(raw=raw), ctx=ctx
++                )
++
++            return converted
++
++        while self.max_items is None or len(items) < self.max_items:
++            result = prompt(
++                f"{label} {len(items) + 1}",
++                default="",
++                type=self.type,
++                value_proc=value_proc,
++                show_default=False,
++                show_choices=self.show_choices,
++            )
++
++            if result is end:
++                break
++
++            items.append(result)
++
++        return items
++
++    def consume_value(
++        self, ctx: Context, opts: t.Mapping[str, t.Any]
++    ) -> tuple[t.Any, ParameterSource]:
++        value, source = super().consume_value(ctx, opts)
++
++        if (
++            value is UNSET
++            or source in (ParameterSource.DEFAULT, ParameterSource.DEFAULT_MAP)
++        ) and not ctx.resilient_parsing:
++            items = self._collect(ctx)
++
++            if items:
++                value = _Converted(items)
++
++            source = ParameterSource.PROMPT
++
++        return value, source
++
++    def type_cast_value(self, ctx: Context, value: t.Any) -> t.Any:
++        if isinstance(value, _Converted):
++            return tuple(value)
++
++        return super().type_cast_value(ctx, value)
++
++    def process_value(self, ctx: Context, value: t.Any) -> t.Any:
++        if value is UNSET:
++            converted: tuple[t.Any, ...] = ()
++        else:
++            converted = self.type_cast_value(ctx, value)
++
++            if converted is None:
++                converted = ()
++
++        if self.required and self.value_is_missing(converted):
++            raise MissingParameter(ctx=ctx, param=self)
++
++        count = len(converted)
++
++        if self.max_items is not None and count > self.max_items:
++            raise BadParameter(
++                _("Expected at most {max_items} item(s), got {n}.").format(
++                    max_items=self.max_items, n=count
++                ),
++                ctx=ctx,
++                param=self,
++            )
++
++        if count < self.min_items:
++            raise BadParameter(
++                _("Expected at least {min_items} item(s), got {n}.").format(
++                    min_items=self.min_items, n=count
++                ),
++                ctx=ctx,
++                param=self,
++            )
++
++        return super().process_value(ctx, _Converted(converted))
++
++
++_COLLECT_FORBIDDEN = (
++    "prompt",
++    "multiple",
++    "is_flag",
++    "flag_value",
++    "count",
++    "nargs",
++    "confirmation_prompt",
++    "hide_input",
++    "prompt_required",
++    "cls",
++)
++
++
++def collect_option(
++    *param_decls: str,
++    item_prompt: str | None = None,
++    min_items: int = 0,
++    max_items: int | None = None,
++    unique: bool = False,
++    **kwargs: t.Any,
++) -> t.Callable[[FC], FC]:
++    """Add a ``multiple=True`` option which, when no value comes from the
++    command line or the environment, prompts for items one at a time until
++    an empty line is entered.
++
++    :param param_decls: One or more option names, passed to :func:`option`.
++    :param item_prompt: The label of each prompt, followed by the item
++        number. Defaults to the option name with underscores replaced by
++        spaces and capitalized.
++    :param min_items: Minimum number of items expected.
++    :param max_items: Maximum number of items. Collection ends once reached.
++    :param unique: Reject typed entries equal to an already entered one.
++    :param kwargs: Extra arguments are passed to :func:`option`.
++    """
++    for name in _COLLECT_FORBIDDEN:
++        if name in kwargs:
++            raise TypeError(f"collect_option() does not accept the '{name}' argument.")
++
++    if min_items < 0:
++        raise ValueError("'min_items' must not be negative.")
++
++    if max_items is not None and max_items < 1:
++        raise ValueError("'max_items' must be at least 1.")
++
++    if max_items is not None and max_items < min_items:
++        raise ValueError("'max_items' must not be less than 'min_items'.")
++
++    return option(
++        *param_decls,
++        cls=_CollectOption,
++        multiple=True,
++        item_prompt=item_prompt,
++        min_items=min_items,
++        max_items=max_items,
++        unique=unique,
++        **kwargs,
++    )
++
++
+ def version_option(
+     version: str | None = None,
+     *param_decls: str,

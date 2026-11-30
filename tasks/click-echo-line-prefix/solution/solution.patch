@@ -1,0 +1,128 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..fcd7c3b 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -367,6 +367,7 @@ def get_pager_file(
+ def echo_via_pager(
+     text_or_generator: cabc.Iterable[str] | t.Callable[[], cabc.Iterable[str]] | str,
+     color: bool | None = None,
++    line_prefix: str | None = None,
+ ) -> None:
+     """This function takes a text and shows it via an environment specific
+     pager on stdout.
+@@ -378,7 +379,13 @@ def echo_via_pager(
+                               generator emitting the text to page.
+     :param color: controls if the pager supports ANSI colors or not.  The
+                   default is autodetection.
++    :param line_prefix: if a non-empty string, written at the start of
++                        every line sent to the pager, including the
++                        final appended newline. Lines spanning chunks
++                        get one prefix.
+     """
++    if line_prefix is not None and not isinstance(line_prefix, str):
++        raise TypeError("'line_prefix' must be a string or None.")
+ 
+     if inspect.isgeneratorfunction(text_or_generator):
+         i = t.cast("t.Callable[[], cabc.Iterable[str]]", text_or_generator)()
+@@ -390,8 +397,26 @@ def echo_via_pager(
+     # convert every element of i to a text type if necessary
+     text_generator = (el if isinstance(el, str) else str(el) for el in i)
+ 
++    at_line_start = True
++
+     with get_pager_file(color=color) as pager:
+         for text in itertools.chain(text_generator, "\n"):
++            if line_prefix and text:
++                pieces = text.split("\n")
++                last = len(pieces) - 1
++                parts: list[str] = []
++                for idx, piece in enumerate(pieces):
++                    if piece:
++                        if at_line_start:
++                            parts.append(line_prefix)
++                            at_line_start = False
++                        parts.append(piece)
++                    if idx < last:
++                        if at_line_start:
++                            parts.append(line_prefix)
++                        parts.append("\n")
++                        at_line_start = True
++                text = "".join(parts)
+             pager.write(text)
+             # Flush after each write so a slow generator streams to the pager
+             # incrementally rather than staying invisible until the pipe buffer
+@@ -783,6 +808,7 @@ def secho(
+     nl: bool = True,
+     err: bool = False,
+     color: bool | None = None,
++    line_prefix: str | None = None,
+     **styles: t.Any,
+ ) -> None:
+     """This function combines :func:`echo` and :func:`style` into one
+@@ -803,12 +829,20 @@ def secho(
+         A non-string ``message`` is converted to a string. Bytes are
+         passed through without style applied.
+ 
++    :param line_prefix: Written at the start of every output line, outside
++        of the styling. See :func:`echo`.
++
+     .. versionadded:: 2.0
+     """
++    if line_prefix is not None and not isinstance(line_prefix, str):
++        raise TypeError("'line_prefix' must be a string or None.")
++
+     if message is not None and not isinstance(message, (bytes, bytearray)):
+         message = style(message, **styles)
+ 
+-    return echo(message, file=file, nl=nl, err=err, color=color)
++    return echo(
++        message, file=file, nl=nl, err=err, color=color, line_prefix=line_prefix
++    )
+ 
+ 
+ @t.overload
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..8b5069a 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -243,6 +243,7 @@ def echo(
+     nl: bool = True,
+     err: bool = False,
+     color: bool | None = None,
++    line_prefix: str | None = None,
+ ) -> None:
+     """Print a message and newline to stdout or a file. This should be
+     used instead of :func:`print` because it provides better support
+@@ -266,6 +267,8 @@ def echo(
+     :param color: Force showing or hiding colors and other styles. By
+         default Click will remove color if the output does not look like
+         an interactive terminal.
++    :param line_prefix: If a non-empty string, written at the start of
++        every line of output. Not supported with bytes messages.
+ 
+     .. versionchanged:: 8.5.0
+         Colorama is no longer used for color on Windows.
+@@ -284,6 +287,12 @@ def echo(
+     .. versionchanged:: 2.0
+         Support colors on Windows if colorama is installed.
+     """
++    if line_prefix is not None and not isinstance(line_prefix, str):
++        raise TypeError("'line_prefix' must be a string or None.")
++
++    if line_prefix and isinstance(message, (bytes, bytearray)):
++        raise TypeError("'line_prefix' cannot be used with a bytes message.")
++
+     if file is None:
+         if err:
+             file = _default_text_stderr()
+@@ -309,6 +318,10 @@ def echo(
+         else:
+             out += b"\n"
+ 
++    if line_prefix and out:
++        # ``out`` is text here, bytes were rejected above.
++        out = line_prefix + out[:-1].replace("\n", "\n" + line_prefix) + out[-1:]
++
+     if not out:
+         file.flush()
+         return

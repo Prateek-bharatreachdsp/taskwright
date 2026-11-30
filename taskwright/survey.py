@@ -75,6 +75,7 @@ class Cell:
     seam: str
     archetype: str
     partner: str
+    tier: str = "standard"
 
 
 def plan(cfg: Config, seams: list[Seam], n: int) -> list[Cell]:
@@ -82,6 +83,7 @@ def plan(cfg: Config, seams: list[Seam], n: int) -> list[Cell]:
     archetype until every one has been used, and files are spread before they repeat."""
     seed = str(cfg.plan["seed"])
     arch = [a["id"] for a in cfg.plan["archetypes"]]
+    tiers = cfg.plan.get("tiers", ["standard"])
 
     def noise(*parts: str) -> float:
         return int(hashlib.sha256("|".join((seed, *parts)).encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
@@ -107,7 +109,8 @@ def plan(cfg: Config, seams: list[Seam], n: int) -> list[Cell]:
         s, a = best
         partners = [p for p in seams if p.file != s.file] or seams
         partner = min(partners, key=lambda p: (sum(c.partner == p.id for c in cells), noise(p.id, s.id, a)))
-        cells.append(Cell(f"c{len(cells) + 1:02d}-{s.id.lower().replace('.', '-')}-{a}", s.id, a, partner.id))
+        cells.append(Cell(f"c{len(cells) + 1:02d}-{s.id.lower().replace('.', '-')}-{a}", s.id, a, partner.id,
+                          tiers[len(cells) % len(tiers)]))
     return cells
 
 

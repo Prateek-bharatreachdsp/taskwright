@@ -1,0 +1,44 @@
+schema_version = "1.4"
+
+# Only the package source leaves the agent's sandbox. Grading happens in a fresh one.
+artifacts = [{ source = "/app/src/click", destination = "src/click", exclude = ["__pycache__"] }]
+
+[task]
+name = "taskwright/click-echo-line-prefix"
+description = "Add a line_prefix option to echo, secho and echo_via_pager"
+keywords = ["feature", "python", "click", "rendering"]
+
+[metadata]
+repository = "pallets/click"
+repository_url = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_tag = "8.5.1"
+repository_license = "BSD-3-Clause"
+task_license = "MIT"
+language = "python"
+test_runner = "pytest"
+category = "feature-development"
+difficulty = "standard"
+feature_tests = 53
+regression_tests = 2440
+
+[metadata.taskwright]
+version = "0.1.0"
+subsystem = "utils"
+archetype = "rendering"
+rules = 12
+solution_sha256 = "7dcdf0e18abb3c58f0d3574b5a2b9d7a711f07629778db4804947d663b198ec8"
+
+[agent]
+user = "agent"
+timeout_sec = 2700.0
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 1200.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 10240

@@ -25,12 +25,12 @@ from . import repo
 READ = ("Read", "Grep", "Glob")
 WRITE = (*READ, "Edit", "Write")
 LIMIT = re.compile(r"usage limit|limit reached|extra usage|out of (?:usage|credit)|credit balance|"
-                   r"billing|rate.?limit|quota", re.I)
+                   r"billing|rate.?limit|quota|authenticat|API Error: 40[13]", re.I)
 _lock = threading.Lock()
 
 
 class BudgetStop(RuntimeError):
-    """Raised at the configured cap or at the first usage-limit or billing message."""
+    """Raised at the configured cap, or at the first usage-limit, billing or sign-in error."""
 
 
 class CassetteMiss(RuntimeError):
@@ -73,7 +73,7 @@ class LLM:
                 raise CassetteMiss(f"{path.name}: no recording for {self.candidate}")
             rec = self._live(stage, role, model, prompt, cwd, tools, schema)
             rec["key"] = key
-            write_json(path, rec)
+            write_json(path, rec, sort=False)  # key order is part of later prompts
         else:
             if rec["key"] != key:
                 self.drift.append(path.name)
@@ -96,13 +96,20 @@ class LLM:
         cmd = ["claude", "-p", "--model", model, "--output-format", "json", "--restricted", "--safe-mode",
                "--strict-mcp-config", "--no-session-persistence", "--permission-mode", "acceptEdits",
                "--permission-prompts", "none", "--tools", ",".join(tools)]
+        if self.cfg.data.get("effort", {}).get(role):
+            cmd += ["--effort", self.cfg.effort[role]]
         if schema:
             cmd += ["--json-schema", json.dumps(schema)]
         env = {"PATH": os.environ["PATH"], "HOME": os.environ["HOME"], "CLAUDE_CONFIG_DIR": str(home),
                "DISABLE_AUTOUPDATER": "1", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1", "LANG": "en_US.UTF-8",
                **token}
         start = time.time()
-        r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=cwd, env=env, timeout=3600)
+        try:
+            r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=cwd, env=env, timeout=1200)
+        except subprocess.TimeoutExpired:  # a dropped connection, for example after the machine slept
+            repo.reset(cwd) if tools == READ else repo.git("checkout", "-q", snapshot, "--", ".", cwd=cwd)
+            self._spend()
+            r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=cwd, env=env, timeout=1200)
         try:
             out = json.loads(r.stdout)
         except ValueError:
@@ -122,6 +129,7 @@ class LLM:
         return {"stage": stage, "role": role, "model": model, "prompt": prompt, "tools": list(tools),
                 "text": text, "data": data, "diff": diff, "seconds": round(time.time() - start, 1),
                 "turns": out.get("num_turns"), "models_used": sorted(used),
+                "api_equivalent_usd": out.get("total_cost_usd"),
                 "usage": {k: v for k, v in (out.get("usage") or {}).items() if isinstance(v, int)}}
 
     def _spend(self) -> None:

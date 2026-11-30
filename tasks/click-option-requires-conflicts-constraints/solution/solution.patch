@@ -1,0 +1,350 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..e97be43 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -36,6 +36,7 @@ from .exceptions import FileError as FileError
+ from .exceptions import MissingParameter as MissingParameter
+ from .exceptions import NoSuchCommand as NoSuchCommand
+ from .exceptions import NoSuchOption as NoSuchOption
++from .exceptions import OptionConstraintError as OptionConstraintError
+ from .exceptions import UsageError as UsageError
+ from .formatting import HelpFormatter as HelpFormatter
+ from .formatting import wrap_text as wrap_text
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..b45de51 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -30,6 +30,7 @@ from .exceptions import Exit
+ from .exceptions import MissingParameter
+ from .exceptions import NoArgsIsHelpError
+ from .exceptions import NoSuchCommand
++from .exceptions import OptionConstraintError
+ from .exceptions import UsageError
+ from .formatting import HelpFormatter
+ from .formatting import join_options
+@@ -144,6 +145,118 @@ def augment_usage_errors(
+         raise
+ 
+ 
++def _normalize_names(names: str | cabc.Sequence[str] | None) -> tuple[str, ...]:
++    """Normalize a ``requires``/``conflicts_with`` value to a tuple of names."""
++    if names is None:
++        return ()
++
++    if isinstance(names, str):
++        return (names,)
++
++    return tuple(names)
++
++
++def _param_display_name(param: Parameter) -> str:
++    """Return the name used to refer to ``param`` in messages and help."""
++    if isinstance(param, Option):
++        candidates = param.opts or param.secondary_opts
++
++        if candidates:
++            return max(candidates, key=len)
++
++        return param.name or ""
++
++    return param.human_readable_name
++
++
++def _is_provided(ctx: Context, name: str) -> bool:
++    """Whether the parameter ``name`` got its value from the command line, an
++    environment variable or a prompt.
++    """
++    source = ctx.get_parameter_source(name)
++
++    if source not in (
++        ParameterSource.COMMANDLINE,
++        ParameterSource.ENVIRONMENT,
++        ParameterSource.PROMPT,
++    ):
++        return False
++
++    if name in ctx.params and ctx.params[name] is False:
++        for param in ctx.command.get_params(ctx):
++            if (
++                param.name == name
++                and isinstance(param, Option)
++                and param.is_bool_flag
++            ):
++                return False
++
++    return True
++
++
++def _check_option_names(ctx: Context, params: cabc.Sequence[Parameter]) -> None:
++    """Raise :exc:`TypeError` if an option refers to an unknown parameter."""
++    known = {param.name for param in params}
++
++    for param in params:
++        if not isinstance(param, Option):
++            continue
++
++        for other in (*param.requires, *param.conflicts_with):
++            if other not in known:
++                raise TypeError(
++                    f"Option {_param_display_name(param)!r} refers to unknown"
++                    f" parameter {other!r}."
++                )
++
++
++def _check_option_constraints(ctx: Context, params: cabc.Sequence[Parameter]) -> None:
++    """Raise :exc:`OptionConstraintError` for the first violated
++    ``requires``/``conflicts_with`` rule.
++    """
++    by_name: dict[str | None, Parameter] = {}
++
++    for param in params:
++        by_name.setdefault(param.name, param)
++
++    for param in params:
++        if (
++            not isinstance(param, Option)
++            or param.name is None
++            or not (param.requires or param.conflicts_with)
++            or not _is_provided(ctx, param.name)
++        ):
++            continue
++
++        opt_name = _param_display_name(param)
++
++        for other in param.requires:
++            if not _is_provided(ctx, other):
++                other_name = _param_display_name(by_name[other])
++                raise OptionConstraintError(
++                    opt_name,
++                    other_name,
++                    "requires",
++                    _("Option {opt!r} requires {other!r}.").format(
++                        opt=opt_name, other=other_name
++                    ),
++                    ctx=ctx,
++                )
++
++        for other in param.conflicts_with:
++            if _is_provided(ctx, other):
++                other_name = _param_display_name(by_name[other])
++                raise OptionConstraintError(
++                    opt_name,
++                    other_name,
++                    "conflicts_with",
++                    _("Option {opt!r} cannot be used together with {other!r}.").format(
++                        opt=opt_name, other=other_name
++                    ),
++                    ctx=ctx,
++                )
++
++
+ def iter_params_for_processing(
+     invocation_order: cabc.Sequence[Parameter],
+     declaration_order: cabc.Sequence[Parameter],
+@@ -1368,10 +1481,13 @@ class Command:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+ 
++        all_params = self.get_params(ctx)
++        _check_option_names(ctx, all_params)
++
+         parser = self.make_parser(ctx)
+         opts, args, param_order = parser.parse_args(args=args)
+ 
+-        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
++        for param in iter_params_for_processing(param_order, all_params):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+@@ -1384,6 +1500,9 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        if not ctx.resilient_parsing:
++            _check_option_constraints(ctx, all_params)
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+@@ -2979,6 +3098,8 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    requires: tuple[str, ...]
++    conflicts_with: tuple[str, ...]
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3120,8 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        requires: str | cabc.Sequence[str] | None = None,
++        conflicts_with: str | cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3010,6 +3133,23 @@ class Option(Parameter):
+             **attrs,
+         )
+ 
++        self.requires = _normalize_names(requires)
++        self.conflicts_with = _normalize_names(conflicts_with)
++
++        if self.name is not None and (
++            self.name in self.requires or self.name in self.conflicts_with
++        ):
++            raise ValueError(
++                f"Option {self.name!r} cannot require or conflict with itself."
++            )
++
++        for other in self.requires:
++            if other in self.conflicts_with:
++                raise ValueError(
++                    f"Option {self.name!r} lists {other!r} in both 'requires'"
++                    " and 'conflicts_with'."
++                )
++
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.
+         if prompt is True:
+@@ -3217,6 +3357,13 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++
++        if self.requires:
++            info_dict["requires"] = list(self.requires)
++
++        if self.conflicts_with:
++            info_dict["conflicts_with"] = list(self.conflicts_with)
++
+         return info_dict
+ 
+     def get_default(
+@@ -3413,6 +3560,16 @@ class Option(Parameter):
+             extra_items.append(extra["range"])
+         if "required" in extra:
+             extra_items.append(_(extra["required"]))
++        if "requires" in extra:
++            extra_items.append(
++                _("requires: {names}").format(names=", ".join(extra["requires"]))
++            )
++        if "conflicts_with" in extra:
++            extra_items.append(
++                _("conflicts with: {names}").format(
++                    names=", ".join(extra["conflicts_with"])
++                )
++            )
+ 
+         if extra_items:
+             extra_str = "; ".join(extra_items)
+@@ -3501,6 +3658,26 @@ class Option(Parameter):
+         if self.required:
+             extra["required"] = "required"
+ 
++        if self.requires or self.conflicts_with:
++            params = {p.name: p for p in ctx.command.get_params(ctx)}
++
++            for key, names in (
++                ("requires", self.requires),
++                ("conflicts_with", self.conflicts_with),
++            ):
++                shown = []
++
++                for name in names:
++                    other = params.get(name)
++
++                    if other is None or (isinstance(other, Option) and other.hidden):
++                        continue
++
++                    shown.append(_param_display_name(other))
++
++                if shown:
++                    extra[key] = tuple(shown)  # type: ignore[literal-required]
++
+         return extra
+ 
+     def prompt_for_value(self, ctx: Context) -> t.Any:
+@@ -3674,12 +3851,33 @@ class Option(Parameter):
+             and self.prompt is not None
+             and (self.required or self.prompt_required)
+             and not ctx.resilient_parsing
++            and not self._has_provided_conflict(ctx)
+         ):
+             value = self.prompt_for_value(ctx)
+             source = ParameterSource.PROMPT
+ 
+         return value, source
+ 
++    def _has_provided_conflict(self, ctx: Context) -> bool:
++        """Whether a parameter in a conflict relation with this option already
++        counts as provided in ``ctx``.
++        """
++        if self.name is None:
++            return False
++
++        names = set(self.conflicts_with)
++
++        for param in ctx.command.get_params(ctx):
++            if (
++                isinstance(param, Option)
++                and param.name is not None
++                and self.name in param.conflicts_with
++            ):
++                names.add(param.name)
++
++        names.discard(self.name)
++        return any(_is_provided(ctx, name) for name in names)
++
+     def process_value(self, ctx: Context, value: t.Any) -> t.Any:
+         # process_value has to be overridden on Options in order to capture
+         # `value == UNSET` cases before `type_cast_value()` gets called.
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..4b49c68 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -320,6 +320,33 @@ class BadOptionUsage(UsageError):
+         self.option_name = option_name
+ 
+ 
++class OptionConstraintError(BadOptionUsage):
++    """Raised if a ``requires`` or ``conflicts_with`` rule between
++    parameters is violated.
++
++    :param option_name: display name of the option declaring the rule.
++    :param other_name: display name of the other parameter.
++    :param constraint: either ``"requires"`` or ``"conflicts_with"``.
++    :param message: the error message.
++    :param ctx: the context of the command.
++    """
++
++    other_name: t.Final[str]
++    constraint: t.Final[str]
++
++    def __init__(
++        self,
++        option_name: str,
++        other_name: str,
++        constraint: str,
++        message: str,
++        ctx: Context | None = None,
++    ) -> None:
++        super().__init__(option_name, message, ctx)
++        self.other_name = other_name
++        self.constraint = constraint
++
++
+ class BadArgumentUsage(UsageError):
+     """Raised if an argument is generally supplied but the use of the argument
+     was incorrect.  This is for instance raised if the number of values
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..aaf7531 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1435,3 +1435,5 @@ class OptionHelpExtra(t.TypedDict, total=False):
+     default: str
+     range: str
+     required: str
++    requires: tuple[str, ...]
++    conflicts_with: tuple[str, ...]
