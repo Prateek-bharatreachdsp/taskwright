@@ -12,8 +12,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: ./judge.sh
-      - run: .venv/bin/python -m pytest -q
+      - name: Install
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -q -r requirements.lock
+          .venv/bin/python -m pip install -q --no-deps --no-build-isolation -e .
+      - name: Unit tests and scripted factory run
+        run: .venv/bin/python -m pytest -q
+      - name: Judge script
+        run: ./judge.sh
   full:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
