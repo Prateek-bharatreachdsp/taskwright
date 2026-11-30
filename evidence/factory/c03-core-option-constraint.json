@@ -140,6 +140,25 @@
    "variants": 22
   },
   {
+   "added": 0,
+   "decisions": {
+    "equivalent": 1,
+    "test": 0,
+    "unspecified": 2
+   },
+   "dropped": {},
+   "label": "closing",
+   "stage": "strengthen"
+  },
+  {
+   "killed": 110,
+   "open": 0,
+   "run": 120,
+   "saboteurs": 22,
+   "saboteurs_killed": 22,
+   "stage": "closing"
+  },
+  {
    "broken": 0,
    "round": 0,
    "stage": "regression",
@@ -198,9 +217,9 @@
      "new": "True",
      "old": "candidates",
      "triage": {
-      "decision": "test",
+      "decision": "equivalent",
       "id": "M1",
-      "reason": "Option with no opts would crash on max([]); test with name-only option."
+      "reason": "The branch only differs when both opts and secondary_opts are empty. Option's constructor can't produce that state, because it raises TypeError when no option strings are declared. Whenever candidates is non-empty, `if True` behaves the same as `if candidates`."
      }
     },
     {
@@ -208,9 +227,9 @@
      "new": "None",
      "old": "param.name or \"\"",
      "triage": {
-      "decision": "test",
+      "decision": "unspecified",
       "id": "M2",
-      "reason": "Name-only option display name falls back to name; test checks message."
+      "reason": "The fallback after the empty-candidates check is only reachable for an Option with no option strings at all, which can't be built through the public interface. R2 doesn't say what the display name is in that case."
      }
     },
     {
@@ -218,9 +237,9 @@
      "new": " and ",
      "old": " or ",
      "triage": {
-      "decision": "test",
+      "decision": "unspecified",
       "id": "M3",
-      "reason": "Same name-only fallback test catches empty-string name."
+      "reason": "This is the same unreachable fallback line. Changing `or` to `and` alters the return value only when opts and secondary_opts are both empty. R2 doesn't define that case, and the public constructor can't produce it."
      }
     },
     {
@@ -294,8 +313,8 @@
      }
     }
    ],
-   "survivors_equivalent_or_unspecified": 7,
-   "survivors_open": 3
+   "survivors_equivalent_or_unspecified": 10,
+   "survivors_open": 0
   },
   "patch_added": 229,
   "patch_files": [

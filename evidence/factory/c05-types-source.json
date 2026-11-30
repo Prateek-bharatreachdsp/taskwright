@@ -232,6 +232,25 @@
    "variants": 12
   },
   {
+   "added": 3,
+   "decisions": {
+    "equivalent": 1,
+    "test": 3,
+    "unspecified": 0
+   },
+   "dropped": {},
+   "label": "closing",
+   "stage": "strengthen"
+  },
+  {
+   "killed": 80,
+   "open": 0,
+   "run": 82,
+   "saboteurs": 12,
+   "saboteurs_killed": 11,
+   "stage": "closing"
+  },
+  {
    "broken": 0,
    "round": 0,
    "stage": "regression",
@@ -252,15 +271,15 @@
    "upstream": "main"
   },
   {
-   "f2p": 82,
-   "guards": 12,
+   "f2p": 83,
+   "guards": 14,
    "rules": 16,
    "stage": "accepted"
   },
   {
    "stage": "emitted",
    "task": "click-param-type-preset-values",
-   "tree": "5a40d19154322828b162d1c8db4fd53f29c218020222429c415ca98942e59c5b"
+   "tree": "9bd97fd96dd92924544d5d5aa5887332aa214952376dad49dfbff7a0556d0f06"
   }
  ],
  "reason": "",
@@ -268,22 +287,22 @@
  "slug": "param-type-preset-values",
  "stats": {
   "blind_final": {
-   "passed": 82,
-   "total": 82
+   "passed": 83,
+   "total": 83
   },
   "blind_first_try": {
    "passed": 92,
    "total": 92
   },
-  "f2p": 82,
-  "guards": 12,
+  "f2p": 83,
+  "guards": 14,
   "mutation": {
    "generated": 82,
-   "killed": 78,
-   "killed_by_feature": 75,
-   "killed_by_regression": 3,
+   "killed": 80,
+   "killed_by_feature": 78,
+   "killed_by_regression": 2,
    "run": 82,
-   "score": 0.9512,
+   "score": 0.9756,
    "survivors": [
     {
      "id": "core.py:218:const:6739",
@@ -296,16 +315,6 @@
      }
     },
     {
-     "id": "core.py:3754:const:146276",
-     "new": "\"__init__() got an unexpected keyword argument 'multiple'.XX\"",
-     "old": "\"__init__() got an unexpected keyword argument 'multiple'.\"",
-     "triage": {
-      "decision": "test",
-      "id": "M2",
-      "reason": "Document says the existing multiple TypeError is unchanged; test checks exact message."
-     }
-    },
-    {
      "id": "core.py:3771:const:147118",
      "new": "2",
      "old": "1",
@@ -314,20 +323,10 @@
       "id": "M3",
       "reason": "Default nargs 1 vs 2 both give >0 true; absent nargs is required either way."
      }
-    },
-    {
-     "id": "core.py:3771:compare:147120",
-     "new": " >= ",
-     "old": " > ",
-     "triage": {
-      "decision": "test",
-      "id": "M4",
-      "reason": "Auto-detection of requiredness with nargs=0 differs (> vs >=); existing auto-detection must be kept."
-     }
     }
    ],
    "survivors_equivalent_or_unspecified": 2,
-   "survivors_open": 2
+   "survivors_open": 0
   },
   "patch_added": 103,
   "patch_files": [
@@ -338,16 +337,18 @@
   "sabotage": {
    "detail": [
     {
-     "by": "regression",
+     "by": "feature",
      "description": "FloatRange converts the preset before the open-bound/clamp TypeError check, so min_open=True, clamp=True with a preset raises the wrong error (or a RuntimeError from _clamp) instead of the unchanged TypeError.",
      "id": "S1",
-     "killed": false,
+     "killed": true,
      "rule": "R1",
-     "rules_hit": [],
+     "rules_hit": [
+      1
+     ],
      "triage": {
       "decision": "test",
       "id": "S1",
-      "reason": "Added test that FloatRange(min_open, clamp, preset) raises the unchanged TypeError."
+      "reason": "Existing test used preset=5 which clamps to max without error; added preset=-1 with min_open so wrong order gives RuntimeError."
      }
     },
     {
@@ -370,9 +371,9 @@
      "rule": "R1",
      "rules_hit": [],
      "triage": {
-      "decision": "test",
+      "decision": "equivalent",
       "id": "S3",
-      "reason": "Added test asserting exact ValueError message 'Invalid preset: ...' without prefix."
+      "reason": "BadParameter/ClickException __str__ returns the raw message without the 'Invalid value' prefix, so str(e) equals e.message."
      }
     },
     {
@@ -481,12 +482,12 @@
      "triage": null
     }
    ],
-   "killed": 10,
+   "killed": 11,
    "variants": 12
   },
-  "test_functions": 86,
+  "test_functions": 89,
   "tests_per_rule": {
-   "R1": 12,
+   "R1": 13,
    "R10": 1,
    "R11": 2,
    "R12": 2,
@@ -499,7 +500,7 @@
    "R4": 3,
    "R5": 2,
    "R6": 10,
-   "R7": 7,
+   "R7": 9,
    "R8": 7,
    "R9": 10
   }

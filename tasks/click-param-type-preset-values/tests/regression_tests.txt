@@ -15,7 +15,7 @@ tests/test_imports.py	1
 tests/test_info_dict.py	38
 tests/test_normalization.py	3
 tests/test_options.py	676
-tests/test_param_type_preset_values.py	12
+tests/test_param_type_preset_values.py	14
 tests/test_parser.py	7
 tests/test_shell_completion.py	58
 tests/test_stream_lifecycle.py	24

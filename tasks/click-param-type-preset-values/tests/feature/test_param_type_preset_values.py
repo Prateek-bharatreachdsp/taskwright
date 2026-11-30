@@ -35,6 +35,22 @@ def test_r01_float_range_open_clamp_typeerror_before_preset():
     assert str(ei.value) == "Clamping is not supported for open bounds."
 
 
+def test_r01_float_range_open_clamp_typeerror_not_runtimeerror():
+    with pytest.raises(TypeError) as ei:
+        click.FloatRange(0, 1, min_open=True, clamp=True, preset=-1)
+    assert str(ei.value) == "Clamping is not supported for open bounds."
+
+
+def test_r07_argument_multiple_typeerror_message():
+    with pytest.raises(TypeError) as ei:
+        click.Argument(["x"], multiple=True)
+    assert str(ei.value) == "__init__() got an unexpected keyword argument 'multiple'."
+
+
+def test_r07_argument_nargs_zero_not_required():
+    assert click.Argument(["x"], nargs=0).required is False
+
+
 def test_r01_invalid_preset_message_exact():
     with pytest.raises(ValueError) as ei:
         click.IntRange(0, 10, preset=20)

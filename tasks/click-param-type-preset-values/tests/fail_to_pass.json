@@ -3,6 +3,7 @@
  "tests/test_param_type_preset_values.py::test_r01_choice_enum_name_matching",
  "tests/test_param_type_preset_values.py::test_r01_float_open_clamp_typeerror_first",
  "tests/test_param_type_preset_values.py::test_r01_float_range_open_clamp_typeerror_before_preset",
+ "tests/test_param_type_preset_values.py::test_r01_float_range_open_clamp_typeerror_not_runtimeerror",
  "tests/test_param_type_preset_values.py::test_r01_int_range_lossy_conversion",
  "tests/test_param_type_preset_values.py::test_r01_invalid_choice_preset_message",
  "tests/test_param_type_preset_values.py::test_r01_invalid_float_preset",

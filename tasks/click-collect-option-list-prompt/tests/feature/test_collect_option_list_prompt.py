@@ -608,6 +608,50 @@ def test_r09_max_default_exact_line():
     )
 
 
+@pytest.mark.parametrize("envval", [" ", "   ", "\t", " \n "])
+@pytest.mark.parametrize("kind", ["str", "int", "choice"])
+def test_r08_whitespace_env_never_prompts(envval, kind):
+    kw = {}
+    if kind == "int":
+        kw["type"] = int
+    elif kind == "choice":
+        kw["type"] = click.Choice(["a", "b"])
+    r = run(make("--tag", envvar="TAGS", **kw), env={"TAGS": envval}, input="a\n\n")
+    assert r.exit_code == 0
+    assert "Tag 1" not in r.output
+    assert lines(r) == ["()", "source=ENVIRONMENT"]
+
+
+def test_r08_whitespace_auto_envvar_never_prompts():
+    r = run(make("--tag"), env={"APP_TAG": " "}, auto_envvar_prefix="APP", input="a\n\n")
+    assert r.exit_code == 0
+    assert "Tag 1" not in r.output
+    assert lines(r) == ["()", "source=ENVIRONMENT"]
+
+
+def test_r08_whitespace_env_with_default_not_used_nor_prompted():
+    r = run(
+        make("--tag", envvar="TAGS", default=["x"]),
+        env={"TAGS": " "},
+        input="a\n\n",
+    )
+    assert "Tag 1" not in r.output
+    assert lines(r) == ["()", "source=ENVIRONMENT"]
+
+
+def test_r08_whitespace_env_callback_gets_empty_tuple():
+    seen = []
+
+    def cb(c, p, v):
+        seen.append(v)
+        return v
+
+    r = run(make("--tag", envvar="TAGS", callback=cb), env={"TAGS": " "}, input="a\n\n")
+    assert r.exit_code == 0
+    assert seen == [()]
+    assert "Tag 1" not in r.output
+
+
 def test_r14_eof_aborts():
     r = run(make("--tag"), input="a\n")
     assert r.exit_code == 1

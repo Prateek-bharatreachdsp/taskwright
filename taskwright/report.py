@@ -260,8 +260,39 @@ def dashboard(cfg: Config, d: dict) -> str:
     return "\n".join(out) + "</main></html>\n"
 
 
+def summary_md(d: dict) -> str:
+    t = tally(d)
+    head = ["task", "what it adds", "difficulty slot", "rules", "fail-to-pass", "mutants killed", "wrong solutions caught"]
+    body = [[f"[`{k['id']}`](tasks/{k['id']})", k["title"], k["meta"].get("difficulty", ""), k["stats"].get("rules", ""),
+             k["stats"].get("f2p", ""), "{killed}/{run}".format(**k["stats"]["mutation"]),
+             "{killed}/{variants}".format(**k["stats"]["sabotage"])] for k in d["tasks"] if k["stats"]]
+    lines = [f"- nop: {t['nop_ok']} of {t['nop']} Harbor trials at 0.0 with every regression test passing. "
+             f"Oracle: {t['oracle_ok']} of {t['oracle']} at 1.0.",
+             f"- Cheating agents run through Harbor: {t['attacks_ok']} of {t['attacks']} blocked.",
+             f"- Mutants: {t['mut_killed']} of {t['mut_run']} killed; {t['mut_open']} survivors without a recorded reason. "
+             f"Plausible wrong solutions: {t['sab_killed']} of {t['sab_run']} caught."]
+    if d["distinct"]:
+        off = [c for c in d["distinct"]["cells"] if c["tests"] != c["solution"]]
+        lines.append(f"- Distinctness: {sum(c['passed'] for c in off)} of {sum(c['total'] for c in off)} feature tests pass "
+                     "on another task's solution.")
+    if d["agents"]:
+        per = {}
+        for a in d["agents"]:
+            per.setdefault(a["model"], []).extend(x["reward"] for x in a["trials"])
+        lines.append("- Real agents (Claude Code through Harbor): " + "; ".join(
+            f"{m}: {sum(r == 1.0 for r in rs)} of {len(rs)} solved" for m, rs in sorted(per.items())) + ".")
+    if d["replay"]:
+        lines.append(f"- Replay without a key: byte-identical packages: {str(d['replay']['identical']).lower()}.")
+    return "## Results\n\n" + md_table(head, body) + "\n\n" + "\n".join(lines)
+
+
 def build(cfg: Config) -> None:
     d = collect(cfg)
+    readme = cfg.root / "README.md"
+    a, b = "<!-- results:start -->", "<!-- results:end -->"
+    text = readme.read_text()
+    if a in text:
+        readme.write_text(text[: text.index(a) + len(a)] + "\n" + summary_md(d) + "\n" + text[text.index(b):])
     (cfg.evidence / "REPORT.md").write_text(markdown(cfg, d))
     (cfg.evidence / "dashboard.html").write_text(dashboard(cfg, d))
     (cfg.evidence / "summary.json").write_text(json.dumps(tally(d), indent=1) + "\n")

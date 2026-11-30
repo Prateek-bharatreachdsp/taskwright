@@ -19,8 +19,8 @@ language = "python"
 test_runner = "pytest"
 category = "feature-development"
 difficulty = "hard"
-feature_tests = 82
-regression_tests = 2446
+feature_tests = 83
+regression_tests = 2448
 
 [metadata.taskwright]
 version = "0.1.0"

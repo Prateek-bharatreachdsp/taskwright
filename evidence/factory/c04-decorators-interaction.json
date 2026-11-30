@@ -237,6 +237,25 @@
    "variants": 17
   },
   {
+   "added": 4,
+   "decisions": {
+    "equivalent": 7,
+    "test": 1,
+    "unspecified": 0
+   },
+   "dropped": {},
+   "label": "closing",
+   "stage": "strengthen"
+  },
+  {
+   "killed": 113,
+   "open": 0,
+   "run": 120,
+   "saboteurs": 17,
+   "saboteurs_killed": 16,
+   "stage": "closing"
+  },
+  {
    "broken": 0,
    "round": 0,
    "stage": "regression",
@@ -257,7 +276,7 @@
    "upstream": "main"
   },
   {
-   "f2p": 79,
+   "f2p": 94,
    "guards": 4,
    "rules": 14,
    "stage": "accepted"
@@ -265,7 +284,7 @@
   {
    "stage": "emitted",
    "task": "click-collect-option-list-prompt",
-   "tree": "57e5266f796ffffd1538dae73b0ac0c1a57e88579db6878bc9bab47f0c822c77"
+   "tree": "728f763302bd6d120f52b2b26144fd311ae306041742aa48c9ba16ed2c8a839b"
   }
  ],
  "reason": "",
@@ -273,14 +292,14 @@
  "slug": "collect-option-list-prompt",
  "stats": {
   "blind_final": {
-   "passed": 79,
-   "total": 79
+   "passed": 94,
+   "total": 94
   },
   "blind_first_try": {
    "passed": 69,
    "total": 69
   },
-  "f2p": 79,
+  "f2p": 94,
   "guards": 4,
   "mutation": {
    "generated": 131,
@@ -295,9 +314,9 @@
      "new": "1",
      "old": "0",
      "triage": {
-      "decision": "test",
+      "decision": "equivalent",
       "id": "M1",
-      "reason": "min_items default must be 0; empty input succeeds"
+      "reason": "The Option subclass __init__ default for min_items is never used because the collect_option decorator always passes min_items explicitly (its own default is 0), and the class is private."
      }
     },
     {
@@ -305,9 +324,9 @@
      "new": "True",
      "old": "False",
      "triage": {
-      "decision": "test",
+      "decision": "equivalent",
       "id": "M2",
-      "reason": "unique default False; duplicates allowed"
+      "reason": "The class-level default for unique is never used; the public decorator always passes unique explicitly."
      }
     },
     {
@@ -315,9 +334,9 @@
      "new": "False",
      "old": "converted is None",
      "triage": {
-      "decision": "test",
-      "id": "M5",
-      "reason": "None default_map value gives ()"
+      "decision": "equivalent",
+      "id": "M3",
+      "reason": "Option.type_cast_value already turns None into () for multiple options, so the None check is redundant. Existing default_map None test covers the observable behavior."
      }
     },
     {
@@ -325,9 +344,9 @@
      "new": "",
      "old": "ctx=ctx,",
      "triage": {
-      "decision": "test",
-      "id": "M6",
-      "reason": "MissingParameter needs ctx for usage output"
+      "decision": "equivalent",
+      "id": "M4",
+      "reason": "process_value runs inside Context.augment_usage_errors, which fills in a missing ctx on BadParameter/MissingParameter, so output and exit code are identical."
      }
     },
     {
@@ -335,9 +354,9 @@
      "new": "",
      "old": "ctx=ctx,",
      "triage": {
-      "decision": "test",
-      "id": "M8",
-      "reason": "usage output requires ctx"
+      "decision": "equivalent",
+      "id": "M5",
+      "reason": "BadParameter raised from process_value gets its ctx filled in by augment_usage_errors, so usage output is unchanged."
      }
     },
     {
@@ -345,9 +364,9 @@
      "new": "",
      "old": "param=self,",
      "triage": {
-      "decision": "test",
-      "id": "M9",
-      "reason": "param hint requires param"
+      "decision": "equivalent",
+      "id": "M6",
+      "reason": "augment_usage_errors sets e.param when it is None, so the param hint in the error message is unchanged."
      }
     },
     {
@@ -355,14 +374,14 @@
      "new": "",
      "old": "ctx=ctx,",
      "triage": {
-      "decision": "test",
-      "id": "M11",
-      "reason": "usage output requires ctx for min error"
+      "decision": "equivalent",
+      "id": "M7",
+      "reason": "Same as M5 for the min_items error: ctx is filled in by augment_usage_errors, so no observable difference."
      }
     }
    ],
-   "survivors_equivalent_or_unspecified": 0,
-   "survivors_open": 7
+   "survivors_equivalent_or_unspecified": 7,
+   "survivors_open": 0
   },
   "patch_added": 196,
   "patch_files": [
@@ -517,7 +536,7 @@
      "triage": {
       "decision": "test",
       "id": "S12",
-      "reason": "Violates R8: whitespace-only env value must not prompt; added tests supplying input and min_items to detect a prompt."
+      "reason": "R8 says a whitespace-only env value counts as supplied: no prompt, source ENVIRONMENT, value (). Added parametrized tests over whitespace values and item types, plus auto_envvar_prefix, a default that must be ignored, and a callback that must receive ()."
      }
     },
     {
@@ -580,7 +599,7 @@
    "killed": 16,
    "variants": 17
   },
-  "test_functions": 74,
+  "test_functions": 78,
   "tests_per_rule": {
    "R1": 4,
    "R10": 6,
@@ -594,7 +613,7 @@
    "R5": 5,
    "R6": 4,
    "R7": 6,
-   "R8": 8,
+   "R8": 12,
    "R9": 5
   }
  },

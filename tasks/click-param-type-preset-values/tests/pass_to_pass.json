@@ -1409,6 +1409,8 @@
  "tests/test_param_type_preset_values.py::test_r00_parameter_source_values",
  "tests/test_param_type_preset_values.py::test_r01_other_exceptions_propagate",
  "tests/test_param_type_preset_values.py::test_r05_required_without_preset_still_fails",
+ "tests/test_param_type_preset_values.py::test_r07_argument_multiple_typeerror_message",
+ "tests/test_param_type_preset_values.py::test_r07_argument_nargs_zero_not_required",
  "tests/test_param_type_preset_values.py::test_r07_no_preset_argument_still_required",
  "tests/test_param_type_preset_values.py::test_r08_argument_multiple_still_typeerror",
  "tests/test_param_type_preset_values.py::test_r08_no_preset_unaffected",

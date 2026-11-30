@@ -19,7 +19,7 @@ language = "python"
 test_runner = "pytest"
 category = "feature-development"
 difficulty = "standard"
-feature_tests = 79
+feature_tests = 94
 regression_tests = 2438
 
 [metadata.taskwright]
