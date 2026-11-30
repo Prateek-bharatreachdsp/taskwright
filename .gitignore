@@ -1,0 +1,17 @@
+# secrets
+.env
+.env.*
+!.env.example
+# local state
+.venv/
+.state/
+.cache/
+.work/
+jobs/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.DS_Store
+node_modules/
+/video/out/

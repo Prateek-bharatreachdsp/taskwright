@@ -1,0 +1,30 @@
+[project]
+name = "taskwright"
+version = "0.1.0"
+description = "An automated factory for Harbor coding tasks: every requirement tested, every test attacked."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.optional-dependencies]
+harbor = ["harbor==0.25.*"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+taskwright = "taskwright.cli:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["taskwright", "taskwright.gates", "taskwright.grader"]
+
+[tool.setuptools.package-data]
+taskwright = ["prompts/*.md"]
+"taskwright.grader" = ["*.py", "*.sh"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
