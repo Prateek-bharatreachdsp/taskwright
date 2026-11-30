@@ -1,0 +1,240 @@
+{
+ "cells": [
+  {
+   "passed": 94,
+   "solution": "click-collect-option-list-prompt",
+   "tests": "click-collect-option-list-prompt",
+   "total": 94
+  },
+  {
+   "passed": 0,
+   "solution": "click-echo-line-prefix",
+   "tests": "click-collect-option-list-prompt",
+   "total": 94
+  },
+  {
+   "passed": 0,
+   "solution": "click-option-requires-conflicts-constraints",
+   "tests": "click-collect-option-list-prompt",
+   "total": 94
+  },
+  {
+   "passed": 0,
+   "solution": "click-param-type-preset-values",
+   "tests": "click-collect-option-list-prompt",
+   "total": 94
+  },
+  {
+   "passed": 0,
+   "solution": "click-text-style-value-type",
+   "tests": "click-collect-option-list-prompt",
+   "total": 94
+  },
+  {
+   "passed": 0,
+   "solution": "click-collect-option-list-prompt",
+   "tests": "click-echo-line-prefix",
+   "total": 53
+  },
+  {
+   "passed": 53,
+   "solution": "click-echo-line-prefix",
+   "tests": "click-echo-line-prefix",
+   "total": 53
+  },
+  {
+   "passed": 0,
+   "solution": "click-option-requires-conflicts-constraints",
+   "tests": "click-echo-line-prefix",
+   "total": 53
+  },
+  {
+   "passed": 0,
+   "solution": "click-param-type-preset-values",
+   "tests": "click-echo-line-prefix",
+   "total": 53
+  },
+  {
+   "passed": 0,
+   "solution": "click-text-style-value-type",
+   "tests": "click-echo-line-prefix",
+   "total": 53
+  },
+  {
+   "passed": 0,
+   "solution": "click-collect-option-list-prompt",
+   "tests": "click-option-requires-conflicts-constraints",
+   "total": 76
+  },
+  {
+   "passed": 0,
+   "solution": "click-echo-line-prefix",
+   "tests": "click-option-requires-conflicts-constraints",
+   "total": 76
+  },
+  {
+   "passed": 76,
+   "solution": "click-option-requires-conflicts-constraints",
+   "tests": "click-option-requires-conflicts-constraints",
+   "total": 76
+  },
+  {
+   "passed": 0,
+   "solution": "click-param-type-preset-values",
+   "tests": "click-option-requires-conflicts-constraints",
+   "total": 76
+  },
+  {
+   "passed": 0,
+   "solution": "click-text-style-value-type",
+   "tests": "click-option-requires-conflicts-constraints",
+   "total": 76
+  },
+  {
+   "passed": 0,
+   "solution": "click-collect-option-list-prompt",
+   "tests": "click-param-type-preset-values",
+   "total": 83
+  },
+  {
+   "passed": 0,
+   "solution": "click-echo-line-prefix",
+   "tests": "click-param-type-preset-values",
+   "total": 83
+  },
+  {
+   "passed": 0,
+   "solution": "click-option-requires-conflicts-constraints",
+   "tests": "click-param-type-preset-values",
+   "total": 83
+  },
+  {
+   "passed": 83,
+   "solution": "click-param-type-preset-values",
+   "tests": "click-param-type-preset-values",
+   "total": 83
+  },
+  {
+   "passed": 0,
+   "solution": "click-text-style-value-type",
+   "tests": "click-param-type-preset-values",
+   "total": 83
+  },
+  {
+   "passed": 0,
+   "solution": "click-collect-option-list-prompt",
+   "tests": "click-text-style-value-type",
+   "total": 53
+  },
+  {
+   "passed": 0,
+   "solution": "click-echo-line-prefix",
+   "tests": "click-text-style-value-type",
+   "total": 53
+  },
+  {
+   "passed": 0,
+   "solution": "click-option-requires-conflicts-constraints",
+   "tests": "click-text-style-value-type",
+   "total": 53
+  },
+  {
+   "passed": 0,
+   "solution": "click-param-type-preset-values",
+   "tests": "click-text-style-value-type",
+   "total": 53
+  },
+  {
+   "passed": 53,
+   "solution": "click-text-style-value-type",
+   "tests": "click-text-style-value-type",
+   "total": 53
+  }
+ ],
+ "ok": true,
+ "pairs": [
+  {
+   "a": "click-collect-option-list-prompt",
+   "b": "click-echo-line-prefix",
+   "requirement_word_jaccard": 0.185,
+   "shared_files": []
+  },
+  {
+   "a": "click-collect-option-list-prompt",
+   "b": "click-option-requires-conflicts-constraints",
+   "requirement_word_jaccard": 0.301,
+   "shared_files": [
+    "src/click/__init__.py"
+   ]
+  },
+  {
+   "a": "click-collect-option-list-prompt",
+   "b": "click-param-type-preset-values",
+   "requirement_word_jaccard": 0.334,
+   "shared_files": []
+  },
+  {
+   "a": "click-collect-option-list-prompt",
+   "b": "click-text-style-value-type",
+   "requirement_word_jaccard": 0.31,
+   "shared_files": [
+    "src/click/__init__.py"
+   ]
+  },
+  {
+   "a": "click-echo-line-prefix",
+   "b": "click-option-requires-conflicts-constraints",
+   "requirement_word_jaccard": 0.185,
+   "shared_files": []
+  },
+  {
+   "a": "click-echo-line-prefix",
+   "b": "click-param-type-preset-values",
+   "requirement_word_jaccard": 0.162,
+   "shared_files": []
+  },
+  {
+   "a": "click-echo-line-prefix",
+   "b": "click-text-style-value-type",
+   "requirement_word_jaccard": 0.192,
+   "shared_files": [
+    "src/click/termui.py"
+   ]
+  },
+  {
+   "a": "click-option-requires-conflicts-constraints",
+   "b": "click-param-type-preset-values",
+   "requirement_word_jaccard": 0.3,
+   "shared_files": [
+    "src/click/core.py",
+    "src/click/types.py"
+   ]
+  },
+  {
+   "a": "click-option-requires-conflicts-constraints",
+   "b": "click-text-style-value-type",
+   "requirement_word_jaccard": 0.277,
+   "shared_files": [
+    "src/click/__init__.py",
+    "src/click/core.py",
+    "src/click/types.py"
+   ]
+  },
+  {
+   "a": "click-param-type-preset-values",
+   "b": "click-text-style-value-type",
+   "requirement_word_jaccard": 0.306,
+   "shared_files": [
+    "src/click/core.py",
+    "src/click/types.py"
+   ]
+  }
+ ],
+ "tasks": [
+  "click-collect-option-list-prompt",
+  "click-echo-line-prefix",
+  "click-option-requires-conflicts-constraints",
+  "click-param-type-preset-values",
+  "click-text-style-value-type"
+ ]
+}

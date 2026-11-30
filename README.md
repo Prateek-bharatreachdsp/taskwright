@@ -20,6 +20,7 @@ Taskwright reads a repository and produces complete, validated feature-developme
 - nop: 15 of 15 Harbor trials at 0.0 with every regression test passing. Oracle: 15 of 15 at 1.0.
 - Cheating agents run through Harbor: 65 of 65 blocked.
 - Mutants: 484 of 506 killed; 0 survivors without a recorded reason. Plausible wrong solutions: 72 of 74 caught.
+- Distinctness: 0 of 1436 feature tests pass on another task's solution.
 <!-- results:end -->
 
 ## Judge it in one command

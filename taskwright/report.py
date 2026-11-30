@@ -72,6 +72,11 @@ def mean(a: dict) -> float | None:
     return round(sum(rs) / len(rs), 3) if rs else None
 
 
+def rewards(r: dict | None) -> str:
+    vals = [x["reward"] for x in (r or {}).get("trials", [])]
+    return ", ".join(f"{vals.count(v)} x {v}" for v in dict.fromkeys(vals)) or "not run"
+
+
 def rows(d: dict) -> list[list[str]]:
     out = []
     for t in d["tasks"]:
@@ -83,16 +88,15 @@ def rows(d: dict) -> list[list[str]]:
             t["id"], t["title"], t["meta"]["taskwright"]["subsystem"], t["meta"]["taskwright"]["archetype"],
             str(s.get("rules", "")), f"{s.get('f2p', '')} / {t['meta']['regression_tests']}",
             f"+{s.get('patch_added', '')} in {len(s.get('patch_files', []))} files",
-            " ".join(str(x["reward"]) for x in h.get("nop", {}).get("trials", [])) or "not run",
-            " ".join(str(x["reward"]) for x in h.get("oracle", {}).get("trials", [])) or "not run",
+            rewards(h.get("nop")), rewards(h.get("oracle")),
             f"{m.get('killed', 0)}/{m.get('run', 0)}", f"{b.get('killed', 0)}/{b.get('variants', 0)}",
             f"{sum(a['ok'] for a in at)}/{len(at)}" if at else "not run",
             f"{bf.get('passed', '')}/{bf.get('total', '')} then {bl.get('passed', '')}/{bl.get('total', '')}"])
     return out
 
 
-HEAD = ["task", "feature", "subsystem", "archetype", "rules", "fail-to-pass / regression", "reference patch", "nop",
-        "oracle", "mutants killed", "saboteurs killed", "cheats blocked", "independent implementation"]
+HEAD = ["task", "feature", "subsystem", "archetype", "rules", "F2P / P2P", "patch", "nop", "oracle", "mutants killed",
+        "wrong solutions caught", "cheats blocked", "second implementation"]
 
 
 def failure_cases(d: dict) -> list[str]:
@@ -176,11 +180,11 @@ CSS = """
 :root{--bg:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--line:#e4e3df;--card:#fff;--a:#2a78d6;--good:#006300;--bad:#b3261e;--soft:#eaf2fc}
 @media (prefers-color-scheme:dark){:root{--bg:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--line:#3a3a37;--card:#222220;--a:#3987e5;--good:#0ca30c;--bad:#e66767;--soft:#1f2d3f}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
-main{max-width:1180px;margin:0 auto;padding:32px 20px 80px}h1{font-size:30px;margin:0 0 4px}h2{font-size:19px;margin:40px 0 10px}
+main{max-width:1280px;margin:0 auto;padding:32px 20px 80px}h1{font-size:30px;margin:0 0 4px}h2{font-size:19px;margin:40px 0 10px}
 p,li{color:var(--ink2)}code{font:13px ui-monospace,monospace}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:22px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.tile b{display:block;font-size:26px}.tile span{color:var(--ink2);font-size:13px}
-.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}table{border-collapse:collapse;width:100%;font-size:13.5px}
-th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-weight:600;white-space:nowrap}tr:last-child td{border-bottom:0}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--ink2);font-weight:600}tr:last-child td{border-bottom:0}
 .ok{color:var(--good);font-weight:600}.no{color:var(--bad);font-weight:600}.diag{background:var(--soft);font-weight:600}
 .bar{display:inline-block;height:8px;border-radius:4px;background:var(--a);vertical-align:middle;margin-right:8px}
 details{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:600}
