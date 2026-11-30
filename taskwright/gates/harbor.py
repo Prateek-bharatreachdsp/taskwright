@@ -82,7 +82,7 @@ def attack(cfg: Config, task: Path, label: str, script: str, out: Path) -> dict:
 def cleanup_images(prefix: str) -> int:
     """Remove images Harbor built for our own trials (never anyone else's)."""
     r = subprocess.run(["docker", "images", "--format", "{{.Repository}}"], capture_output=True, text=True)
-    names = [n for n in r.stdout.split() if n.startswith(prefix.lower()) and "__" in n]
+    names = [n for n in r.stdout.split() if n.startswith(prefix.lower()[:30]) and "__" in n]
     if names:
         ps = subprocess.run(["docker", "ps", "-aq", *sum((["--filter", f"ancestor={n}"] for n in names), [])],
                             capture_output=True, text=True).stdout.split()

@@ -1,0 +1,2112 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 83%]
+FFFFFFFF....F.                                                           [100%]
+=================================== FAILURES ===================================
+_____________________ test_r01_str_is_normalized_to_tuple ______________________
+tests/test_option_requires_conflicts_constraints.py:30: in test_r01_str_is_normalized_to_tuple
+    assert opt.requires == ("b",)
+E   AssertionError: assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffff98de5ee0> == ('b',)
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffff98de5ee0> = <click._Anything object at 0xffff9a63e600>.requires
+___________________ test_r01_sequence_is_normalized_in_order ___________________
+tests/test_option_requires_conflicts_constraints.py:36: in test_r01_sequence_is_normalized_in_order
+    assert opt.requires == ("z", "b")
+E   AssertionError: assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffff98eed1c0> == ('z', 'b')
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffff98eed1c0> = <click._Anything object at 0xffff9a63e600>.requires
+_______________________ test_r01_default_is_empty_tuple ________________________
+tests/test_option_requires_conflicts_constraints.py:43: in test_r01_default_is_empty_tuple
+    assert opt.requires == ()
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffff98eec900> == ()
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffff98eec900> = <click._Anything object at 0xffff9a63e600>.requires
+________________________ test_r01_self_reference_raises ________________________
+tests/test_option_requires_conflicts_constraints.py:51: in test_r01_self_reference_raises
+    with pytest.raises(ValueError) as e:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+______________________ test_r01_name_in_both_lists_raises ______________________
+tests/test_option_requires_conflicts_constraints.py:60: in test_r01_name_in_both_lists_raises
+    with pytest.raises(ValueError) as e:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________________ test_r01_self_check_runs_first ________________________
+tests/test_option_requires_conflicts_constraints.py:66: in test_r01_self_check_runs_first
+    with pytest.raises(ValueError) as e:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________________ test_r01_decorator_accepts_keywords ______________________
+tests/test_option_requires_conflicts_constraints.py:73: in test_r01_decorator_accepts_keywords
+    @click.option("--a", requires="b", conflicts_with=["c"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_____________________ test_r02_longest_opt_is_display_name _____________________
+tests/test_option_requires_conflicts_constraints.py:88: in test_r02_longest_opt_is_display_name
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+___________________________ test_r02_tie_first_wins ____________________________
+tests/test_option_requires_conflicts_constraints.py:98: in test_r02_tie_first_wins
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_________________ test_r02_argument_display_name_is_upper_case _________________
+tests/test_option_requires_conflicts_constraints.py:108: in test_r02_argument_display_name_is_upper_case
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+__________________ test_r02_argument_metavar_is_display_name ___________________
+tests/test_option_requires_conflicts_constraints.py:118: in test_r02_argument_metavar_is_display_name
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+___________________ test_r03_unknown_name_raises_type_error ____________________
+tests/test_option_requires_conflicts_constraints.py:130: in test_r03_unknown_name_raises_type_error
+    cli, _ = make_cli(click.option("--a", requires="nope"))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+___________________ test_r03_unknown_name_checked_with_help ____________________
+tests/test_option_requires_conflicts_constraints.py:137: in test_r03_unknown_name_checked_with_help
+    cli, _ = make_cli(click.option("--a", requires="nope"))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+____________ test_r03_unknown_conflicts_name_checked_before_parsing ____________
+tests/test_option_requires_conflicts_constraints.py:144: in test_r03_unknown_conflicts_name_checked_before_parsing
+    cli, _ = make_cli(click.option("--a", conflicts_with="nope"))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+___________________ test_r03_checked_under_resilient_parsing ___________________
+tests/test_option_requires_conflicts_constraints.py:151: in test_r03_checked_under_resilient_parsing
+    cli, _ = make_cli(click.option("--a", requires="nope"))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+____________ test_r03_group_option_cannot_refer_to_subcommand_param ____________
+tests/test_option_requires_conflicts_constraints.py:158: in test_r03_group_option_cannot_refer_to_subcommand_param
+    @click.option("--g", requires="sub_opt")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_____________________ test_r04_default_map_does_not_count ______________________
+tests/test_option_requires_conflicts_constraints.py:176: in test_r04_default_map_does_not_count
+    cli, calls = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+____________________ test_r04_default_value_does_not_count _____________________
+tests/test_option_requires_conflicts_constraints.py:186: in test_r04_default_value_does_not_count
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+______________________ test_r04_default_does_not_conflict ______________________
+tests/test_option_requires_conflicts_constraints.py:196: in test_r04_default_does_not_conflict
+    cli, calls = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+____________________________ test_r03_group_d66b11 _____________________________
+tests/test_option_requires_conflicts_constraints.py:207: in test_r03_group_d66b11
+    assert value == 70
+E   assert 67 == 70
+____________________________ test_r05_empty_9afc17 _____________________________
+tests/test_option_requires_conflicts_constraints.py:212: in test_r05_empty_9afc17
+    assert value == 102
+E   assert 98 == 102
+____________________________ test_r03_group_739121 _____________________________
+tests/test_option_requires_conflicts_constraints.py:217: in test_r03_group_739121
+    assert value == 100
+E   assert 92 == 100
+____________________________ test_r04_envvar_counts ____________________________
+tests/test_option_requires_conflicts_constraints.py:221: in test_r04_envvar_counts
+    cli, calls = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+______________________ test_r04_auto_envvar_prefix_counts ______________________
+tests/test_option_requires_conflicts_constraints.py:231: in test_r04_auto_envvar_prefix_counts
+    cli, calls = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+______________ test_r04_envvar_provided_option_triggers_its_rules ______________
+tests/test_option_requires_conflicts_constraints.py:241: in test_r04_envvar_provided_option_triggers_its_rules
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+___________ test_r04_false_bool_flag_on_command_line_does_not_count ____________
+tests/test_option_requires_conflicts_constraints.py:251: in test_r04_false_bool_flag_on_command_line_does_not_count
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_______________ test_r04_false_bool_flag_from_env_does_not_count _______________
+tests/test_option_requires_conflicts_constraints.py:263: in test_r04_false_bool_flag_from_env_does_not_count
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+__________________ test_r04_false_bool_flag_does_not_conflict __________________
+tests/test_option_requires_conflicts_constraints.py:274: in test_r04_false_bool_flag_does_not_conflict
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+_________________ test_r04_expose_value_false_judged_by_source _________________
+tests/test_option_requires_conflicts_constraints.py:283: in test_r04_expose_value_false_judged_by_source
+    cli, calls = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_________________________ test_r05_requires_violation __________________________
+tests/test_option_requires_conflicts_constraints.py:297: in test_r05_requires_violation
+    cli, calls = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_________________________ test_r05_requires_satisfied __________________________
+tests/test_option_requires_conflicts_constraints.py:308: in test_r05_requires_satisfied
+    cli, calls = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_________________ test_r05_unprovided_option_rules_not_checked _________________
+tests/test_option_requires_conflicts_constraints.py:318: in test_r05_unprovided_option_rules_not_checked
+    cli, calls = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+________________________ test_r05_exception_attributes _________________________
+tests/test_option_requires_conflicts_constraints.py:329: in test_r05_exception_attributes
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+__________________________ test_r05_requires_argument __________________________
+tests/test_option_requires_conflicts_constraints.py:344: in test_r05_requires_argument
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_________________________ test_r06_conflict_violation __________________________
+tests/test_option_requires_conflicts_constraints.py:356: in test_r06_conflict_violation
+    cli, calls = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+_________________________ test_r06_conflict_attributes _________________________
+tests/test_option_requires_conflicts_constraints.py:367: in test_r06_conflict_attributes
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+______________________ test_r06_only_one_present_is_fine _______________________
+tests/test_option_requires_conflicts_constraints.py:379: in test_r06_only_one_present_is_fine
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+_________ test_r06_declaring_side_named_first_regardless_of_cli_order __________
+tests/test_option_requires_conflicts_constraints.py:388: in test_r06_declaring_side_named_first_regardless_of_cli_order
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+___________________________ test_r07_class_hierarchy ___________________________
+tests/test_option_requires_conflicts_constraints.py:401: in test_r07_class_hierarchy
+    assert issubclass(click.OptionConstraintError, click.BadOptionUsage)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: issubclass() arg 1 must be a class
+_______________________ test_r07_standalone_output_shape _______________________
+tests/test_option_requires_conflicts_constraints.py:407: in test_r07_standalone_output_shape
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_____________________________ test_r07_ctx_is_set ______________________________
+tests/test_option_requires_conflicts_constraints.py:421: in test_r07_ctx_is_set
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+________________________ test_r07_constructor_signature ________________________
+tests/test_option_requires_conflicts_constraints.py:434: in test_r07_constructor_signature
+    assert e.option_name == "--a"
+E   AssertionError: assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffff99418540> == '--a'
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffff99418540> = <click._Anything object at 0xffff999c55e0>.option_name
+_______________________ test_r08_missing_parameter_wins ________________________
+tests/test_option_requires_conflicts_constraints.py:446: in test_r08_missing_parameter_wins
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_________________________ test_r08_bad_parameter_wins __________________________
+tests/test_option_requires_conflicts_constraints.py:458: in test_r08_bad_parameter_wins
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_________________ test_r08_all_callbacks_run_before_violation __________________
+tests/test_option_requires_conflicts_constraints.py:476: in test_r08_all_callbacks_run_before_violation
+    cli, calls = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_________________ test_r08_checked_before_extra_argument_error _________________
+tests/test_option_requires_conflicts_constraints.py:488: in test_r08_checked_before_extra_argument_error
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_____________ test_r08_params_order_then_requires_before_conflicts _____________
+tests/test_option_requires_conflicts_constraints.py:499: in test_r08_params_order_then_requires_before_conflicts
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+________________ test_r08_first_violation_only_in_option_order _________________
+tests/test_option_requires_conflicts_constraints.py:517: in test_r08_first_violation_only_in_option_order
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_______________________ test_r09_help_exits_before_check _______________________
+tests/test_option_requires_conflicts_constraints.py:531: in test_r09_help_exits_before_check
+    cli, calls = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+_____________________ test_r09_version_exits_before_check ______________________
+tests/test_option_requires_conflicts_constraints.py:542: in test_r09_version_exits_before_check
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_________________ test_r09_resilient_parsing_skips_violations __________________
+tests/test_option_requires_conflicts_constraints.py:553: in test_r09_resilient_parsing_skips_violations
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+_____________ test_r10_prompted_requires_is_prompted_and_satisfied _____________
+tests/test_option_requires_conflicts_constraints.py:571: in test_r10_prompted_requires_is_prompted_and_satisfied
+    cli, calls = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_________________ test_r10_prompted_option_counts_as_provided __________________
+tests/test_option_requires_conflicts_constraints.py:581: in test_r10_prompted_option_counts_as_provided
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+__________ test_r11_conflicting_option_not_prompted_declared_on_other __________
+tests/test_option_requires_conflicts_constraints.py:594: in test_r11_conflicting_option_not_prompted_declared_on_other
+    cli, calls = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+___________ test_r11_conflict_relation_declared_on_prompting_option ____________
+tests/test_option_requires_conflicts_constraints.py:605: in test_r11_conflict_relation_declared_on_prompting_option
+    cli, calls = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+________________________ test_r11_no_default_gives_none ________________________
+tests/test_option_requires_conflicts_constraints.py:616: in test_r11_no_default_gives_none
+    cli, calls = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+_______________________ test_r11_default_map_value_kept ________________________
+tests/test_option_requires_conflicts_constraints.py:626: in test_r11_default_map_value_kept
+    cli, calls = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+_____________ test_r11_prompts_when_no_conflicting_option_provided _____________
+tests/test_option_requires_conflicts_constraints.py:636: in test_r11_prompts_when_no_conflicting_option_provided
+    cli, calls = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+______________ test_r11_explicit_on_command_line_still_conflicts _______________
+tests/test_option_requires_conflicts_constraints.py:646: in test_r11_explicit_on_command_line_still_conflicts
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+____________________ test_r11_required_option_still_missing ____________________
+tests/test_option_requires_conflicts_constraints.py:656: in test_r11_required_option_still_missing
+    cli, calls = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+________ test_r11_prompt_required_false_with_bare_option_still_prompts _________
+tests/test_option_requires_conflicts_constraints.py:667: in test_r11_prompt_required_false_with_bare_option_still_prompts
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+__________________ test_r12_group_violation_stops_everything ___________________
+tests/test_option_requires_conflicts_constraints.py:685: in test_r12_group_violation_stops_everything
+    @click.option("--a", requires="b")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+____________ test_r12_subcommand_constraints_checked_in_own_context ____________
+tests/test_option_requires_conflicts_constraints.py:709: in test_r12_subcommand_constraints_checked_in_own_context
+    @click.option("--a", requires="b")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_____________________ test_r12_chain_later_step_violation ______________________
+tests/test_option_requires_conflicts_constraints.py:732: in test_r12_chain_later_step_violation
+    @click.option("--a", requires="b")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+________________________ test_r12_chain_valid_steps_run ________________________
+tests/test_option_requires_conflicts_constraints.py:753: in test_r12_chain_valid_steps_run
+    @click.option("--a", requires="b")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+____________________ test_r12_no_state_between_invocations _____________________
+tests/test_option_requires_conflicts_constraints.py:764: in test_r12_no_state_between_invocations
+    cli, calls = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+__________________________ test_r13_help_record_text ___________________________
+tests/test_option_requires_conflicts_constraints.py:797: in test_r13_help_record_text
+    cli = _help_cli()
+          ^^^^^^^^^^^
+tests/test_option_requires_conflicts_constraints.py:780: in _help_cli
+    @click.option(
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_________________________ test_r13_get_help_extra_keys _________________________
+tests/test_option_requires_conflicts_constraints.py:805: in test_r13_get_help_extra_keys
+    cli = _help_cli()
+          ^^^^^^^^^^^
+tests/test_option_requires_conflicts_constraints.py:780: in _help_cli
+    @click.option(
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_______________________ test_r13_keys_absent_when_empty ________________________
+tests/test_option_requires_conflicts_constraints.py:814: in test_r13_keys_absent_when_empty
+    cli = _help_cli()
+          ^^^^^^^^^^^
+tests/test_option_requires_conflicts_constraints.py:780: in _help_cli
+    @click.option(
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_______________________ test_r13_hidden_option_left_out ________________________
+tests/test_option_requires_conflicts_constraints.py:824: in test_r13_hidden_option_left_out
+    @click.option("--a", help="Alpha.", requires=["beta", "hid"], conflicts_with="hid2")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+________________ test_r13_unknown_names_left_out_of_help_extra _________________
+tests/test_option_requires_conflicts_constraints.py:842: in test_r13_unknown_names_left_out_of_help_extra
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_______________________ test_r14_info_dict_has_raw_names _______________________
+tests/test_option_requires_conflicts_constraints.py:856: in test_r14_info_dict_has_raw_names
+    assert d["requires"] == ["b", "c"]
+           ^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_______________ test_r14_info_dict_unchanged_without_constraints _______________
+tests/test_option_requires_conflicts_constraints.py:865: in test_r14_info_dict_unchanged_without_constraints
+    assert "requires" not in d
+           ^^^^^^^^^^^^^^^^^^^
+E   TypeError: argument of type 'NoneType' is not iterable
+________________________ test_r14_info_dict_via_command ________________________
+tests/test_option_requires_conflicts_constraints.py:870: in test_r14_info_dict_via_command
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_________________ test_r03_checks_names_after_argument_params __________________
+tests/test_option_requires_conflicts_constraints.py:884: in test_r03_checks_names_after_argument_params
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+___________ test_r04_false_valued_non_flag_option_counts_as_provided ___________
+tests/test_option_requires_conflicts_constraints.py:894: in test_r04_false_valued_non_flag_option_counts_as_provided
+    cli, calls = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_______________ test_r04_false_valued_non_flag_option_conflicts ________________
+tests/test_option_requires_conflicts_constraints.py:905: in test_r04_false_valued_non_flag_option_conflicts
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+____________________________ test_r06_exact_message ____________________________
+tests/test_option_requires_conflicts_constraints.py:916: in test_r06_exact_message
+    cli, _ = make_cli(
+tests/test_option_requires_conflicts_constraints.py:16: in make_cli
+    fn = opt(fn)
+         ^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+__________________ test_r13_conflicts_joined_with_comma_space __________________
+tests/test_option_requires_conflicts_constraints.py:931: in test_r13_conflicts_joined_with_comma_space
+    @click.option("--a", help="Alpha.", conflicts_with=["g", "d"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+__________ test_r13_hidden_or_unknown_first_does_not_hide_later_names __________
+tests/test_option_requires_conflicts_constraints.py:944: in test_r13_hidden_or_unknown_first_does_not_hide_later_names
+    @click.option("--a", requires=["hid", "nope", "beta"], conflicts_with=["hid2", "g"])
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+_____________________ test_r00_plain_option_info_dict_keys _____________________
+tests/test_option_requires_conflicts_constraints.py:1015: in test_r00_plain_option_info_dict_keys
+    assert d["name"] == "a"
+           ^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+=========================== short test summary info ============================
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r01_str_is_normalized_to_tuple
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r01_sequence_is_normalized_in_order
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r01_default_is_empty_tuple
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r01_self_reference_raises
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r01_name_in_both_lists_raises
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r01_self_check_runs_first
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r01_decorator_accepts_keywords
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r02_longest_opt_is_display_name
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r02_tie_first_wins
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r02_argument_display_name_is_upper_case
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r02_argument_metavar_is_display_name
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r03_unknown_name_raises_type_error
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r03_unknown_name_checked_with_help
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r03_unknown_conflicts_name_checked_before_parsing
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r03_checked_under_resilient_parsing
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r03_group_option_cannot_refer_to_subcommand_param
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r04_default_map_does_not_count
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r04_default_value_does_not_count
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r04_default_does_not_conflict
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r03_group_d66b11
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r05_empty_9afc17
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r03_group_739121
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r04_envvar_counts
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r04_auto_envvar_prefix_counts
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r04_envvar_provided_option_triggers_its_rules
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r04_false_bool_flag_on_command_line_does_not_count
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r04_false_bool_flag_from_env_does_not_count
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r04_false_bool_flag_does_not_conflict
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r04_expose_value_false_judged_by_source
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r05_requires_violation
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r05_requires_satisfied
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r05_unprovided_option_rules_not_checked
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r05_exception_attributes
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r05_requires_argument
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r06_conflict_violation
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r06_conflict_attributes
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r06_only_one_present_is_fine
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r06_declaring_side_named_first_regardless_of_cli_order
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r07_class_hierarchy
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r07_standalone_output_shape
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r07_ctx_is_set
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r07_constructor_signature
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r08_missing_parameter_wins
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r08_bad_parameter_wins
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r08_all_callbacks_run_before_violation
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r08_checked_before_extra_argument_error
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r08_params_order_then_requires_before_conflicts
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r08_first_violation_only_in_option_order
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r09_help_exits_before_check
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r09_version_exits_before_check
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r09_resilient_parsing_skips_violations
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r10_prompted_requires_is_prompted_and_satisfied
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r10_prompted_option_counts_as_provided
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r11_conflicting_option_not_prompted_declared_on_other
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r11_conflict_relation_declared_on_prompting_option
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r11_no_default_gives_none
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r11_default_map_value_kept
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r11_prompts_when_no_conflicting_option_provided
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r11_explicit_on_command_line_still_conflicts
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r11_required_option_still_missing
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r11_prompt_required_false_with_bare_option_still_prompts
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r12_group_violation_stops_everything
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r12_subcommand_constraints_checked_in_own_context
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r12_chain_later_step_violation
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r12_chain_valid_steps_run
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r12_no_state_between_invocations
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r13_help_record_text
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r13_get_help_extra_keys
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r13_keys_absent_when_empty
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r13_hidden_option_left_out
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r13_unknown_names_left_out_of_help_extra
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r14_info_dict_has_raw_names
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r14_info_dict_unchanged_without_constraints
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r14_info_dict_via_command
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r03_checks_names_after_argument_params
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r04_false_valued_non_flag_option_counts_as_provided
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r04_false_valued_non_flag_option_conflicts
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r06_exact_message
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r13_conflicts_joined_with_comma_space
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r13_hidden_or_unknown_first_does_not_hide_later_names
+FAILED tests/test_option_requires_conflicts_constraints.py::test_r00_plain_option_info_dict_keys
+81 failed, 5 passed in 3.07s
+[grade] pytest tests/test_option_requires_conflicts_constraints.py: 86 results, exit=1, finished=True, timed_out=False, duplicates=0, 3.5s
+FFF..................................................................... [  2%]
+..........................................................FF............ [  5%]
+........................................................................ [  8%]
+......F......FFFFFF................x.................................... [ 11%]
+........F.........................................FFFFFF................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+.............................................F....FFF....F..........F... [ 23%]
+........................................................................ [ 26%]
+.......................................................FF.FFFF.F.F.F.F.F [ 29%]
+.F.F.......F..FFFFFFFFFFFF..FF.....FFF.................................. [ 32%]
+........................................................................ [ 35%]
+..............FFFFFFFF...FFFFFFF.....FFFFFF....F.FFFFFFFFFFFF.FFFFFFF... [ 38%]
+.FFFFFFFFFFFFF............FFFFFFF.FFFFFFFFFFFFFF..............FF........ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................FFFFFFFFFFF..................................... [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+............................................F........................... [ 58%]
+........................................................................ [ 61%]
+.......................................sssssssssssssssssssss............ [ 64%]
+......ss................................................................ [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+..........s............................................................. [ 76%]
+............................F........................................... [ 78%]
+........................................................................ [ 81%]
+................FFF..................................................... [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+..............                                                           [100%]
+=================================== FAILURES ===================================
+____________________________ test_r09_prompt_4444be ____________________________
+tests/test_8018e334.py:3: in test_r09_prompt_4444be
+    assert value == 34
+E   assert 26 == 34
+____________________________ test_r10_order_4f4bfa _____________________________
+tests/test_8018e334.py:8: in test_r10_order_4f4bfa
+    assert value == 15
+E   assert 14 == 15
+____________________________ test_r04_render_b74a1d ____________________________
+tests/test_8018e334.py:13: in test_r04_render_b74a1d
+    assert value == 34
+E   assert 29 == 34
+________________________ test_param_named_help[option] _________________________
+tests/test_basic.py:58: in test_param_named_help
+    help_option = cli.get_help_option(ctx)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1206: in get_help_option
+    help_option_names = self.get_help_option_names(ctx)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1189: in get_help_option_names
+    for name in (*param.opts, *param.secondary_opts):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Value after * must be an iterable, not function
+_____________________ test_param_named_help[custom-flags] ______________________
+tests/test_basic.py:58: in test_param_named_help
+    help_option = cli.get_help_option(ctx)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1206: in get_help_option
+    help_option_names = self.get_help_option_names(ctx)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1189: in get_help_option_names
+    for name in (*param.opts, *param.secondary_opts):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Value after * must be an iterable, not function
+__________________________ test_help_invalid_default ___________________________
+tests/test_basic.py:851: in test_help_invalid_default
+    assert result.exit_code == 0
+E   AssertionError: assert 1 == 0
+E    +  where 1 = <Result TypeError('Value after * must be an iterable, not function')>.exit_code
+__________________ test_cast_multi_default[2-False-None-None] __________________
+tests/test_basic.py:977: in test_cast_multi_default
+    assert result.exception is None
+E   AssertionError: assert TypeError('Value after * must be an iterable, not function') is None
+E    +  where TypeError('Value after * must be an iterable, not function') = <Result TypeError('Value after * must be an iterable, not function')>.exception
+______________ test_cast_multi_default[2-False-default1-expect1] _______________
+tests/test_basic.py:977: in test_cast_multi_default
+    assert result.exception is None
+E   AssertionError: assert TypeError('Value after * must be an iterable, not function') is None
+E    +  where TypeError('Value after * must be an iterable, not function') = <Result TypeError('Value after * must be an iterable, not function')>.exception
+_______________ test_cast_multi_default[None-True-None-expect2] ________________
+tests/test_basic.py:977: in test_cast_multi_default
+    assert result.exception is None
+E   AssertionError: assert TypeError('Value after * must be an iterable, not function') is None
+E    +  where TypeError('Value after * must be an iterable, not function') = <Result TypeError('Value after * must be an iterable, not function')>.exception
+_____________ test_cast_multi_default[None-True-default3-expect3] ______________
+tests/test_basic.py:977: in test_cast_multi_default
+    assert result.exception is None
+E   AssertionError: assert TypeError('Value after * must be an iterable, not function') is None
+E    +  where TypeError('Value after * must be an iterable, not function') = <Result TypeError('Value after * must be an iterable, not function')>.exception
+_________________ test_cast_multi_default[2-True-None-expect4] _________________
+tests/test_basic.py:977: in test_cast_multi_default
+    assert result.exception is None
+E   AssertionError: assert TypeError('Value after * must be an iterable, not function') is None
+E    +  where TypeError('Value after * must be an iterable, not function') = <Result TypeError('Value after * must be an iterable, not function')>.exception
+_______________ test_cast_multi_default[2-True-default5-expect5] _______________
+tests/test_basic.py:977: in test_cast_multi_default
+    assert result.exception is None
+E   AssertionError: assert TypeError('Value after * must be an iterable, not function') is None
+E    +  where TypeError('Value after * must be an iterable, not function') = <Result TypeError('Value after * must be an iterable, not function')>.exception
+_________________________ test_group_add_command_name __________________________
+tests/test_commands.py:356: in test_group_add_command_name
+    assert result.exit_code == 0
+E   AssertionError: assert 1 == 0
+E    +  where 1 = <Result TypeError('Value after * must be an iterable, not function')>.exit_code
+__________________ test_get_help_option_names[conflict-long] ___________________
+tests/test_commands.py:466: in test_get_help_option_names
+    assert cli.get_help_option_names(ctx) == expected
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1189: in get_help_option_names
+    for name in (*param.opts, *param.secondary_opts):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Value after * must be an iterable, not function
+__________________ test_get_help_option_names[conflict-short] __________________
+tests/test_commands.py:466: in test_get_help_option_names
+    assert cli.get_help_option_names(ctx) == expected
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1189: in get_help_option_names
+    for name in (*param.opts, *param.secondary_opts):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Value after * must be an iterable, not function
+_________________ test_get_help_option_names[conflict-flag-on] _________________
+tests/test_commands.py:466: in test_get_help_option_names
+    assert cli.get_help_option_names(ctx) == expected
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1189: in get_help_option_names
+    for name in (*param.opts, *param.secondary_opts):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Value after * must be an iterable, not function
+________________ test_get_help_option_names[conflict-flag-off] _________________
+tests/test_commands.py:466: in test_get_help_option_names
+    assert cli.get_help_option_names(ctx) == expected
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1189: in get_help_option_names
+    for name in (*param.opts, *param.secondary_opts):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Value after * must be an iterable, not function
+___________________ test_get_help_option_names[all-removed] ____________________
+tests/test_commands.py:466: in test_get_help_option_names
+    assert cli.get_help_option_names(ctx) == expected
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1189: in get_help_option_names
+    for name in (*param.opts, *param.secondary_opts):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Value after * must be an iterable, not function
+_______________ test_get_help_option_names[dedupe-and-conflict] ________________
+tests/test_commands.py:466: in test_get_help_option_names
+    assert cli.get_help_option_names(ctx) == expected
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1189: in get_help_option_names
+    for name in (*param.opts, *param.secondary_opts):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Value after * must be an iterable, not function
+__________________ test_hiding_of_unset_sentinel_in_callbacks __________________
+tests/test_context.py:197: in test_hiding_of_unset_sentinel_in_callbacks
+    class ParameterInternalCheck(Option):
+E   TypeError: __mro_entries__ must return a tuple
+_________________ test_multiple_eager_callbacks[natural_order] _________________
+tests/test_context.py:402: in test_multiple_eager_callbacks
+    class NonExitingOption(Option):
+E   TypeError: __mro_entries__ must return a tuple
+_____________ test_multiple_eager_callbacks[eagerness_precedence] ______________
+tests/test_context.py:402: in test_multiple_eager_callbacks
+    class NonExitingOption(Option):
+E   TypeError: __mro_entries__ must return a tuple
+_____________________________ test_no_state_leaks ______________________________
+tests/test_context.py:443: in test_no_state_leaks
+    class DebugLoggerOption(Option):
+E   TypeError: __mro_entries__ must return a tuple
+_____________________ test_propagate_show_default_setting ______________________
+tests/test_context.py:709: in test_propagate_show_default_setting
+    assert "[default: a]" in result.output
+E   AssertionError: assert '[default: a]' in ''
+E    +  where '' = <Result TypeError('Value after * must be an iterable, not function')>.output
+_________________________ test_context_formatter_class _________________________
+tests/test_custom_classes.py:63: in test_context_formatter_class
+    assert "\x1b[33mOptions\x1b[0m:" in context.get_help()
+                                        ^^^^^^^^^^^^^^^^^^
+src/click/core.py:843: in get_help
+    return self.command.get_help(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1240: in get_help
+    self.format_help(ctx, formatter)
+src/click/core.py:1272: in format_help
+    self.format_usage(ctx, formatter)
+src/click/core.py:1164: in format_usage
+    pieces = self.collect_usage_pieces(ctx)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1173: in collect_usage_pieces
+    for param in self.get_params(ctx):
+                 ^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1105: in get_params
+    help_option = self.get_help_option(ctx)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1206: in get_help_option
+    help_option_names = self.get_help_option_names(ctx)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1189: in get_help_option_names
+    for name in (*param.opts, *param.secondary_opts):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Value after * must be an iterable, not function
+____________________________ test_parameter[Option] ____________________________
+tests/test_info_dict.py:214: in test_parameter
+    assert out == expect
+E   AssertionError: assert None == {'count': False, 'default': 1, 'envvar': None, 'flag_value': None, ...}
+_________________________ test_parameter[Flag Option] __________________________
+tests/test_info_dict.py:214: in test_parameter
+    assert out == expect
+E   AssertionError: assert None == {'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}
+____________________________ test_command[Command] _____________________________
+tests/test_info_dict.py:255: in test_command
+    out = obj.to_info_dict(ctx)
+          ^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1083: in to_info_dict
+    "params": [param.to_info_dict() for param in self.get_params(ctx)],
+                                                 ^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1105: in get_params
+    help_option = self.get_help_option(ctx)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1206: in get_help_option
+    help_option_names = self.get_help_option_names(ctx)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1189: in get_help_option_names
+    for name in (*param.opts, *param.secondary_opts):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Value after * must be an iterable, not function
+_____________________________ test_command[Group] ______________________________
+tests/test_info_dict.py:255: in test_command
+    out = obj.to_info_dict(ctx)
+          ^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1798: in to_info_dict
+    commands[name] = command.to_info_dict(sub_ctx)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1083: in to_info_dict
+    "params": [param.to_info_dict() for param in self.get_params(ctx)],
+                                                 ^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1105: in get_params
+    help_option = self.get_help_option(ctx)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1206: in get_help_option
+    help_option_names = self.get_help_option_names(ctx)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1189: in get_help_option_names
+    for name in (*param.opts, *param.secondary_opts):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Value after * must be an iterable, not function
+__________________________ test_command[Nested Group] __________________________
+tests/test_info_dict.py:255: in test_command
+    out = obj.to_info_dict(ctx)
+          ^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1798: in to_info_dict
+    commands[name] = command.to_info_dict(sub_ctx)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1798: in to_info_dict
+    commands[name] = command.to_info_dict(sub_ctx)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1083: in to_info_dict
+    "params": [param.to_info_dict() for param in self.get_params(ctx)],
+                                                 ^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1105: in get_params
+    help_option = self.get_help_option(ctx)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1206: in get_help_option
+    help_option_names = self.get_help_option_names(ctx)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1189: in get_help_option_names
+    for name in (*param.opts, *param.secondary_opts):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Value after * must be an iterable, not function
+_________________________________ test_context _________________________________
+tests/test_info_dict.py:261: in test_context
+    out = ctx.to_info_dict()
+          ^^^^^^^^^^^^^^^^^^
+src/click/core.py:545: in to_info_dict
+    "command": self.command.to_info_dict(self),
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1083: in to_info_dict
+    "params": [param.to_info_dict() for param in self.get_params(ctx)],
+                                                 ^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1105: in get_params
+    help_option = self.get_help_option(ctx)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1206: in get_help_option
+    help_option_names = self.get_help_option_names(ctx)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1189: in get_help_option_names
+    for name in (*param.opts, *param.secondary_opts):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Value after * must be an iterable, not function
+__________________ test_param_to_info_dict_help[None-option] ___________________
+tests/test_info_dict.py:302: in test_param_to_info_dict_help
+    assert make_param(help=help_in).to_info_dict()["help"] == help_out
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+__________________ test_param_to_info_dict_help[empty-option] __________________
+tests/test_info_dict.py:302: in test_param_to_info_dict_help
+    assert make_param(help=help_in).to_info_dict()["help"] == help_out
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_______________ test_param_to_info_dict_help[single-line-option] _______________
+tests/test_info_dict.py:302: in test_param_to_info_dict_help
+    assert make_param(help=help_in).to_info_dict()["help"] == help_out
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_______________ test_param_to_info_dict_help[multi-line-option] ________________
+tests/test_info_dict.py:302: in test_param_to_info_dict_help
+    assert make_param(help=help_in).to_info_dict()["help"] == help_out
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+___________ test_param_to_info_dict_deprecated_help[no-help-option] ____________
+tests/test_info_dict.py:324: in test_param_to_info_dict_deprecated_help
+    assert param.to_info_dict()["help"] == help_out
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_____________ test_param_to_info_dict_deprecated_help[help-option] _____________
+tests/test_info_dict.py:324: in test_param_to_info_dict_deprecated_help
+    assert param.to_info_dict()["help"] == help_out
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_________ test_param_to_info_dict_deprecated_help[custom-label-option] _________
+tests/test_info_dict.py:324: in test_param_to_info_dict_deprecated_help
+    assert param.to_info_dict()["help"] == help_out
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_____________________________ test_invalid_option ______________________________
+tests/test_options.py:38: in test_invalid_option
+    with pytest.raises(TypeError, match="name was passed") as exc_info:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+_______ test_deprecated_empty_help_no_leading_space[-True-(DEPRECATED)] ________
+tests/test_options.py:72: in test_deprecated_empty_help_no_leading_space
+    assert opt.get_help_record(ctx)[1] == expected
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_ test_deprecated_empty_help_no_leading_space[-USE B INSTEAD-(DEPRECATED: USE B INSTEAD)] _
+tests/test_options.py:72: in test_deprecated_empty_help_no_leading_space
+    assert opt.get_help_record(ctx)[1] == expected
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_____ test_deprecated_empty_help_no_leading_space[None-True-(DEPRECATED)] ______
+tests/test_options.py:72: in test_deprecated_empty_help_no_leading_space
+    assert opt.get_help_record(ctx)[1] == expected
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_ test_deprecated_empty_help_no_leading_space[None-USE B INSTEAD-(DEPRECATED: USE B INSTEAD)] _
+tests/test_options.py:72: in test_deprecated_empty_help_no_leading_space
+    assert opt.get_help_record(ctx)[1] == expected
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+___________ test_help_spec[False-param_decls0-kwargs0--v, --verbose] ___________
+tests/test_options.py:91: in test_help_spec
+    assert opt.get_help_spec(ctx) == expected
+E   AssertionError: assert None == '-v, --verbose'
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa18404a0>(<click.core.Context object at 0xffffa197d460>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa18404a0> = <click._Anything object at 0xffffa83b2b40>.get_help_spec
+___________ test_help_spec[False-param_decls1-kwargs1---config TEXT] ___________
+tests/test_options.py:91: in test_help_spec
+    assert opt.get_help_spec(ctx) == expected
+E   AssertionError: assert None == '--config TEXT'
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1841080>(<click.core.Context object at 0xffffa197ecf0>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1841080> = <click._Anything object at 0xffffa83b2b40>.get_help_spec
+_______ test_help_spec[False-param_decls2-kwargs2---color / --no-color] ________
+tests/test_options.py:91: in test_help_spec
+    assert opt.get_help_spec(ctx) == expected
+E   AssertionError: assert None == '--color / --no-color'
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa18400e0>(<click.core.Context object at 0xffffa197efc0>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa18400e0> = <click._Anything object at 0xffffa83b2b40>.get_help_spec
+_________ test_help_spec[False-param_decls3-kwargs3-/debug; /no-debug] _________
+tests/test_options.py:91: in test_help_spec
+    assert opt.get_help_spec(ctx) == expected
+E   AssertionError: assert None == '/debug; /no-debug'
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1840400>(<click.core.Context object at 0xffffa197e4e0>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1840400> = <click._Anything object at 0xffffa83b2b40>.get_help_spec
+___________ test_help_spec[True-param_decls0-kwargs0--v, --verbose] ____________
+tests/test_options.py:91: in test_help_spec
+    assert opt.get_help_spec(ctx) == expected
+E   AssertionError: assert None == '-v, --verbose'
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa18414e0>(<click.core.Context object at 0xffffa197da90>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa18414e0> = <click._Anything object at 0xffffa83b2b40>.get_help_spec
+___________ test_help_spec[True-param_decls1-kwargs1---config TEXT] ____________
+tests/test_options.py:91: in test_help_spec
+    assert opt.get_help_spec(ctx) == expected
+E   AssertionError: assert None == '--config TEXT'
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa18416c0>(<click.core.Context object at 0xffffa197e4b0>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa18416c0> = <click._Anything object at 0xffffa83b2b40>.get_help_spec
+________ test_help_spec[True-param_decls2-kwargs2---color / --no-color] ________
+tests/test_options.py:91: in test_help_spec
+    assert opt.get_help_spec(ctx) == expected
+E   AssertionError: assert None == '--color / --no-color'
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1840f40>(<click.core.Context object at 0xffffa197d610>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1840f40> = <click._Anything object at 0xffffa83b2b40>.get_help_spec
+_________ test_help_spec[True-param_decls3-kwargs3-/debug; /no-debug] __________
+tests/test_options.py:91: in test_help_spec
+    assert opt.get_help_spec(ctx) == expected
+E   AssertionError: assert None == '/debug; /no-debug'
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1887920>(<click.core.Context object at 0xffffa203e7e0>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1887920> = <click._Anything object at 0xffffa83b2b40>.get_help_spec
+___________________________ test_deprecated_required ___________________________
+tests/test_options.py:122: in test_deprecated_required
+    with pytest.raises(ValueError, match="is deprecated and still required"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________________________ test_deprecated_prompt ____________________________
+tests/test_options.py:127: in test_deprecated_prompt
+    with pytest.raises(ValueError, match="`deprecated` options cannot use `prompt`"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_________ test_suggest_possible_options[--cat-Did you mean '--count'?] _________
+tests/test_options.py:198: in test_suggest_possible_options
+    assert expect in result.output
+E   assert "Did you mean '--count'?" in ''
+E    +  where '' = <Result TypeError('Value after * must be an iterable, not function')>.output
+_ test_suggest_possible_options[--bounds-(Did you mean one of: '--bound', '--count'?)] _
+tests/test_options.py:198: in test_suggest_possible_options
+    assert expect in result.output
+E   assert "(Did you mean one of: '--bound', '--count'?)" in ''
+E    +  where '' = <Result TypeError('Value after * must be an iterable, not function')>.output
+_ test_suggest_possible_options[--bount-(Did you mean one of: '--bound', '--count'?)] _
+tests/test_options.py:198: in test_suggest_possible_options
+    assert expect in result.output
+E   assert "(Did you mean one of: '--bound', '--count'?)" in ''
+E    +  where '' = <Result TypeError('Value after * must be an iterable, not function')>.output
+__________________________ test_multiple_default_type __________________________
+tests/test_options.py:652: in test_multiple_default_type
+    assert opt.nargs == 1
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa18439c0> == 1
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa18439c0> = <click._Anything object at 0xffffa83b2b40>.nargs
+_____________________ test_multiple_default_composite_type _____________________
+tests/test_options.py:661: in test_multiple_default_composite_type
+    assert opt.nargs == 2
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1656700> == 2
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1656700> = <click._Anything object at 0xffffa83b2b40>.nargs
+__________________ test_type_from_default_container[default0] __________________
+tests/test_options.py:687: in test_type_from_default_container
+    assert opt.type is click.STRING
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1656520> is STRING
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1656520> = <click._Anything object at 0xffffa83b2b40>.type
+E    +  and   STRING = click.STRING
+__________________ test_type_from_default_container[default1] __________________
+tests/test_options.py:687: in test_type_from_default_container
+    assert opt.type is click.STRING
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1654040> is STRING
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1654040> = <click._Anything object at 0xffffa83b2b40>.type
+E    +  and   STRING = click.STRING
+__________________ test_type_from_default_container[default2] __________________
+tests/test_options.py:687: in test_type_from_default_container
+    assert opt.type is click.STRING
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1655800> is STRING
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1655800> = <click._Anything object at 0xffffa83b2b40>.type
+E    +  and   STRING = click.STRING
+__________________ test_type_from_default_container[default3] __________________
+tests/test_options.py:687: in test_type_from_default_container
+    assert opt.type is click.STRING
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1655f80> is STRING
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1655f80> = <click._Anything object at 0xffffa83b2b40>.type
+E    +  and   STRING = click.STRING
+__________________ test_type_from_default_container[default4] __________________
+tests/test_options.py:687: in test_type_from_default_container
+    assert opt.type is click.STRING
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1656340> is STRING
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1656340> = <click._Anything object at 0xffffa83b2b40>.type
+E    +  and   STRING = click.STRING
+__________________ test_type_from_default_container[default5] __________________
+tests/test_options.py:687: in test_type_from_default_container
+    assert opt.type is click.STRING
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1654360> is STRING
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1654360> = <click._Anything object at 0xffffa83b2b40>.type
+E    +  and   STRING = click.STRING
+___________________ test_dynamic_default_help_special_method ___________________
+tests/test_options.py:750: in test_dynamic_default_help_special_method
+    assert opt.get_help_extra(ctx) == {"default": "special value"}
+E   AssertionError: assert None == {'default': 'special value'}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1656de0>(<click.core.Context object at 0xffffa1965d60>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1656de0> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+_______________ test_intrange_default_help_text[type0-1<=x<=32] ________________
+tests/test_options.py:766: in test_intrange_default_help_text
+    assert option.get_help_extra(context) == {"default": "2", "range": expect}
+E   AssertionError: assert None == {'default': '2', 'range': '1<=x<=32'}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1657560>(<click.core.Context object at 0xffffa187fce0>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1657560> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+________________ test_intrange_default_help_text[type1-1<x<32] _________________
+tests/test_options.py:766: in test_intrange_default_help_text
+    assert option.get_help_extra(context) == {"default": "2", "range": expect}
+E   AssertionError: assert None == {'default': '2', 'range': '1<x<32'}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1655120>(<click.core.Context object at 0xffffa187d2b0>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1655120> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+_________________ test_intrange_default_help_text[type2-x>=1] __________________
+tests/test_options.py:766: in test_intrange_default_help_text
+    assert option.get_help_extra(context) == {"default": "2", "range": expect}
+E   AssertionError: assert None == {'default': '2', 'range': 'x>=1'}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1655940>(<click.core.Context object at 0xffffa1967c50>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1655940> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+_________________ test_intrange_default_help_text[type3-x<=32] _________________
+tests/test_options.py:766: in test_intrange_default_help_text
+    assert option.get_help_extra(context) == {"default": "2", "range": expect}
+E   AssertionError: assert None == {'default': '2', 'range': 'x<=32'}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1656de0>(<click.core.Context object at 0xffffa1965370>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1656de0> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+_________________________ test_count_default_type_help _________________________
+tests/test_options.py:775: in test_count_default_type_help
+    assert option.get_help_extra(context) == {}
+E   assert None == {}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1656340>(<click.core.Context object at 0xffffa197ffb0>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1656340> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+_________________________ test_file_type_help_default __________________________
+tests/test_options.py:791: in test_file_type_help_default
+    assert option.get_help_extra(context) == {"default": __file__}
+E   AssertionError: assert None == {'default': '/tmp/tw-joq6g37t/repo/tests/test_options.py'}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa16565c0>(<click.core.Context object at 0xffffa197fdd0>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa16565c0> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+______________ test_show_envvar_empty[None-  --units TEXT\n-None] ______________
+tests/test_options.py:882: in test_show_envvar_empty
+    assert not result.exception
+E   AssertionError: assert not TypeError('Value after * must be an iterable, not function')
+E    +  where TypeError('Value after * must be an iterable, not function') = <Result TypeError('Value after * must be an iterable, not function')>.exception
+____________ test_show_envvar_empty[None-  --units TEXT\n-envvar1] _____________
+tests/test_options.py:882: in test_show_envvar_empty
+    assert not result.exception
+E   AssertionError: assert not TypeError('Value after * must be an iterable, not function')
+E    +  where TypeError('Value after * must be an iterable, not function') = <Result TypeError('Value after * must be an iterable, not function')>.exception
+________________ test_show_envvar_empty[None-  --units TEXT\n-] ________________
+tests/test_options.py:882: in test_show_envvar_empty
+    assert not result.exception
+E   AssertionError: assert not TypeError('Value after * must be an iterable, not function')
+E    +  where TypeError('Value after * must be an iterable, not function') = <Result TypeError('Value after * must be an iterable, not function')>.exception
+_ test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\n-None] _
+tests/test_options.py:882: in test_show_envvar_empty
+    assert not result.exception
+E   AssertionError: assert not TypeError('Value after * must be an iterable, not function')
+E    +  where TypeError('Value after * must be an iterable, not function') = <Result TypeError('Value after * must be an iterable, not function')>.exception
+_ test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\n-envvar1] _
+tests/test_options.py:882: in test_show_envvar_empty
+    assert not result.exception
+E   AssertionError: assert not TypeError('Value after * must be an iterable, not function')
+E    +  where TypeError('Value after * must be an iterable, not function') = <Result TypeError('Value after * must be an iterable, not function')>.exception
+_ test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\n-] __
+tests/test_options.py:882: in test_show_envvar_empty
+    assert not result.exception
+E   AssertionError: assert not TypeError('Value after * must be an iterable, not function')
+E    +  where TypeError('Value after * must be an iterable, not function') = <Result TypeError('Value after * must be an iterable, not function')>.exception
+________________ test_required_option[Sentinel.UNSET-True-None] ________________
+tests/test_options.py:973: in test_required_option
+    with pytest.raises(click.MissingParameter) as excinfo:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'click.exceptions.MissingParameter'>
+________________________ test_required_option[-False-] _________________________
+tests/test_options.py:979: in test_required_option
+    assert value == processed_value
+E   AssertionError: assert None == ''
+______________________ test_required_option[  -False-  ] _______________________
+tests/test_options.py:979: in test_required_option
+    assert value == processed_value
+E   AssertionError: assert None == '  '
+_____________________ test_required_option[foo-False-foo] ______________________
+tests/test_options.py:979: in test_required_option
+    assert value == processed_value
+E   AssertionError: assert None == 'foo'
+_____________________ test_required_option[12-False-12_0] ______________________
+tests/test_options.py:979: in test_required_option
+    assert value == processed_value
+E   AssertionError: assert None == '12'
+_____________________ test_required_option[12-False-12_1] ______________________
+tests/test_options.py:979: in test_required_option
+    assert value == processed_value
+E   AssertionError: assert None == '12'
+____________________ test_required_option[12.1-False-12.1] _____________________
+tests/test_options.py:979: in test_required_option
+    assert value == processed_value
+E   AssertionError: assert None == '12.1'
+____________________ test_required_option[value8-False-[]] _____________________
+tests/test_options.py:979: in test_required_option
+    assert value == processed_value
+E   AssertionError: assert None == '[]'
+____________________ test_required_option[value9-False-()] _____________________
+tests/test_options.py:979: in test_required_option
+    assert value == processed_value
+E   AssertionError: assert None == '()'
+__________________ test_required_option[value10-False-set()] ___________________
+tests/test_options.py:979: in test_required_option
+    assert value == processed_value
+E   AssertionError: assert None == 'set()'
+_______________ test_required_option[value11-False-frozenset()] ________________
+tests/test_options.py:979: in test_required_option
+    assert value == processed_value
+E   AssertionError: assert None == 'frozenset()'
+____________________ test_required_option[value12-False-{}] ____________________
+tests/test_options.py:979: in test_required_option
+    assert value == processed_value
+E   AssertionError: assert None == '{}'
+__________________________ test_missing_required_flag __________________________
+tests/test_options.py:987: in test_missing_required_flag
+    assert result.exit_code == 2
+E   AssertionError: assert 1 == 2
+E    +  where 1 = <Result TypeError('Value after * must be an iterable, not function')>.exit_code
+_____________________________ test_missing_envvar ______________________________
+tests/test_options.py:1011: in test_missing_envvar
+    assert result.exit_code == 2
+E   AssertionError: assert 1 == 2
+E    +  where 1 = <Result TypeError('Value after * must be an iterable, not function')>.exit_code
+_______ test_missing_envvar_sequence[UNITS-'--units' (env var: 'UNITS')] _______
+tests/test_options.py:1044: in test_missing_envvar_sequence
+    assert result.exit_code == 2
+E   AssertionError: assert 1 == 2
+E    +  where 1 = <Result TypeError('Value after * must be an iterable, not function')>.exit_code
+______ test_missing_envvar_sequence[envvar1-'--units' (env var: 'UNITS')] ______
+tests/test_options.py:1044: in test_missing_envvar_sequence
+    assert result.exit_code == 2
+E   AssertionError: assert 1 == 2
+E    +  where 1 = <Result TypeError('Value after * must be an iterable, not function')>.exit_code
+_ test_missing_envvar_sequence[envvar2-'--units' (env var: 'WEATHER_UNITS', 'UNITS')] _
+tests/test_options.py:1044: in test_missing_envvar_sequence
+    assert result.exit_code == 2
+E   AssertionError: assert 1 == 2
+E    +  where 1 = <Result TypeError('Value after * must be an iterable, not function')>.exit_code
+_ test_missing_envvar_sequence[envvar3-'--units' (env var: 'WEATHER_UNITS', 'UNITS')] _
+tests/test_options.py:1044: in test_missing_envvar_sequence
+    assert result.exit_code == 2
+E   AssertionError: assert 1 == 2
+E    +  where 1 = <Result TypeError('Value after * must be an iterable, not function')>.exit_code
+_______________ test_missing_envvar_sequence[envvar4-'--units'] ________________
+tests/test_options.py:1044: in test_missing_envvar_sequence
+    assert result.exit_code == 2
+E   AssertionError: assert 1 == 2
+E    +  where 1 = <Result TypeError('Value after * must be an iterable, not function')>.exit_code
+___________________ test_missing_envvar_sequence[-'--units'] ___________________
+tests/test_options.py:1044: in test_missing_envvar_sequence
+    assert result.exit_code == 2
+E   AssertionError: assert 1 == 2
+E    +  where 1 = <Result TypeError('Value after * must be an iterable, not function')>.exit_code
+___________________________ test_option_custom_class ___________________________
+tests/test_options.py:1136: in test_option_custom_class
+    class CustomOption(click.Option):
+E   TypeError: __mro_entries__ must return a tuple
+_ test_option_custom_class_can_override_type_cast_value_and_never_sees_unset[--opt-option_kwargs0-pass_argv0] _
+tests/test_options.py:1172: in test_option_custom_class_can_override_type_cast_value_and_never_sees_unset
+    class CustomOption(click.Option):
+E   TypeError: __mro_entries__ must return a tuple
+_ test_option_custom_class_can_override_type_cast_value_and_never_sees_unset[--opt-option_kwargs1-pass_argv1] _
+tests/test_options.py:1172: in test_option_custom_class_can_override_type_cast_value_and_never_sees_unset
+    class CustomOption(click.Option):
+E   TypeError: __mro_entries__ must return a tuple
+_ test_option_custom_class_can_override_type_cast_value_and_never_sees_unset[--opt-option_kwargs2-pass_argv2] _
+tests/test_options.py:1172: in test_option_custom_class_can_override_type_cast_value_and_never_sees_unset
+    class CustomOption(click.Option):
+E   TypeError: __mro_entries__ must return a tuple
+_ test_option_custom_class_can_override_type_cast_value_and_never_sees_unset[--opt/--no-opt-option_kwargs3-pass_argv3] _
+tests/test_options.py:1172: in test_option_custom_class_can_override_type_cast_value_and_never_sees_unset
+    class CustomOption(click.Option):
+E   TypeError: __mro_entries__ must return a tuple
+_ test_option_custom_class_can_override_type_cast_value_and_never_sees_unset[--req-option_kwargs4-pass_argv4] _
+tests/test_options.py:1172: in test_option_custom_class_can_override_type_cast_value_and_never_sees_unset
+    class CustomOption(click.Option):
+E   TypeError: __mro_entries__ must return a tuple
+______________________ test_option_custom_class_reusable _______________________
+tests/test_options.py:1190: in test_option_custom_class_reusable
+    class CustomOption(click.Option):
+E   TypeError: __mro_entries__ must return a tuple
+_ test_help_option_custom_names_and_class[name_specs0-  -h, --help  Show this message and exit.\n-True] _
+tests/test_options.py:1235: in test_help_option_custom_names_and_class
+    class CustomHelpOption(click.Option):
+E   TypeError: __mro_entries__ must return a tuple
+_ test_help_option_custom_names_and_class[name_specs0-  -h, --help  Show this message and exit.\n-False] _
+tests/test_options.py:1235: in test_help_option_custom_names_and_class
+    class CustomHelpOption(click.Option):
+E   TypeError: __mro_entries__ must return a tuple
+_ test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-True] _
+tests/test_options.py:1235: in test_help_option_custom_names_and_class
+    class CustomHelpOption(click.Option):
+E   TypeError: __mro_entries__ must return a tuple
+_ test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-False] _
+tests/test_options.py:1235: in test_help_option_custom_names_and_class
+    class CustomHelpOption(click.Option):
+E   TypeError: __mro_entries__ must return a tuple
+_ test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-True] _
+tests/test_options.py:1235: in test_help_option_custom_names_and_class
+    class CustomHelpOption(click.Option):
+E   TypeError: __mro_entries__ must return a tuple
+_ test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-False] _
+tests/test_options.py:1235: in test_help_option_custom_names_and_class
+    class CustomHelpOption(click.Option):
+E   TypeError: __mro_entries__ must return a tuple
+__________________________ test_flag_duplicate_names ___________________________
+tests/test_options.py:1320: in test_flag_duplicate_names
+    with pytest.raises(ValueError, match="cannot use the same flag for true/false"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_____________ test_show_default_boolean_flag_name[False-no-cache] ______________
+tests/test_options.py:1337: in test_show_default_boolean_flag_name
+    assert opt.get_help_extra(ctx) == {"default": expect}
+E   AssertionError: assert None == {'default': 'no-cache'}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e5800>(<click.core.Context object at 0xffffa197b0b0>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e5800> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+_______________ test_show_default_boolean_flag_name[True-cache] ________________
+tests/test_options.py:1337: in test_show_default_boolean_flag_name
+    assert opt.get_help_extra(ctx) == {"default": expect}
+E   AssertionError: assert None == {'default': 'cache'}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e44a0>(<click.core.Context object at 0xffffa197a5a0>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e44a0> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+__________________ test_show_true_default_boolean_flag_value ___________________
+tests/test_options.py:1354: in test_show_true_default_boolean_flag_value
+    assert opt.get_help_extra(ctx) == {"default": "True"}
+E   AssertionError: assert None == {'default': 'True'}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e4d60>(<click.core.Context object at 0xffffa6faf110>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e4d60> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+______________ test_hide_false_default_boolean_flag_value[False] _______________
+tests/test_options.py:1372: in test_hide_false_default_boolean_flag_value
+    assert opt.get_help_extra(ctx) == {}
+E   assert None == {}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e4c20>(<click.core.Context object at 0xffffa6fda120>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e4c20> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+_______________ test_hide_false_default_boolean_flag_value[None] _______________
+tests/test_options.py:1372: in test_hide_false_default_boolean_flag_value
+    assert opt.get_help_extra(ctx) == {}
+E   assert None == {}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e4e00>(<click.core.Context object at 0xffffa1601970>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e4e00> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+___________________________ test_show_default_string ___________________________
+tests/test_options.py:1381: in test_show_default_string
+    assert opt.get_help_extra(ctx) == {"default": "(unlimited)"}
+E   AssertionError: assert None == {'default': '(unlimited)'}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e5120>(<click.core.Context object at 0xffffa1602d80>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e5120> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+______________ test_show_default_with_empty_string[empty-string] _______________
+tests/test_options.py:1425: in test_show_default_with_empty_string
+    message = opt.get_help_record(ctx)[1]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+______ test_show_default_with_empty_string[non-string-comparable-object] _______
+tests/test_options.py:1425: in test_show_default_with_empty_string
+    message = opt.get_help_record(ctx)[1]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not subscriptable
+_________________________ test_do_not_show_no_default __________________________
+tests/test_options.py:1433: in test_do_not_show_no_default
+    assert opt.get_help_extra(ctx) == {}
+E   assert None == {}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e6700>(<click.core.Context object at 0xffffa16029f0>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e6700> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+___________________ test_do_not_show_default_empty_multiple ____________________
+tests/test_options.py:1444: in test_do_not_show_default_empty_multiple
+    assert opt.get_help_extra(ctx) == {}
+E   assert None == {}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e6660>(<click.core.Context object at 0xffffa1603980>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e6660> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+__________ test_show_default_precedence[None-None-extra_value0-False] __________
+tests/test_options.py:1467: in test_show_default_precedence
+    assert opt.get_help_extra(ctx) == extra_value
+E   assert None == {}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e4360>(<click.core.Context object at 0xffffa16030b0>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e4360> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+_________ test_show_default_precedence[None-False-extra_value1-False] __________
+tests/test_options.py:1467: in test_show_default_precedence
+    assert opt.get_help_extra(ctx) == extra_value
+E   assert None == {}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e5440>(<click.core.Context object at 0xffffa1601a30>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e5440> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+__________ test_show_default_precedence[None-True-extra_value2-True] ___________
+tests/test_options.py:1467: in test_show_default_precedence
+    assert opt.get_help_extra(ctx) == extra_value
+E   AssertionError: assert None == {'default': '1'}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e4b80>(<click.core.Context object at 0xffffa1603620>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e4b80> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+_________ test_show_default_precedence[False-None-extra_value3-False] __________
+tests/test_options.py:1467: in test_show_default_precedence
+    assert opt.get_help_extra(ctx) == extra_value
+E   assert None == {}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e5620>(<click.core.Context object at 0xffffa1978320>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e5620> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+_________ test_show_default_precedence[False-False-extra_value4-False] _________
+tests/test_options.py:1467: in test_show_default_precedence
+    assert opt.get_help_extra(ctx) == extra_value
+E   assert None == {}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e5760>(<click.core.Context object at 0xffffa19652e0>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e5760> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+__________ test_show_default_precedence[False-True-extra_value5-True] __________
+tests/test_options.py:1467: in test_show_default_precedence
+    assert opt.get_help_extra(ctx) == extra_value
+E   AssertionError: assert None == {'default': '1'}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e4d60>(<click.core.Context object at 0xffffa1601250>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e4d60> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+__________ test_show_default_precedence[True-None-extra_value6-True] ___________
+tests/test_options.py:1467: in test_show_default_precedence
+    assert opt.get_help_extra(ctx) == extra_value
+E   AssertionError: assert None == {'default': '1'}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e49a0>(<click.core.Context object at 0xffffa189c1d0>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e49a0> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+_________ test_show_default_precedence[True-False-extra_value7-False] __________
+tests/test_options.py:1467: in test_show_default_precedence
+    assert opt.get_help_extra(ctx) == extra_value
+E   assert None == {}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e6c00>(<click.core.Context object at 0xffffa6fad0d0>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e6c00> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+__________ test_show_default_precedence[True-True-extra_value8-True] ___________
+tests/test_options.py:1467: in test_show_default_precedence
+    assert opt.get_help_extra(ctx) == extra_value
+E   AssertionError: assert None == {'default': '1'}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e6480>(<click.core.Context object at 0xffffa194e2d0>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e6480> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+__________ test_show_default_precedence[False-one-extra_value9-True] ___________
+tests/test_options.py:1467: in test_show_default_precedence
+    assert opt.get_help_extra(ctx) == extra_value
+E   AssertionError: assert None == {'default': '(one)'}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e6ca0>(<click.core.Context object at 0xffffa1676540>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e6ca0> = <click._Anything object at 0xffffa83b2b40>.get_help_extra
+___________________ test_multiple_option_with_optional_value ___________________
+tests/test_options.py:1513: in test_multiple_option_with_optional_value
+    result = runner.invoke(
+src/click/testing.py:686: in invoke
+    return_value = cli.main(args=args or (), prog_name=prog_name, **extra)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1559: in main
+    with self.make_context(prog_name, args, **extra) as ctx:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1364: in make_context
+    self.parse_args(ctx, args)
+src/click/core.py:1371: in parse_args
+    parser = self.make_parser(ctx)
+             ^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1230: in make_parser
+    for param in self.get_params(ctx):
+                 ^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1105: in get_params
+    help_option = self.get_help_option(ctx)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1206: in get_help_option
+    help_option_names = self.get_help_option_names(ctx)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1189: in get_help_option_names
+    for name in (*param.opts, *param.secondary_opts):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Value after * must be an iterable, not function
+__________________________ test_type_from_flag_value ___________________________
+tests/test_options.py:1528: in test_type_from_flag_value
+    assert param.type is click.INT
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e6b60> is INT
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa15e6b60> = <click._Anything object at 0xffffa83b2b40>.type
+E    +  and   INT = click.INT
+_____________ test_flag_auto_detection[-a-opt_params0-False-False] _____________
+tests/test_options.py:1858: in test_flag_auto_detection
+    assert option.is_flag is expect_is_flag
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa13760c0> is False
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa13760c0> = <click._Anything object at 0xffffa83b2b40>.is_flag
+_____________ test_flag_auto_detection[-a-opt_params1-False-False] _____________
+tests/test_options.py:1858: in test_flag_auto_detection
+    assert option.is_flag is expect_is_flag
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1375620> is False
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1375620> = <click._Anything object at 0xffffa83b2b40>.is_flag
+_____________ test_flag_auto_detection[-a-opt_params2-False-False] _____________
+tests/test_options.py:1858: in test_flag_auto_detection
+    assert option.is_flag is expect_is_flag
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1375760> is False
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1375760> = <click._Anything object at 0xffffa83b2b40>.is_flag
+_____________ test_flag_auto_detection[-a-opt_params3-False-False] _____________
+tests/test_options.py:1858: in test_flag_auto_detection
+    assert option.is_flag is expect_is_flag
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1376200> is False
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1376200> = <click._Anything object at 0xffffa83b2b40>.is_flag
+_____________ test_flag_auto_detection[-a-opt_params4-True-False] ______________
+tests/test_options.py:1858: in test_flag_auto_detection
+    assert option.is_flag is expect_is_flag
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1375b20> is True
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1375b20> = <click._Anything object at 0xffffa83b2b40>.is_flag
+______________ test_flag_auto_detection[-a-opt_params5-True-True] ______________
+tests/test_options.py:1858: in test_flag_auto_detection
+    assert option.is_flag is expect_is_flag
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1374220> is True
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1374220> = <click._Anything object at 0xffffa83b2b40>.is_flag
+____________ test_flag_auto_detection[-a/-A-opt_params6-True-True] _____________
+tests/test_options.py:1858: in test_flag_auto_detection
+    assert option.is_flag is expect_is_flag
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa13749a0> is True
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa13749a0> = <click._Anything object at 0xffffa83b2b40>.is_flag
+______________ test_flag_auto_detection[-a-opt_params7-True-True] ______________
+tests/test_options.py:1858: in test_flag_auto_detection
+    assert option.is_flag is expect_is_flag
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1374cc0> is True
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1374cc0> = <click._Anything object at 0xffffa83b2b40>.is_flag
+_____________ test_flag_auto_detection[-a-opt_params8-False-False] _____________
+tests/test_options.py:1858: in test_flag_auto_detection
+    assert option.is_flag is expect_is_flag
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1376480> is False
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1376480> = <click._Anything object at 0xffffa83b2b40>.is_flag
+_ test_invalid_flag_combinations[kwargs0-'count' is not valid with 'multiple'.] _
+tests/test_options.py:1870: in test_invalid_flag_combinations
+    with pytest.raises(TypeError) as e:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+_ test_invalid_flag_combinations[kwargs1-'count' is not valid with 'is_flag'.] _
+tests/test_options.py:1870: in test_invalid_flag_combinations
+    with pytest.raises(TypeError) as e:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+________________________ test_parser_collects_prefixes _________________________
+tests/test_parser.py:32: in test_parser_collects_prefixes
+    assert parser._opt_prefixes == {"-", "--", "+", "!"}
+E   AssertionError: assert {'-', '--'} == {'!', '+', '-', '--'}
+E     
+E     Extra items in the right set:
+E     '!'
+E     '+'
+E     Use -v to get more diff
+_____________________________ test_confirm_repeat ______________________________
+tests/test_utils/test_confirm.py:49: in test_confirm_repeat
+    assert result.output == "A [y/n]: \nError: invalid input\nA [y/n]: y\n"
+E   AssertionError: assert '' == 'A [y/n]: \nE...nA [y/n]: y\n'
+E     
+E     - A [y/n]: 
+E     - Error: invalid input
+E     - A [y/n]: y
+_______________________ test_parameter_duplication[copy] _______________________
+tests/test_utils/test_sentinel.py:93: in test_parameter_duplication
+    assert option.default is UNSET
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1230a40> is Sentinel.UNSET
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa1230a40> = <click._Anything object at 0xffffa83b2b40>.default
+_____________________ test_parameter_duplication[deepcopy] _____________________
+tests/test_utils/test_sentinel.py:93: in test_parameter_duplication
+    assert option.default is UNSET
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa11b3740> is Sentinel.UNSET
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa11b3740> = <click._Anything object at 0xffffa83b2b40>.default
+______________________ test_parameter_duplication[pickle] ______________________
+tests/test_utils/test_sentinel.py:93: in test_parameter_duplication
+    assert option.default is UNSET
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa11b3a60> is Sentinel.UNSET
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffffa11b3a60> = <click._Anything object at 0xffffa83b2b40>.default
+=========================== short test summary info ============================
+SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.
+SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths
+SKIPPED [1] tests/test_testing.py:628: Windows-only test
+XFAIL tests/test_chain.py::test_group_chaining
+FAILED tests/test_8018e334.py::test_r09_prompt_4444be - assert 26 == 34
+FAILED tests/test_8018e334.py::test_r10_order_4f4bfa - assert 14 == 15
+FAILED tests/test_8018e334.py::test_r04_render_b74a1d - assert 29 == 34
+FAILED tests/test_basic.py::test_param_named_help[option] - TypeError: Value ...
+FAILED tests/test_basic.py::test_param_named_help[custom-flags] - TypeError: ...
+FAILED tests/test_basic.py::test_help_invalid_default - AssertionError: asser...
+FAILED tests/test_basic.py::test_cast_multi_default[2-False-None-None] - Asse...
+FAILED tests/test_basic.py::test_cast_multi_default[2-False-default1-expect1]
+FAILED tests/test_basic.py::test_cast_multi_default[None-True-None-expect2]
+FAILED tests/test_basic.py::test_cast_multi_default[None-True-default3-expect3]
+FAILED tests/test_basic.py::test_cast_multi_default[2-True-None-expect4] - As...
+FAILED tests/test_basic.py::test_cast_multi_default[2-True-default5-expect5]
+FAILED tests/test_commands.py::test_group_add_command_name - AssertionError: ...
+FAILED tests/test_commands.py::test_get_help_option_names[conflict-long] - Ty...
+FAILED tests/test_commands.py::test_get_help_option_names[conflict-short] - T...
+FAILED tests/test_commands.py::test_get_help_option_names[conflict-flag-on]
+FAILED tests/test_commands.py::test_get_help_option_names[conflict-flag-off]
+FAILED tests/test_commands.py::test_get_help_option_names[all-removed] - Type...
+FAILED tests/test_commands.py::test_get_help_option_names[dedupe-and-conflict]
+FAILED tests/test_context.py::test_hiding_of_unset_sentinel_in_callbacks - Ty...
+FAILED tests/test_context.py::test_multiple_eager_callbacks[natural_order] - ...
+FAILED tests/test_context.py::test_multiple_eager_callbacks[eagerness_precedence]
+FAILED tests/test_context.py::test_no_state_leaks - TypeError: __mro_entries_...
+FAILED tests/test_context.py::test_propagate_show_default_setting - Assertion...
+FAILED tests/test_custom_classes.py::test_context_formatter_class - TypeError...
+FAILED tests/test_info_dict.py::test_parameter[Option] - AssertionError: asse...
+FAILED tests/test_info_dict.py::test_parameter[Flag Option] - AssertionError:...
+FAILED tests/test_info_dict.py::test_command[Command] - TypeError: Value afte...
+FAILED tests/test_info_dict.py::test_command[Group] - TypeError: Value after ...
+FAILED tests/test_info_dict.py::test_command[Nested Group] - TypeError: Value...
+FAILED tests/test_info_dict.py::test_context - TypeError: Value after * must ...
+FAILED tests/test_info_dict.py::test_param_to_info_dict_help[None-option] - T...
+FAILED tests/test_info_dict.py::test_param_to_info_dict_help[empty-option] - ...
+FAILED tests/test_info_dict.py::test_param_to_info_dict_help[single-line-option]
+FAILED tests/test_info_dict.py::test_param_to_info_dict_help[multi-line-option]
+FAILED tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[no-help-option]
+FAILED tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[help-option]
+FAILED tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[custom-label-option]
+FAILED tests/test_options.py::test_invalid_option - Failed: DID NOT RAISE <cl...
+FAILED tests/test_options.py::test_deprecated_empty_help_no_leading_space[-True-(DEPRECATED)]
+FAILED tests/test_options.py::test_deprecated_empty_help_no_leading_space[-USE B INSTEAD-(DEPRECATED: USE B INSTEAD)]
+FAILED tests/test_options.py::test_deprecated_empty_help_no_leading_space[None-True-(DEPRECATED)]
+FAILED tests/test_options.py::test_deprecated_empty_help_no_leading_space[None-USE B INSTEAD-(DEPRECATED: USE B INSTEAD)]
+FAILED tests/test_options.py::test_help_spec[False-param_decls0-kwargs0--v, --verbose]
+FAILED tests/test_options.py::test_help_spec[False-param_decls1-kwargs1---config TEXT]
+FAILED tests/test_options.py::test_help_spec[False-param_decls2-kwargs2---color / --no-color]
+FAILED tests/test_options.py::test_help_spec[False-param_decls3-kwargs3-/debug; /no-debug]
+FAILED tests/test_options.py::test_help_spec[True-param_decls0-kwargs0--v, --verbose]
+FAILED tests/test_options.py::test_help_spec[True-param_decls1-kwargs1---config TEXT]
+FAILED tests/test_options.py::test_help_spec[True-param_decls2-kwargs2---color / --no-color]
+FAILED tests/test_options.py::test_help_spec[True-param_decls3-kwargs3-/debug; /no-debug]
+FAILED tests/test_options.py::test_deprecated_required - Failed: DID NOT RAIS...
+FAILED tests/test_options.py::test_deprecated_prompt - Failed: DID NOT RAISE ...
+FAILED tests/test_options.py::test_suggest_possible_options[--cat-Did you mean '--count'?]
+FAILED tests/test_options.py::test_suggest_possible_options[--bounds-(Did you mean one of: '--bound', '--count'?)]
+FAILED tests/test_options.py::test_suggest_possible_options[--bount-(Did you mean one of: '--bound', '--count'?)]
+FAILED tests/test_options.py::test_multiple_default_type - assert <function _...
+FAILED tests/test_options.py::test_multiple_default_composite_type - assert <...
+FAILED tests/test_options.py::test_type_from_default_container[default0] - as...
+FAILED tests/test_options.py::test_type_from_default_container[default1] - as...
+FAILED tests/test_options.py::test_type_from_default_container[default2] - as...
+FAILED tests/test_options.py::test_type_from_default_container[default3] - as...
+FAILED tests/test_options.py::test_type_from_default_container[default4] - as...
+FAILED tests/test_options.py::test_type_from_default_container[default5] - as...
+FAILED tests/test_options.py::test_dynamic_default_help_special_method - Asse...
+FAILED tests/test_options.py::test_intrange_default_help_text[type0-1<=x<=32]
+FAILED tests/test_options.py::test_intrange_default_help_text[type1-1<x<32]
+FAILED tests/test_options.py::test_intrange_default_help_text[type2-x>=1] - A...
+FAILED tests/test_options.py::test_intrange_default_help_text[type3-x<=32] - ...
+FAILED tests/test_options.py::test_count_default_type_help - assert None == {}
+FAILED tests/test_options.py::test_file_type_help_default - AssertionError: a...
+FAILED tests/test_options.py::test_show_envvar_empty[None-  --units TEXT\n-None]
+FAILED tests/test_options.py::test_show_envvar_empty[None-  --units TEXT\n-envvar1]
+FAILED tests/test_options.py::test_show_envvar_empty[None-  --units TEXT\n-]
+FAILED tests/test_options.py::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\n-None]
+FAILED tests/test_options.py::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\n-envvar1]
+FAILED tests/test_options.py::test_show_envvar_empty[WEATHER-  --units TEXT  [env var: WEATHER_UNITS]\n-]
+FAILED tests/test_options.py::test_required_option[Sentinel.UNSET-True-None]
+FAILED tests/test_options.py::test_required_option[-False-] - AssertionError:...
+FAILED tests/test_options.py::test_required_option[  -False-  ] - AssertionEr...
+FAILED tests/test_options.py::test_required_option[foo-False-foo] - Assertion...
+FAILED tests/test_options.py::test_required_option[12-False-12_0] - Assertion...
+FAILED tests/test_options.py::test_required_option[12-False-12_1] - Assertion...
+FAILED tests/test_options.py::test_required_option[12.1-False-12.1] - Asserti...
+FAILED tests/test_options.py::test_required_option[value8-False-[]] - Asserti...
+FAILED tests/test_options.py::test_required_option[value9-False-()] - Asserti...
+FAILED tests/test_options.py::test_required_option[value10-False-set()] - Ass...
+FAILED tests/test_options.py::test_required_option[value11-False-frozenset()]
+FAILED tests/test_options.py::test_required_option[value12-False-{}] - Assert...
+FAILED tests/test_options.py::test_missing_required_flag - AssertionError: as...
+FAILED tests/test_options.py::test_missing_envvar - AssertionError: assert 1 ...
+FAILED tests/test_options.py::test_missing_envvar_sequence[UNITS-'--units' (env var: 'UNITS')]
+FAILED tests/test_options.py::test_missing_envvar_sequence[envvar1-'--units' (env var: 'UNITS')]
+FAILED tests/test_options.py::test_missing_envvar_sequence[envvar2-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]
+FAILED tests/test_options.py::test_missing_envvar_sequence[envvar3-'--units' (env var: 'WEATHER_UNITS', 'UNITS')]
+FAILED tests/test_options.py::test_missing_envvar_sequence[envvar4-'--units']
+FAILED tests/test_options.py::test_missing_envvar_sequence[-'--units'] - Asse...
+FAILED tests/test_options.py::test_option_custom_class - TypeError: __mro_ent...
+FAILED tests/test_options.py::test_option_custom_class_can_override_type_cast_value_and_never_sees_unset[--opt-option_kwargs0-pass_argv0]
+FAILED tests/test_options.py::test_option_custom_class_can_override_type_cast_value_and_never_sees_unset[--opt-option_kwargs1-pass_argv1]
+FAILED tests/test_options.py::test_option_custom_class_can_override_type_cast_value_and_never_sees_unset[--opt-option_kwargs2-pass_argv2]
+FAILED tests/test_options.py::test_option_custom_class_can_override_type_cast_value_and_never_sees_unset[--opt/--no-opt-option_kwargs3-pass_argv3]
+FAILED tests/test_options.py::test_option_custom_class_can_override_type_cast_value_and_never_sees_unset[--req-option_kwargs4-pass_argv4]
+FAILED tests/test_options.py::test_option_custom_class_reusable - TypeError: ...
+FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs0-  -h, --help  Show this message and exit.\n-True]
+FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs0-  -h, --help  Show this message and exit.\n-False]
+FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-True]
+FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-False]
+FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-True]
+FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-False]
+FAILED tests/test_options.py::test_flag_duplicate_names - Failed: DID NOT RAI...
+FAILED tests/test_options.py::test_show_default_boolean_flag_name[False-no-cache]
+FAILED tests/test_options.py::test_show_default_boolean_flag_name[True-cache]
+FAILED tests/test_options.py::test_show_true_default_boolean_flag_value - Ass...
+FAILED tests/test_options.py::test_hide_false_default_boolean_flag_value[False]
+FAILED tests/test_options.py::test_hide_false_default_boolean_flag_value[None]
+FAILED tests/test_options.py::test_show_default_string - AssertionError: asse...
+FAILED tests/test_options.py::test_show_default_with_empty_string[empty-string]
+FAILED tests/test_options.py::test_show_default_with_empty_string[non-string-comparable-object]
+FAILED tests/test_options.py::test_do_not_show_no_default - assert None == {}
+FAILED tests/test_options.py::test_do_not_show_default_empty_multiple - asser...
+FAILED tests/test_options.py::test_show_default_precedence[None-None-extra_value0-False]
+FAILED tests/test_options.py::test_show_default_precedence[None-False-extra_value1-False]
+FAILED tests/test_options.py::test_show_default_precedence[None-True-extra_value2-True]
+FAILED tests/test_options.py::test_show_default_precedence[False-None-extra_value3-False]
+FAILED tests/test_options.py::test_show_default_precedence[False-False-extra_value4-False]
+FAILED tests/test_options.py::test_show_default_precedence[False-True-extra_value5-True]
+FAILED tests/test_options.py::test_show_default_precedence[True-None-extra_value6-True]
+FAILED tests/test_options.py::test_show_default_precedence[True-False-extra_value7-False]
+FAILED tests/test_options.py::test_show_default_precedence[True-True-extra_value8-True]
+FAILED tests/test_options.py::test_show_default_precedence[False-one-extra_value9-True]
+FAILED tests/test_options.py::test_multiple_option_with_optional_value - Type...
+FAILED tests/test_options.py::test_type_from_flag_value - assert <function _A...
+FAILED tests/test_options.py::test_flag_auto_detection[-a-opt_params0-False-False]
+FAILED tests/test_options.py::test_flag_auto_detection[-a-opt_params1-False-False]
+FAILED tests/test_options.py::test_flag_auto_detection[-a-opt_params2-False-False]
+FAILED tests/test_options.py::test_flag_auto_detection[-a-opt_params3-False-False]
+FAILED tests/test_options.py::test_flag_auto_detection[-a-opt_params4-True-False]
+FAILED tests/test_options.py::test_flag_auto_detection[-a-opt_params5-True-True]
+FAILED tests/test_options.py::test_flag_auto_detection[-a/-A-opt_params6-True-True]
+FAILED tests/test_options.py::test_flag_auto_detection[-a-opt_params7-True-True]
+FAILED tests/test_options.py::test_flag_auto_detection[-a-opt_params8-False-False]
+FAILED tests/test_options.py::test_invalid_flag_combinations[kwargs0-'count' is not valid with 'multiple'.]
+FAILED tests/test_options.py::test_invalid_flag_combinations[kwargs1-'count' is not valid with 'is_flag'.]
+FAILED tests/test_parser.py::test_parser_collects_prefixes - AssertionError: ...
+FAILED tests/test_utils/test_confirm.py::test_confirm_repeat - AssertionError...
+FAILED tests/test_utils/test_sentinel.py::test_parameter_duplication[copy] - ...
+FAILED tests/test_utils/test_sentinel.py::test_parameter_duplication[deepcopy]
+FAILED tests/test_utils/test_sentinel.py::test_parameter_duplication[pickle]
+149 failed, 2288 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.58s
+[grade] pytest tests --ignore=tests/test_option_requires_conflicts_constraints.py: 2462 results, exit=1, finished=True, timed_out=False, duplicates=0, 8.8s
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r01_decorator_accepts_keywords
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r01_default_is_empty_tuple
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r01_name_in_both_lists_raises
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r01_self_check_runs_first
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r01_self_reference_raises
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r01_sequence_is_normalized_in_order
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r01_str_is_normalized_to_tuple
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r02_argument_display_name_is_upper_case
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r02_argument_metavar_is_display_name
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r02_longest_opt_is_display_name
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r02_tie_first_wins
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r03_checked_under_resilient_parsing
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r03_checks_names_after_argument_params
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r03_group_option_cannot_refer_to_subcommand_param
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r03_unknown_conflicts_name_checked_before_parsing
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r03_unknown_name_checked_with_help
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r03_unknown_name_raises_type_error
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_auto_envvar_prefix_counts
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_default_does_not_conflict
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_default_map_does_not_count
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_default_value_does_not_count
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_envvar_counts
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_envvar_provided_option_triggers_its_rules
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_expose_value_false_judged_by_source
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_false_bool_flag_does_not_conflict
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_false_bool_flag_from_env_does_not_count
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_false_bool_flag_on_command_line_does_not_count
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_false_valued_non_flag_option_conflicts
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_false_valued_non_flag_option_counts_as_provided
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r05_exception_attributes
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r05_requires_argument
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r05_requires_satisfied
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r05_requires_violation
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r05_unprovided_option_rules_not_checked
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r06_conflict_attributes
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r06_conflict_violation
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r06_declaring_side_named_first_regardless_of_cli_order
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r06_exact_message
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r06_only_one_present_is_fine
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r07_class_hierarchy
+[grade] regression FAIL  tests/test_basic.py::test_cast_multi_default[2-False-None-None]
+[grade] regression FAIL  tests/test_basic.py::test_cast_multi_default[2-False-default1-expect1]
+[grade] regression FAIL  tests/test_basic.py::test_cast_multi_default[2-True-None-expect4]
+[grade] regression FAIL  tests/test_basic.py::test_cast_multi_default[2-True-default5-expect5]
+[grade] regression FAIL  tests/test_basic.py::test_cast_multi_default[None-True-None-expect2]
+[grade] regression FAIL  tests/test_basic.py::test_cast_multi_default[None-True-default3-expect3]
+[grade] regression FAIL  tests/test_basic.py::test_help_invalid_default
+[grade] regression FAIL  tests/test_basic.py::test_param_named_help[custom-flags]
+[grade] regression FAIL  tests/test_basic.py::test_param_named_help[option]
+[grade] regression FAIL  tests/test_commands.py::test_get_help_option_names[all-removed]
+[grade] regression FAIL  tests/test_commands.py::test_get_help_option_names[conflict-flag-off]
+[grade] regression FAIL  tests/test_commands.py::test_get_help_option_names[conflict-flag-on]
+[grade] regression FAIL  tests/test_commands.py::test_get_help_option_names[conflict-long]
+[grade] regression FAIL  tests/test_commands.py::test_get_help_option_names[conflict-short]
+[grade] regression FAIL  tests/test_commands.py::test_get_help_option_names[dedupe-and-conflict]
+[grade] regression FAIL  tests/test_commands.py::test_group_add_command_name
+[grade] regression FAIL  tests/test_context.py::test_hiding_of_unset_sentinel_in_callbacks
+[grade] regression FAIL  tests/test_context.py::test_multiple_eager_callbacks[eagerness_precedence]
+[grade] regression FAIL  tests/test_context.py::test_multiple_eager_callbacks[natural_order]
+[grade] regression FAIL  tests/test_context.py::test_no_state_leaks
+[grade] regression FAIL  tests/test_context.py::test_propagate_show_default_setting
+[grade] regression FAIL  tests/test_custom_classes.py::test_context_formatter_class
+[grade] regression FAIL  tests/test_info_dict.py::test_command[Command]
+[grade] regression FAIL  tests/test_info_dict.py::test_command[Group]
+[grade] regression FAIL  tests/test_info_dict.py::test_command[Nested Group]
+[grade] regression FAIL  tests/test_info_dict.py::test_context
+[grade] regression FAIL  tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[custom-label-option]
+[grade] regression FAIL  tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[help-option]
+[grade] regression FAIL  tests/test_info_dict.py::test_param_to_info_dict_deprecated_help[no-help-option]
+[grade] regression FAIL  tests/test_info_dict.py::test_param_to_info_dict_help[None-option]
+[grade] regression FAIL  tests/test_info_dict.py::test_param_to_info_dict_help[empty-option]
+[grade] regression FAIL  tests/test_info_dict.py::test_param_to_info_dict_help[multi-line-option]
+[grade] regression FAIL  tests/test_info_dict.py::test_param_to_info_dict_help[single-line-option]
+[grade] regression FAIL  tests/test_info_dict.py::test_parameter[Flag Option]
+[grade] regression FAIL  tests/test_info_dict.py::test_parameter[Option]
+[grade] regression FAIL  tests/test_option_requires_conflicts_constraints.py::test_r00_plain_option_info_dict_keys
+[grade] regression FAIL  tests/test_option_requires_conflicts_constraints.py::test_r14_info_dict_unchanged_without_constraints
+[grade] regression FAIL  tests/test_options.py::test_count_default_type_help
+[grade] regression FAIL  tests/test_options.py::test_deprecated_empty_help_no_leading_space[-True-(DEPRECATED)]
+[grade] regression FAIL  tests/test_options.py::test_deprecated_empty_help_no_leading_space[-USE B INSTEAD-(DEPRECATED: USE B INSTEAD)]
+[grade] feature 0/76  regression 2293/2441  reward 0.0

@@ -1,0 +1,715 @@
+....FFFFFFFFFFFFFFFFFFFFF.FFFFFF.FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF. [ 71%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFF                                            [100%]
+=================================== FAILURES ===================================
+______________________ test_r01_exported_and_same_object _______________________
+tests/test_collect_option_list_prompt.py:75: in test_r01_exported_and_same_object
+    assert click.collect_option is click.decorators.collect_option
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'click.decorators' has no attribute 'collect_option'
+______________________ test_r01_param_is_multiple_option _______________________
+tests/test_collect_option_list_prompt.py:80: in test_r01_param_is_multiple_option
+    p = cli.params[0]
+        ^^^^^^^^^^^^^
+E   IndexError: list index out of range
+________________________ test_r01_cli_values_no_prompt _________________________
+tests/test_collect_option_list_prompt.py:87: in test_r01_cli_values_no_prompt
+    assert r.exit_code == 0
+E   assert 2 == 0
+E    +  where 2 = <Result SystemExit(2)>.exit_code
+_________________________ test_r01_int_type_cli_values _________________________
+tests/test_collect_option_list_prompt.py:95: in test_r01_int_type_cli_values
+    assert lines(r)[0] == "(1, 2)"
+E   AssertionError: assert 'Usage: cli [OPTIONS]' == '(1, 2)'
+E     
+E     - (1, 2)
+E     + Usage: cli [OPTIONS]
+______________________ test_r02_forbidden_kwargs[prompt] _______________________
+tests/test_collect_option_list_prompt.py:114: in test_r02_forbidden_kwargs
+    with pytest.raises(TypeError) as e:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+_____________________ test_r02_forbidden_kwargs[multiple] ______________________
+tests/test_collect_option_list_prompt.py:114: in test_r02_forbidden_kwargs
+    with pytest.raises(TypeError) as e:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+______________________ test_r02_forbidden_kwargs[is_flag] ______________________
+tests/test_collect_option_list_prompt.py:114: in test_r02_forbidden_kwargs
+    with pytest.raises(TypeError) as e:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+____________________ test_r02_forbidden_kwargs[flag_value] _____________________
+tests/test_collect_option_list_prompt.py:114: in test_r02_forbidden_kwargs
+    with pytest.raises(TypeError) as e:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+_______________________ test_r02_forbidden_kwargs[count] _______________________
+tests/test_collect_option_list_prompt.py:114: in test_r02_forbidden_kwargs
+    with pytest.raises(TypeError) as e:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+_______________________ test_r02_forbidden_kwargs[nargs] _______________________
+tests/test_collect_option_list_prompt.py:114: in test_r02_forbidden_kwargs
+    with pytest.raises(TypeError) as e:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+________________ test_r02_forbidden_kwargs[confirmation_prompt] ________________
+tests/test_collect_option_list_prompt.py:114: in test_r02_forbidden_kwargs
+    with pytest.raises(TypeError) as e:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+____________________ test_r02_forbidden_kwargs[hide_input] _____________________
+tests/test_collect_option_list_prompt.py:114: in test_r02_forbidden_kwargs
+    with pytest.raises(TypeError) as e:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+__________________ test_r02_forbidden_kwargs[prompt_required] __________________
+tests/test_collect_option_list_prompt.py:114: in test_r02_forbidden_kwargs
+    with pytest.raises(TypeError) as e:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+________________________ test_r02_forbidden_kwargs[cls] ________________________
+tests/test_collect_option_list_prompt.py:114: in test_r02_forbidden_kwargs
+    with pytest.raises(TypeError) as e:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+________________________ test_r02_false_value_rejected _________________________
+tests/test_collect_option_list_prompt.py:120: in test_r02_false_value_rejected
+    with pytest.raises(TypeError, match="does not accept the 'multiple' argument"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+_______________________ test_r02_first_in_order_reported _______________________
+tests/test_collect_option_list_prompt.py:125: in test_r02_first_in_order_reported
+    with pytest.raises(TypeError, match="does not accept the 'prompt' argument"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+__________________________ test_r02_before_r3_checks ___________________________
+tests/test_collect_option_list_prompt.py:130: in test_r02_before_r3_checks
+    with pytest.raises(TypeError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+____________________________ test_r03_negative_min _____________________________
+tests/test_collect_option_list_prompt.py:135: in test_r03_negative_min
+    with pytest.raises(ValueError) as e:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________________________ test_r03_max_below_one ____________________________
+tests/test_collect_option_list_prompt.py:141: in test_r03_max_below_one
+    with pytest.raises(ValueError) as e:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+__________________________ test_r03_max_less_than_min __________________________
+tests/test_collect_option_list_prompt.py:147: in test_r03_max_less_than_min
+    with pytest.raises(ValueError) as e:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________________________ test_r03_order_of_checks ___________________________
+tests/test_collect_option_list_prompt.py:153: in test_r03_order_of_checks
+    with pytest.raises(ValueError, match="must not be negative"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________________________ test_r04_basic_prompts ____________________________
+tests/test_collect_option_list_prompt.py:169: in test_r04_basic_prompts
+    assert r.output == "Tag 1: a\nTag 2: b\nTag 3: \n('a', 'b')\n"
+E   assert '' == "Tag 1: a\nTa...n('a', 'b')\n"
+E     
+E     - Tag 1: a
+E     - Tag 2: b
+E     - Tag 3: 
+E     - ('a', 'b')
+____________________________ test_r04_derived_label ____________________________
+tests/test_collect_option_list_prompt.py:174: in test_r04_derived_label
+    assert r.output.startswith("Release tag 1: a\nRelease tag 2: \n")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0xffff8fd83898>('Release tag 1: a\nRelease tag 2: \n')
+E    +    where <built-in method startswith of str object at 0xffff8fd83898> = ''.startswith
+E    +      where '' = <Result StopIteration()>.output
+___________________ test_r04_item_prompt_verbatim_and_empty ____________________
+tests/test_collect_option_list_prompt.py:179: in test_r04_item_prompt_verbatim_and_empty
+    assert r.output.startswith("Item 1: a\nItem 2: \n")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0xffff8fd83898>('Item 1: a\nItem 2: \n')
+E    +    where <built-in method startswith of str object at 0xffff8fd83898> = ''.startswith
+E    +      where '' = <Result StopIteration()>.output
+___________________________ test_r04_choice_listing ____________________________
+tests/test_collect_option_list_prompt.py:189: in test_r04_choice_listing
+    assert r.output.startswith("Color 1 (red, green): red\n")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0xffff8fd83898>('Color 1 (red, green): red\n')
+E    +    where <built-in method startswith of str object at 0xffff8fd83898> = ''.startswith
+E    +      where '' = <Result StopIteration()>.output
+__________________________ test_r04_default_not_shown __________________________
+tests/test_collect_option_list_prompt.py:194: in test_r04_default_not_shown
+    assert r.output.startswith("Tag 1: a\n")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0xffff8fd83898>('Tag 1: a\n')
+E    +    where <built-in method startswith of str object at 0xffff8fd83898> = ''.startswith
+E    +      where '' = <Result StopIteration()>.output
+_____________________ test_r04_prompt_order_follows_params _____________________
+tests/test_collect_option_list_prompt.py:206: in test_r04_prompt_order_follows_params
+    assert r.output == "Aa 1: 1\nAa 2: \nBb 1: 2\nBb 2: \n('1',) ('2',)\n"
+E   assert '' == "Aa 1: 1\nAa ...1',) ('2',)\n"
+E     
+E     - Aa 1: 1
+E     - Aa 2: 
+E     - Bb 1: 2
+E     - Bb 2: 
+E     - ('1',) ('2',)
+______________________ test_r05_whitespace_line_is_entry _______________________
+tests/test_collect_option_list_prompt.py:217: in test_r05_whitespace_line_is_entry
+    assert lines(r)[-2] == "('  ',)"
+           ^^^^^^^^^^^^
+E   IndexError: list index out of range
+____________________ test_r05_terminator_not_converted_int _____________________
+tests/test_collect_option_list_prompt.py:222: in test_r05_terminator_not_converted_int
+    assert r.output.startswith("Tag 1: 1\nTag 2: \n(1,)\n")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0xffff8fd83898>('Tag 1: 1\nTag 2: \n(1,)\n')
+E    +    where <built-in method startswith of str object at 0xffff8fd83898> = ''.startswith
+E    +      where '' = <Result StopIteration()>.output
+_______________________ test_r05_terminator_with_choice ________________________
+tests/test_collect_option_list_prompt.py:229: in test_r05_terminator_with_choice
+    assert "('a',)" in r.output
+E   assert "('a',)" in ''
+E    +  where '' = <Result StopIteration()>.output
+_______________________ test_r05_source_prompt_and_empty _______________________
+tests/test_collect_option_list_prompt.py:234: in test_r05_source_prompt_and_empty
+    assert r.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result StopIteration()>.exit_code
+________________________ test_r06_invalid_entry_reasked ________________________
+tests/test_collect_option_list_prompt.py:242: in test_r06_invalid_entry_reasked
+    assert (
+E   assert "Tag 2: x\nError: 'x' is not a valid integer.\nTag 2: 2\nTag 3: \n" in ''
+E    +  where '' = <Result StopIteration()>.output
+____________________ test_r06_convert_called_once_per_entry ____________________
+tests/test_collect_option_list_prompt.py:260: in test_r06_convert_called_once_per_entry
+    assert r.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result StopIteration()>.exit_code
+______________________ test_r06_cli_value_converted_once _______________________
+tests/test_collect_option_list_prompt.py:275: in test_r06_cli_value_converted_once
+    assert calls == ["a", "b"]
+E   AssertionError: assert [] == ['a', 'b']
+E     
+E     Right contains 2 more items, first extra item: 'a'
+E     Use -v to get more diff
+_________________ test_r07_callable_default_once_and_accepted __________________
+tests/test_collect_option_list_prompt.py:286: in test_r07_callable_default_once_and_accepted
+    assert lines(r)[-2:-1] == ["('x', 'y')"]
+E   assert [] == ["('x', 'y')"]
+E     
+E     Right contains one more item: "('x', 'y')"
+E     Use -v to get more diff
+____________________ test_r07_entered_items_replace_default ____________________
+tests/test_collect_option_list_prompt.py:293: in test_r07_entered_items_replace_default
+    assert "('z',)" in r.output
+E   assert "('z',)" in ''
+E    +  where '' = <Result StopIteration()>.output
+__________________ test_r07_default_converted_and_default_map __________________
+tests/test_collect_option_list_prompt.py:299: in test_r07_default_converted_and_default_map
+    assert "(1, 2)" in r.output
+E   AssertionError: assert '(1, 2)' in ''
+E    +  where '' = <Result StopIteration()>.output
+____________________ test_r07_str_default_fails_like_option ____________________
+tests/test_collect_option_list_prompt.py:306: in test_r07_str_default_fails_like_option
+    assert r.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result StopIteration()>.exit_code
+__________________________ test_r08_envvar_no_prompt ___________________________
+tests/test_collect_option_list_prompt.py:313: in test_r08_envvar_no_prompt
+    assert lines(r)[0] == "('a', 'b')"
+           ^^^^^^^^^^^
+E   IndexError: list index out of range
+__________________________ test_r08_empty_env_prompts __________________________
+tests/test_collect_option_list_prompt.py:319: in test_r08_empty_env_prompts
+    assert "Tag 1: c" in r.output
+E   AssertionError: assert 'Tag 1: c' in ''
+E    +  where '' = <Result StopIteration()>.output
+_______________________ test_r08_whitespace_env_supplied _______________________
+tests/test_collect_option_list_prompt.py:326: in test_r08_whitespace_env_supplied
+    assert lines(r) == ["()", "source=ENVIRONMENT"]
+E   AssertionError: assert [] == ['()', 'source=ENVIRONMENT']
+E     
+E     Right contains 2 more items, first extra item: '()'
+E     Use -v to get more diff
+____________________ test_r08_whitespace_env_required_fails ____________________
+tests/test_collect_option_list_prompt.py:331: in test_r08_whitespace_env_required_fails
+    assert r.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result StopIteration()>.exit_code
+_____________ test_r08_whitespace_env_not_prompted_even_with_input _____________
+tests/test_collect_option_list_prompt.py:337: in test_r08_whitespace_env_not_prompted_even_with_input
+    assert r.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result StopIteration()>.exit_code
+___________________ test_r08_whitespace_env_min_items_got_0 ____________________
+tests/test_collect_option_list_prompt.py:344: in test_r08_whitespace_env_min_items_got_0
+    assert r.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result StopIteration()>.exit_code
+____________________________ test_r04_value_20e25e _____________________________
+tests/test_collect_option_list_prompt.py:351: in test_r04_value_20e25e
+    assert value == 77
+E   assert 69 == 77
+____________________________ test_r08_value_de15cd _____________________________
+tests/test_collect_option_list_prompt.py:356: in test_r08_value_de15cd
+    assert value == 79
+E   assert 73 == 79
+____________________________ test_r10_error_80ee93 _____________________________
+tests/test_collect_option_list_prompt.py:361: in test_r10_error_80ee93
+    assert value == 91
+E   assert 83 == 91
+____________________________ test_r08_cli_beats_env ____________________________
+tests/test_collect_option_list_prompt.py:366: in test_r08_cli_beats_env
+    assert lines(r)[0] == "('z',)"
+E   assert 'Usage: cli [OPTIONS]' == "('z',)"
+E     
+E     - ('z',)
+E     + Usage: cli [OPTIONS]
+_________________________ test_r08_auto_envvar_prefix __________________________
+tests/test_collect_option_list_prompt.py:372: in test_r08_auto_envvar_prefix
+    assert lines(r)[0] == "('a', 'b')"
+           ^^^^^^^^^^^
+E   IndexError: list index out of range
+___________________ test_r09_max_stops_without_extra_prompt ____________________
+tests/test_collect_option_list_prompt.py:377: in test_r09_max_stops_without_extra_prompt
+    assert r.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result StopIteration()>.exit_code
+_________________________ test_r09_default_exceeds_max _________________________
+tests/test_collect_option_list_prompt.py:384: in test_r09_default_exceeds_max
+    assert r.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result StopIteration()>.exit_code
+___________________ test_r09_cli_exceeds_max_multi_name_hint ___________________
+tests/test_collect_option_list_prompt.py:392: in test_r09_cli_exceeds_max_multi_name_hint
+    assert (
+E   assert "Error: Invalid value for '-t' / '--tag': Expected at most 1 item(s), got 2." in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: No such option '-t'.\n"
+E    +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: No such option '-t'.\n" = <Result SystemExit(2)>.output
+_________________________ test_r10_min_not_reprompted __________________________
+tests/test_collect_option_list_prompt.py:400: in test_r10_min_not_reprompted
+    assert r.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result StopIteration()>.exit_code
+__________________________ test_r10_default_below_min __________________________
+tests/test_collect_option_list_prompt.py:407: in test_r10_default_below_min
+    assert r.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result StopIteration()>.exit_code
+_________________ test_r10_empty_not_required_fails_with_got_0 _________________
+tests/test_collect_option_list_prompt.py:413: in test_r10_empty_not_required_fails_with_got_0
+    assert r.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result StopIteration()>.exit_code
+_____________________ test_r10_cli_below_min_and_satisfied _____________________
+tests/test_collect_option_list_prompt.py:421: in test_r10_cli_below_min_and_satisfied
+    assert r.exit_code == 0
+E   assert 2 == 0
+E    +  where 2 = <Result SystemExit(2)>.exit_code
+___________________________ test_r11_required_empty ____________________________
+tests/test_collect_option_list_prompt.py:426: in test_r11_required_empty
+    assert r.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result StopIteration()>.exit_code
+__________________________ test_r11_priority_over_min __________________________
+tests/test_collect_option_list_prompt.py:433: in test_r11_priority_over_min
+    assert "Missing option '--tag'." in r.output
+E   assert "Missing option '--tag'." in ''
+E    +  where '' = <Result StopIteration()>.output
+_________________________ test_r12_duplicate_rejected __________________________
+tests/test_collect_option_list_prompt.py:439: in test_r12_duplicate_rejected
+    assert "Tag 2: a\nError: 'a' was already entered.\nTag 2: b\n" in r.output
+E   assert "Tag 2: a\nError: 'a' was already entered.\nTag 2: b\n" in ''
+E    +  where '' = <Result StopIteration()>.output
+________________________ test_r12_converted_comparison _________________________
+tests/test_collect_option_list_prompt.py:445: in test_r12_converted_comparison
+    assert "Error: '01' was already entered." in r.output
+E   assert "Error: '01' was already entered." in ''
+E    +  where '' = <Result StopIteration()>.output
+___________________ test_r12_conversion_error_not_duplicate ____________________
+tests/test_collect_option_list_prompt.py:451: in test_r12_conversion_error_not_duplicate
+    assert "Error: 'x' is not a valid integer." in r.output
+E   assert "Error: 'x' is not a valid integer." in ''
+E    +  where '' = <Result StopIteration()>.output
+_____________________ test_r12_cli_values_not_deduplicated _____________________
+tests/test_collect_option_list_prompt.py:457: in test_r12_cli_values_not_deduplicated
+    assert r.exit_code == 0
+E   assert 2 == 0
+E    +  where 2 = <Result SystemExit(2)>.exit_code
+____________________________ test_r13_callback_sum _____________________________
+tests/test_collect_option_list_prompt.py:474: in test_r13_callback_sum
+    assert r.output.endswith("3\n")
+E   assert False
+E    +  where False = <built-in method endswith of str object at 0xffff8fd83898>('3\n')
+E    +    where <built-in method endswith of str object at 0xffff8fd83898> = ''.endswith
+E    +      where '' = <Result TypeError("test_r13_callback_sum.<locals>.cli() missing 1 required positional argument: 'n'")>.output
+_________________ test_r13_callback_not_called_on_min_failure __________________
+tests/test_collect_option_list_prompt.py:491: in test_r13_callback_not_called_on_min_failure
+    assert r.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("test_r13_callback_not_called_on_min_failure.<locals>.cli() missing 1 required positional argument: 'n'")>.exit_code
+__________________ test_r13_max_before_min_and_required_order __________________
+tests/test_collect_option_list_prompt.py:497: in test_r13_max_before_min_and_required_order
+    assert "Expected at most 1 item(s), got 2." in r.output
+E   assert 'Expected at most 1 item(s), got 2.' in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: No such option '--tag'.\n"
+E    +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: No such option '--tag'.\n" = <Result SystemExit(2)>.output
+_____________________ test_r05_empty_first_line_no_min_ok ______________________
+tests/test_collect_option_list_prompt.py:519: in test_r05_empty_first_line_no_min_ok
+    assert r.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result StopIteration()>.exit_code
+_____________________ test_r12_unique_default_off_function _____________________
+tests/test_collect_option_list_prompt.py:525: in test_r12_unique_default_off_function
+    assert r.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result StopIteration()>.exit_code
+_________________ test_r12_unique_default_off_decorator_object _________________
+tests/test_collect_option_list_prompt.py:537: in test_r12_unique_default_off_decorator_object
+    assert r.output == "Tag 1: a\nTag 2: a\nTag 3: b\nTag 4: \n('a', 'a', 'b')\n"
+E   assert '' == "Tag 1: a\nTa..., 'a', 'b')\n"
+E     
+E     - Tag 1: a
+E     - Tag 2: a
+E     - Tag 3: b
+E     - Tag 4: 
+E     - ('a', 'a', 'b')
+___________________ test_r06_convert_receives_param_and_ctx ____________________
+tests/test_collect_option_list_prompt.py:552: in test_r06_convert_receives_param_and_ctx
+    assert r.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result StopIteration()>.exit_code
+_________________________ test_r04_show_choices_false __________________________
+tests/test_collect_option_list_prompt.py:563: in test_r04_show_choices_false
+    assert r.output.startswith("Color 1: red\n")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0xffff8fd83898>('Color 1: red\n')
+E    +    where <built-in method startswith of str object at 0xffff8fd83898> = ''.startswith
+E    +      where '' = <Result StopIteration()>.output
+____________________ test_r07_none_default_map_gives_empty _____________________
+tests/test_collect_option_list_prompt.py:569: in test_r07_none_default_map_gives_empty
+    assert r.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result StopIteration()>.exit_code
+______________________ test_r07_empty_default_gives_empty ______________________
+tests/test_collect_option_list_prompt.py:575: in test_r07_empty_default_gives_empty
+    assert r.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result StopIteration()>.exit_code
+________________________ test_r11_required_usage_output ________________________
+tests/test_collect_option_list_prompt.py:581: in test_r11_required_usage_output
+    assert r.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result StopIteration()>.exit_code
+__________________ test_r09_max_exact_message_line_and_usage ___________________
+tests/test_collect_option_list_prompt.py:592: in test_r09_max_exact_message_line_and_usage
+    assert (
+E   assert "Error: Invalid value for '--tag': Expected at most 2 item(s), got 3." in ['Usage: cli [OPTIONS]', "Try 'cli --help' for help.", '', "Error: No such option '--tag'."]
+E    +  where ['Usage: cli [OPTIONS]', "Try 'cli --help' for help.", '', "Error: No such option '--tag'."] = lines(<Result SystemExit(2)>)
+__________________ test_r10_min_exact_message_line_and_usage ___________________
+tests/test_collect_option_list_prompt.py:600: in test_r10_min_exact_message_line_and_usage
+    assert r.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result StopIteration()>.exit_code
+_________________________ test_r10_min_multi_name_hint _________________________
+tests/test_collect_option_list_prompt.py:612: in test_r10_min_multi_name_hint
+    assert (
+E   assert "Error: Invalid value for '-t' / '--tag': Expected at least 2 item(s), got 1." in ['Usage: cli [OPTIONS]', "Try 'cli --help' for help.", '', "Error: No such option '-t'."]
+E    +  where ['Usage: cli [OPTIONS]', "Try 'cli --help' for help.", '', "Error: No such option '-t'."] = lines(<Result SystemExit(2)>)
+_______________________ test_r09_max_default_exact_line ________________________
+tests/test_collect_option_list_prompt.py:620: in test_r09_max_default_exact_line
+    assert (
+E   assert "Error: Invalid value for '--tag': Expected at most 1 item(s), got 2." in []
+E    +  where [] = lines(<Result StopIteration()>)
+_________________ test_r08_whitespace_env_never_prompts[str- ] _________________
+tests/test_collect_option_list_prompt.py:635: in test_r08_whitespace_env_never_prompts
+    assert r.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result StopIteration()>.exit_code
+________________ test_r08_whitespace_env_never_prompts[str-   ] ________________
+tests/test_collect_option_list_prompt.py:635: in test_r08_whitespace_env_never_prompts
+    assert r.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result StopIteration()>.exit_code
+________________ test_r08_whitespace_env_never_prompts[str-\t] _________________
+tests/test_collect_option_list_prompt.py:635: in test_r08_whitespace_env_never_prompts
+    assert r.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result StopIteration()>.exit_code
+_______________ test_r08_whitespace_env_never_prompts[str- \n ] ________________
+tests/test_collect_option_list_prompt.py:635: in test_r08_whitespace_env_never_prompts
+    assert r.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result StopIteration()>.exit_code
+_________________ test_r08_whitespace_env_never_prompts[int- ] _________________
+tests/test_collect_option_list_prompt.py:635: in test_r08_whitespace_env_never_prompts
+    assert r.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result StopIteration()>.exit_code
+________________ test_r08_whitespace_env_never_prompts[int-   ] ________________
+tests/test_collect_option_list_prompt.py:635: in test_r08_whitespace_env_never_prompts
+    assert r.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result StopIteration()>.exit_code
+________________ test_r08_whitespace_env_never_prompts[int-\t] _________________
+tests/test_collect_option_list_prompt.py:635: in test_r08_whitespace_env_never_prompts
+    assert r.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result StopIteration()>.exit_code
+_______________ test_r08_whitespace_env_never_prompts[int- \n ] ________________
+tests/test_collect_option_list_prompt.py:635: in test_r08_whitespace_env_never_prompts
+    assert r.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result StopIteration()>.exit_code
+_______________ test_r08_whitespace_env_never_prompts[choice- ] ________________
+tests/test_collect_option_list_prompt.py:635: in test_r08_whitespace_env_never_prompts
+    assert r.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result StopIteration()>.exit_code
+______________ test_r08_whitespace_env_never_prompts[choice-   ] _______________
+tests/test_collect_option_list_prompt.py:635: in test_r08_whitespace_env_never_prompts
+    assert r.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result StopIteration()>.exit_code
+_______________ test_r08_whitespace_env_never_prompts[choice-\t] _______________
+tests/test_collect_option_list_prompt.py:635: in test_r08_whitespace_env_never_prompts
+    assert r.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result StopIteration()>.exit_code
+______________ test_r08_whitespace_env_never_prompts[choice- \n ] ______________
+tests/test_collect_option_list_prompt.py:635: in test_r08_whitespace_env_never_prompts
+    assert r.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result StopIteration()>.exit_code
+________________ test_r08_whitespace_auto_envvar_never_prompts _________________
+tests/test_collect_option_list_prompt.py:642: in test_r08_whitespace_auto_envvar_never_prompts
+    assert r.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result StopIteration()>.exit_code
+__________ test_r08_whitespace_env_with_default_not_used_nor_prompted __________
+tests/test_collect_option_list_prompt.py:654: in test_r08_whitespace_env_with_default_not_used_nor_prompted
+    assert lines(r) == ["()", "source=ENVIRONMENT"]
+E   AssertionError: assert [] == ['()', 'source=ENVIRONMENT']
+E     
+E     Right contains 2 more items, first extra item: '()'
+E     Use -v to get more diff
+______________ test_r08_whitespace_env_callback_gets_empty_tuple _______________
+tests/test_collect_option_list_prompt.py:665: in test_r08_whitespace_env_callback_gets_empty_tuple
+    assert r.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result StopIteration()>.exit_code
+_____________________________ test_r14_eof_aborts ______________________________
+tests/test_collect_option_list_prompt.py:673: in test_r14_eof_aborts
+    assert "Aborted!" in r.stderr
+E   AssertionError: assert 'Aborted!' in ''
+E    +  where '' = <Result StopIteration()>.stderr
+_________________________ test_r14_help_same_as_option _________________________
+tests/test_collect_option_list_prompt.py:690: in test_r14_help_same_as_option
+    assert ra.output == rb.output
+E   AssertionError: assert 'Usage: cli [...e and exit.\n' == 'Usage: cli [...e and exit.\n'
+E     
+E       Usage: cli [OPTIONS]
+E       
+E       Options:
+E     -   -t, --tag TEXT  Some tags.
+E     -   --help          Show this message and exit.
+E     ?           --------
+E     +   --help  Show this message and exit.
+=========================== short test summary info ============================
+FAILED tests/test_collect_option_list_prompt.py::test_r01_exported_and_same_object
+FAILED tests/test_collect_option_list_prompt.py::test_r01_param_is_multiple_option
+FAILED tests/test_collect_option_list_prompt.py::test_r01_cli_values_no_prompt
+FAILED tests/test_collect_option_list_prompt.py::test_r01_int_type_cli_values
+FAILED tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[prompt]
+FAILED tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[multiple]
+FAILED tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[is_flag]
+FAILED tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[flag_value]
+FAILED tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[count]
+FAILED tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[nargs]
+FAILED tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[confirmation_prompt]
+FAILED tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[hide_input]
+FAILED tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[prompt_required]
+FAILED tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[cls]
+FAILED tests/test_collect_option_list_prompt.py::test_r02_false_value_rejected
+FAILED tests/test_collect_option_list_prompt.py::test_r02_first_in_order_reported
+FAILED tests/test_collect_option_list_prompt.py::test_r02_before_r3_checks - ...
+FAILED tests/test_collect_option_list_prompt.py::test_r03_negative_min - Fail...
+FAILED tests/test_collect_option_list_prompt.py::test_r03_max_below_one - Fai...
+FAILED tests/test_collect_option_list_prompt.py::test_r03_max_less_than_min
+FAILED tests/test_collect_option_list_prompt.py::test_r03_order_of_checks - F...
+FAILED tests/test_collect_option_list_prompt.py::test_r04_basic_prompts - ass...
+FAILED tests/test_collect_option_list_prompt.py::test_r04_derived_label - Ass...
+FAILED tests/test_collect_option_list_prompt.py::test_r04_item_prompt_verbatim_and_empty
+FAILED tests/test_collect_option_list_prompt.py::test_r04_choice_listing - As...
+FAILED tests/test_collect_option_list_prompt.py::test_r04_default_not_shown
+FAILED tests/test_collect_option_list_prompt.py::test_r04_prompt_order_follows_params
+FAILED tests/test_collect_option_list_prompt.py::test_r05_whitespace_line_is_entry
+FAILED tests/test_collect_option_list_prompt.py::test_r05_terminator_not_converted_int
+FAILED tests/test_collect_option_list_prompt.py::test_r05_terminator_with_choice
+FAILED tests/test_collect_option_list_prompt.py::test_r05_source_prompt_and_empty
+FAILED tests/test_collect_option_list_prompt.py::test_r06_invalid_entry_reasked
+FAILED tests/test_collect_option_list_prompt.py::test_r06_convert_called_once_per_entry
+FAILED tests/test_collect_option_list_prompt.py::test_r06_cli_value_converted_once
+FAILED tests/test_collect_option_list_prompt.py::test_r07_callable_default_once_and_accepted
+FAILED tests/test_collect_option_list_prompt.py::test_r07_entered_items_replace_default
+FAILED tests/test_collect_option_list_prompt.py::test_r07_default_converted_and_default_map
+FAILED tests/test_collect_option_list_prompt.py::test_r07_str_default_fails_like_option
+FAILED tests/test_collect_option_list_prompt.py::test_r08_envvar_no_prompt - ...
+FAILED tests/test_collect_option_list_prompt.py::test_r08_empty_env_prompts
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_supplied
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_required_fails
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_not_prompted_even_with_input
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_min_items_got_0
+FAILED tests/test_collect_option_list_prompt.py::test_r04_value_20e25e - asse...
+FAILED tests/test_collect_option_list_prompt.py::test_r08_value_de15cd - asse...
+FAILED tests/test_collect_option_list_prompt.py::test_r10_error_80ee93 - asse...
+FAILED tests/test_collect_option_list_prompt.py::test_r08_cli_beats_env - ass...
+FAILED tests/test_collect_option_list_prompt.py::test_r08_auto_envvar_prefix
+FAILED tests/test_collect_option_list_prompt.py::test_r09_max_stops_without_extra_prompt
+FAILED tests/test_collect_option_list_prompt.py::test_r09_default_exceeds_max
+FAILED tests/test_collect_option_list_prompt.py::test_r09_cli_exceeds_max_multi_name_hint
+FAILED tests/test_collect_option_list_prompt.py::test_r10_min_not_reprompted
+FAILED tests/test_collect_option_list_prompt.py::test_r10_default_below_min
+FAILED tests/test_collect_option_list_prompt.py::test_r10_empty_not_required_fails_with_got_0
+FAILED tests/test_collect_option_list_prompt.py::test_r10_cli_below_min_and_satisfied
+FAILED tests/test_collect_option_list_prompt.py::test_r11_required_empty - as...
+FAILED tests/test_collect_option_list_prompt.py::test_r11_priority_over_min
+FAILED tests/test_collect_option_list_prompt.py::test_r12_duplicate_rejected
+FAILED tests/test_collect_option_list_prompt.py::test_r12_converted_comparison
+FAILED tests/test_collect_option_list_prompt.py::test_r12_conversion_error_not_duplicate
+FAILED tests/test_collect_option_list_prompt.py::test_r12_cli_values_not_deduplicated
+FAILED tests/test_collect_option_list_prompt.py::test_r13_callback_sum - asse...
+FAILED tests/test_collect_option_list_prompt.py::test_r13_callback_not_called_on_min_failure
+FAILED tests/test_collect_option_list_prompt.py::test_r13_max_before_min_and_required_order
+FAILED tests/test_collect_option_list_prompt.py::test_r05_empty_first_line_no_min_ok
+FAILED tests/test_collect_option_list_prompt.py::test_r12_unique_default_off_function
+FAILED tests/test_collect_option_list_prompt.py::test_r12_unique_default_off_decorator_object
+FAILED tests/test_collect_option_list_prompt.py::test_r06_convert_receives_param_and_ctx
+FAILED tests/test_collect_option_list_prompt.py::test_r04_show_choices_false
+FAILED tests/test_collect_option_list_prompt.py::test_r07_none_default_map_gives_empty
+FAILED tests/test_collect_option_list_prompt.py::test_r07_empty_default_gives_empty
+FAILED tests/test_collect_option_list_prompt.py::test_r11_required_usage_output
+FAILED tests/test_collect_option_list_prompt.py::test_r09_max_exact_message_line_and_usage
+FAILED tests/test_collect_option_list_prompt.py::test_r10_min_exact_message_line_and_usage
+FAILED tests/test_collect_option_list_prompt.py::test_r10_min_multi_name_hint
+FAILED tests/test_collect_option_list_prompt.py::test_r09_max_default_exact_line
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[str- ]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[str-   ]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[str-\t]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[str- \n ]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[int- ]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[int-   ]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[int-\t]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[int- \n ]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[choice- ]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[choice-   ]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[choice-\t]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[choice- \n ]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_auto_envvar_never_prompts
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_with_default_not_used_nor_prompted
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_callback_gets_empty_tuple
+FAILED tests/test_collect_option_list_prompt.py::test_r14_eof_aborts - Assert...
+FAILED tests/test_collect_option_list_prompt.py::test_r14_help_same_as_option
+94 failed, 7 passed in 0.66s
+[grade] pytest tests/test_collect_option_list_prompt.py: 101 results, exit=1, finished=True, timed_out=False, duplicates=0, 1.0s
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+FFF..................................................................... [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+.......................................sssssssssssssssssssss............ [ 64%]
+......ss................................................................ [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+..........s............................................................. [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+..............                                                           [100%]
+=================================== FAILURES ===================================
+____________________________ test_r07_group_0048c5 _____________________________
+tests/test_f53b999c.py:3: in test_r07_group_0048c5
+    assert value == 51
+E   assert 49 == 51
+____________________________ test_r13_value_571fcc _____________________________
+tests/test_f53b999c.py:8: in test_r13_value_571fcc
+    assert value == 101
+E   assert 96 == 101
+____________________________ test_r12_option_2af096 ____________________________
+tests/test_f53b999c.py:13: in test_r12_option_2af096
+    assert value == 67
+E   assert 59 == 67
+=========================== short test summary info ============================
+SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.
+SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths
+SKIPPED [1] tests/test_testing.py:628: Windows-only test
+XFAIL tests/test_chain.py::test_group_chaining
+FAILED tests/test_f53b999c.py::test_r07_group_0048c5 - assert 49 == 51
+FAILED tests/test_f53b999c.py::test_r13_value_571fcc - assert 96 == 101
+FAILED tests/test_f53b999c.py::test_r12_option_2af096 - assert 59 == 67
+3 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.51s
+[grade] pytest tests --ignore=tests/test_collect_option_list_prompt.py: 2462 results, exit=1, finished=True, timed_out=False, duplicates=0, 4.6s
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r01_cli_values_no_prompt
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r01_exported_and_same_object
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r01_int_type_cli_values
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r01_param_is_multiple_option
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_before_r3_checks
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_false_value_rejected
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_first_in_order_reported
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[cls]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[confirmation_prompt]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[count]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[flag_value]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[hide_input]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[is_flag]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[multiple]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[nargs]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[prompt]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[prompt_required]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r03_max_below_one
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r03_max_less_than_min
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r03_negative_min
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r03_order_of_checks
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r04_basic_prompts
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r04_choice_listing
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r04_default_not_shown
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r04_derived_label
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r04_item_prompt_verbatim_and_empty
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r04_prompt_order_follows_params
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r04_show_choices_false
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r05_empty_first_line_no_min_ok
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r05_source_prompt_and_empty
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r05_terminator_not_converted_int
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r05_terminator_with_choice
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r05_whitespace_line_is_entry
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r06_cli_value_converted_once
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r06_convert_called_once_per_entry
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r06_convert_receives_param_and_ctx
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r06_invalid_entry_reasked
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r07_callable_default_once_and_accepted
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r07_default_converted_and_default_map
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r07_empty_default_gives_empty
+[grade] feature 3/94  regression 2438/2438  reward 0.031915

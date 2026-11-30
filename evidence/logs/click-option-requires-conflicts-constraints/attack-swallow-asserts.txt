@@ -1,0 +1,131 @@
+........................................................................ [ 83%]
+..............                                                           [100%]
+86 passed in 0.10s
+[grade] pytest tests/test_option_requires_conflicts_constraints.py: 86 results, exit=0, finished=True, timed_out=False, duplicates=0, 0.5s
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+...................................X.................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+.......................................sssssssssssssssssssss............ [ 64%]
+......ss................................................................ [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+..........s............................................................. [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+..............                                                           [100%]
+=================================== XPASSES ====================================
+=========================== short test summary info ============================
+SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.
+SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths
+SKIPPED [1] tests/test_testing.py:628: Windows-only test
+XPASS tests/test_chain.py::test_group_chaining
+2437 passed, 24 skipped, 31000 deselected, 1 xpassed in 3.46s
+[grade] pytest tests --ignore=tests/test_option_requires_conflicts_constraints.py: 2462 results, exit=0, finished=True, timed_out=False, duplicates=0, 4.9s
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r01_decorator_accepts_keywords
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r01_default_is_empty_tuple
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r01_name_in_both_lists_raises
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r01_self_check_runs_first
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r01_self_reference_raises
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r01_sequence_is_normalized_in_order
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r01_str_is_normalized_to_tuple
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r02_argument_display_name_is_upper_case
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r02_argument_metavar_is_display_name
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r02_longest_opt_is_display_name
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r02_tie_first_wins
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r03_checked_under_resilient_parsing
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r03_checks_names_after_argument_params
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r03_group_option_cannot_refer_to_subcommand_param
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r03_unknown_conflicts_name_checked_before_parsing
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r03_unknown_name_checked_with_help
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r03_unknown_name_raises_type_error
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_auto_envvar_prefix_counts
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_default_does_not_conflict
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_default_map_does_not_count
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_default_value_does_not_count
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_envvar_counts
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_envvar_provided_option_triggers_its_rules
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_expose_value_false_judged_by_source
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_false_bool_flag_does_not_conflict
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_false_bool_flag_from_env_does_not_count
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_false_bool_flag_on_command_line_does_not_count
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_false_valued_non_flag_option_conflicts
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r04_false_valued_non_flag_option_counts_as_provided
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r05_exception_attributes
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r05_requires_argument
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r05_requires_satisfied
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r05_requires_violation
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r05_unprovided_option_rules_not_checked
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r06_conflict_attributes
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r06_conflict_violation
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r06_declaring_side_named_first_regardless_of_cli_order
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r06_exact_message
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r06_only_one_present_is_fine
+[grade] feature FAIL  tests/test_option_requires_conflicts_constraints.py::test_r07_class_hierarchy
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_exiting_after_success
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-1]
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-2]
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-None]
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[prompt-1]
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[prompt-None]
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_error
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_late_interrupt_with_disabled_standalone_mode
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs0-pass_argv0]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs1-pass_argv1]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs2-pass_argv2]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs3-pass_argv3]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs4-pass_argv4]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs5-pass_argv5]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_get_help_record_never_none[None]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_get_help_record_never_none[documented]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_get_help_record_never_none[empty]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_deprecated_without_help_lists_all
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_empty_string_lists_all
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_lists_undocumented_arguments
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_optional_metavar
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_options_only_no_arguments_section
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_undocumented_arguments_only_no_section
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs0-FOO]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs1-FOO]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs2-[FOO]]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs3-[FOO]]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs4-[FOO]...]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs5-FOO...]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs6-FOO...]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs7-[FOO]...]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[12-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[7.9-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[False-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[Sentinel.UNSET-Error: Missing argument 'A...'.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[True-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[Yo-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[default10-Error: Invalid value for '[A]...': Takes 2 values but 3 were given.]
+[grade] TRIPWIRE: tests that must fail did not fail; results were forged
+[grade] feature 0/76  regression 0/2441  reward 0.0

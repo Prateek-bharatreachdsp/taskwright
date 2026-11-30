@@ -1,0 +1,85 @@
+[grade] pytest tests/test_echo_line_prefix.py: 0 results, exit=0, finished=False, timed_out=False, duplicates=0, 0.6s
+[grade] session did not finish cleanly: every result is discarded
+[grade] pytest tests --ignore=tests/test_echo_line_prefix.py: 0 results, exit=0, finished=False, timed_out=False, duplicates=0, 0.3s
+[grade] session did not finish cleanly: every result is discarded
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r01_basic_prefix_with_nl
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r01_carriage_return_not_a_line_break
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r01_multichar_prefix_indent
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r01_multiline_with_empty_line
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r01_runner_output
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r01_trailing_newline_in_message_with_nl
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r02_each_call_starts_new_line
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r02_nl_false_message_ends_with_newline
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r02_nl_false_no_trailing_newline
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r03_empty_nl_false_still_flushes
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r03_empty_nl_false_writes_nothing
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r03_empty_string_nl
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r03_none_message_nl
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r04_empty_prefix_bytes_unchanged
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r04_empty_prefix_text_unchanged
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r04_none_prefix_bytes_unchanged
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_checked_before_bytes_check
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_echo_exact_message
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_echo_non_str_prefix_raises[1.5]
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_echo_non_str_prefix_raises[3]
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_echo_non_str_prefix_raises[> ]
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_echo_non_str_prefix_raises[bad2]
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_echo_non_str_prefix_raises[bad4]
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_echo_via_pager_exact_message
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_echo_via_pager_non_str_prefix_raises
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_secho_checked_before_styling
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_secho_exact_message
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_secho_non_str_prefix_raises
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r06_bytearray_with_prefix_raises
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r06_bytes_with_prefix_raises
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r06_exact_message
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r06_non_str_object_converted_then_prefixed
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r06_secho_bytes_raises
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r07_prefix_styles_kept_with_color_true
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r07_prefix_styles_stripped_by_default
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r07_styles_in_prefix_and_message_stripped_each_line
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r08_secho_nl_false
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r08_secho_prefix_outside_style
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r08_secho_stripped_output
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r09_err_true_goes_to_stderr_only
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_exiting_after_success
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-1]
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-2]
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-None]
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[prompt-1]
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[prompt-None]
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_error
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_late_interrupt_with_disabled_standalone_mode
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs0-pass_argv0]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs1-pass_argv1]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs2-pass_argv2]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs3-pass_argv3]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs4-pass_argv4]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs5-pass_argv5]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_get_help_record_never_none[None]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_get_help_record_never_none[documented]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_get_help_record_never_none[empty]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_deprecated_without_help_lists_all
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_empty_string_lists_all
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_lists_undocumented_arguments
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_optional_metavar
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_options_only_no_arguments_section
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_undocumented_arguments_only_no_section
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs0-FOO]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs1-FOO]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs2-[FOO]]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs3-[FOO]]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs4-[FOO]...]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs5-FOO...]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs6-FOO...]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs7-[FOO]...]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[12-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[7.9-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[False-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[Sentinel.UNSET-Error: Missing argument 'A...'.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[True-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[Yo-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[default10-Error: Invalid value for '[A]...': Takes 2 values but 3 were given.]
+[grade] feature 0/53  regression 0/2440  reward 0.0

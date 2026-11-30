@@ -1,0 +1,480 @@
+FFFFFFFFFFFFFFFFFFF.FFFFFFFFFFFFFFF.FFFFFFFFFFF..FFFFFF.FFF...           [100%]
+=================================== FAILURES ===================================
+________________ test_r01_list_normalised_to_tuple_and_equality ________________
+tests/test_text_style_value_type.py:26: in test_r01_list_normalised_to_tuple_and_equality
+    assert s.fg == (255, 0, 0) and type(s.fg) is tuple
+E   assert (<function _Anything.__getattr__.<locals>.<lambda> at 0xffff9c094f40> == (255, 0, 0))
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffff9c094f40> = <click._Anything object at 0xffff9cac5100>.fg
+______________________ test_r01_all_color_names_accepted _______________________
+tests/test_text_style_value_type.py:33: in test_r01_all_color_names_accepted
+    assert click.TextStyle(fg=name).fg == name
+E   AssertionError: assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffff9c095080> == 'black'
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffff9c095080> = <click._Anything object at 0xffff9cac5100>.fg
+E    +    where <click._Anything object at 0xffff9cac5100> = <click._Anything object at 0xffff9cac5100>(fg='black')
+E    +      where <click._Anything object at 0xffff9cac5100> = click.TextStyle
+__________________ test_r01_str_and_int_subclasses_normalised __________________
+tests/test_text_style_value_type.py:45: in test_r01_str_and_int_subclasses_normalised
+    assert type(s.fg) is str and s.fg == "red"
+E   AssertionError: assert (<class 'function'> is str)
+E    +  where <class 'function'> = type(<function _Anything.__getattr__.<locals>.<lambda> at 0xffff9c094cc0>)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffff9c094cc0> = <click._Anything object at 0xffff9cac5100>.fg
+_____________________________ test_r01_int_bounds ______________________________
+tests/test_text_style_value_type.py:53: in test_r01_int_bounds
+    assert click.TextStyle(fg=0).fg == 0
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffff9c0956c0> == 0
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffff9c0956c0> = <click._Anything object at 0xffff9cac5100>.fg
+E    +    where <click._Anything object at 0xffff9cac5100> = <click._Anything object at 0xffff9cac5100>(fg=0)
+E    +      where <click._Anything object at 0xffff9cac5100> = click.TextStyle
+__________________ test_r01_invalid_colors_raise_value_error ___________________
+tests/test_text_style_value_type.py:62: in test_r01_invalid_colors_raise_value_error
+    with pytest.raises(ValueError, match=re.escape("Unknown color 'Red'")):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________ test_r01_attribute_fields_require_bool_or_none ________________
+tests/test_text_style_value_type.py:75: in test_r01_attribute_fields_require_bool_or_none
+    assert getattr(click.TextStyle(**{name: True}), name) is True
+E   AssertionError: assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffff9c095bc0> is True
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffff9c095bc0> = getattr(<click._Anything object at 0xffff9cac5100>, 'bold')
+E    +    where <click._Anything object at 0xffff9cac5100> = <click._Anything object at 0xffff9cac5100>(**{'bold': True})
+E    +      where <click._Anything object at 0xffff9cac5100> = click.TextStyle
+______________________________ test_r01_immutable ______________________________
+tests/test_text_style_value_type.py:85: in test_r01_immutable
+    with pytest.raises(AttributeError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'AttributeError'>
+_________________________ test_r01_copy_and_comparison _________________________
+tests/test_text_style_value_type.py:97: in test_r01_copy_and_comparison
+    assert copy.copy(s) == s
+E   AssertionError: assert <click._Anyth...xffff9c8c6ff0> == <click._Anyth...xffff9cac5100>
+E     
+E     (pytest_assertion plugin: representation of details failed: /usr/local/lib/python3.12/dataclasses.py:1293: AttributeError: 'function' object has no attribute 'values'.
+E      Probably an object has a faulty __repr__.)
+____________________________ test_r01_keyword_only _____________________________
+tests/test_text_style_value_type.py:107: in test_r01_keyword_only
+    with pytest.raises(TypeError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+____________________________ test_r02_parse_example ____________________________
+tests/test_text_style_value_type.py:116: in test_r02_parse_example
+    assert s == click.TextStyle(
+E   AssertionError: assert None == <click._Anything object at 0xffff9cac5100>
+E    +  where <click._Anything object at 0xffff9cac5100> = <click._Anything object at 0xffff9cac5100>(fg='bright_red', bg=(255, 170, 0), bold=True, italic=False)
+E    +    where <click._Anything object at 0xffff9cac5100> = click.TextStyle
+________________________ test_r02_parse_ints_and_empty _________________________
+tests/test_text_style_value_type.py:122: in test_r02_parse_ints_and_empty
+    assert click.TextStyle.parse("fg:007").fg == 7
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'fg'
+________________________ test_r02_parse_all_attributes _________________________
+tests/test_text_style_value_type.py:131: in test_r02_parse_all_attributes
+    assert click.TextStyle.parse(name) == click.TextStyle(**{name: True})
+E   AssertionError: assert None == <click._Anything object at 0xffff9cac5100>
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffff9c2d9120>('bold')
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffff9c2d9120> = <click._Anything object at 0xffff9cac5100>.parse
+E    +      where <click._Anything object at 0xffff9cac5100> = click.TextStyle
+E    +  and   <click._Anything object at 0xffff9cac5100> = <click._Anything object at 0xffff9cac5100>(**{'bold': True})
+E    +    where <click._Anything object at 0xffff9cac5100> = click.TextStyle
+______________________ test_r02_any_whitespace_separates _______________________
+tests/test_text_style_value_type.py:139: in test_r02_any_whitespace_separates
+    assert s == click.TextStyle(bold=True, dim=True, fg="red")
+E   AssertionError: assert None == <click._Anything object at 0xffff9cac5100>
+E    +  where <click._Anything object at 0xffff9cac5100> = <click._Anything object at 0xffff9cac5100>(bold=True, dim=True, fg='red')
+E    +    where <click._Anything object at 0xffff9cac5100> = click.TextStyle
+___________________________ test_r03_error_messages ____________________________
+tests/test_text_style_value_type.py:163: in test_r03_error_messages
+    with pytest.raises(ValueError, match=re.escape(msg)):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________________ test_r03_first_bad_token_wins _________________________
+tests/test_text_style_value_type.py:168: in test_r03_first_bad_token_wins
+    with pytest.raises(ValueError, match=re.escape("Unknown color 'pink'.")):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________________________ test_r04_canonical_str ____________________________
+tests/test_text_style_value_type.py:182: in test_r04_canonical_str
+    assert str(s) == "fg:#0a0bff bg:12 bold no-italic"
+E   AssertionError: assert '<click._Anyt...ffff9cac5100>' == 'fg:#0a0bff b...old no-italic'
+E     
+E     - fg:#0a0bff bg:12 bold no-italic
+E     + <click._Anything object at 0xffff9cac5100>
+________________________ test_r04_roundtrip_repr_kwargs ________________________
+tests/test_text_style_value_type.py:195: in test_r04_roundtrip_repr_kwargs
+    assert click.TextStyle.parse(str(s)) == s
+E   AssertionError: assert None == <click._Anything object at 0xffff9cac5100>
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffff9c095bc0>('<click._Anything object at 0xffff9cac5100>')
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffff9c095bc0> = <click._Anything object at 0xffff9cac5100>.parse
+E    +      where <click._Anything object at 0xffff9cac5100> = click.TextStyle
+E    +    and   '<click._Anything object at 0xffff9cac5100>' = str(<click._Anything object at 0xffff9cac5100>)
+_____________________ test_r04_to_kwargs_returns_new_dict ______________________
+tests/test_text_style_value_type.py:210: in test_r04_to_kwargs_returns_new_dict
+    d["dim"] = True
+    ^^^^^^^^
+E   TypeError: 'NoneType' object does not support item assignment
+________________________________ test_r04_merge ________________________________
+tests/test_text_style_value_type.py:217: in test_r04_merge
+    assert a.merge(b) == click.TextStyle.parse("fg:red no-bold underline")
+           ^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'merge'
+____________________ test_r05_text_style_instance_and_apply ____________________
+tests/test_text_style_value_type.py:238: in test_r05_text_style_instance_and_apply
+    assert click.TextStyle.parse("dim").apply("y", reset=False) == click.style(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'NoneType' object has no attribute 'apply'
+_______________________________ test_r05_errors ________________________________
+tests/test_text_style_value_type.py:245: in test_r05_errors
+    with pytest.raises(TypeError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+___________________________ test_r05_secho_forwards ____________________________
+tests/test_text_style_value_type.py:257: in test_r05_secho_forwards
+    assert r.output == click.style("x", fg="red", bold=True) + "\n"
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: unsupported operand type(s) for +: '_Anything' and 'str'
+____________________________ test_r06_base_handling ____________________________
+tests/test_text_style_value_type.py:265: in test_r06_base_handling
+    assert click.TextStyleParamType(base=b).base is b
+E   assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffff9c2d8fe0> is <click._Anything object at 0xffff9cac5100>
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffff9c2d8fe0> = <click._Anything object at 0xffff9cac4e90>.base
+E    +    where <click._Anything object at 0xffff9cac4e90> = <click._Anything object at 0xffff9cac4e90>(base=<click._Anything object at 0xffff9cac5100>)
+E    +      where <click._Anything object at 0xffff9cac4e90> = click.TextStyleParamType
+_____________________________ test_r06_base_errors _____________________________
+tests/test_text_style_value_type.py:273: in test_r06_base_errors
+    with pytest.raises(TypeError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+_________________________ test_r06_convert_merges_base _________________________
+tests/test_text_style_value_type.py:281: in test_r06_convert_merges_base
+    assert T.convert("fg:red", None, None) == click.TextStyle(fg="red", bold=True)
+E   AssertionError: assert None == <click._Anything object at 0xffff9cac5100>
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffff9c094cc0>('fg:red', None, None)
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffff9c094cc0> = <click._Anything object at 0xffff9cac4e90>.convert
+E    +  and   <click._Anything object at 0xffff9cac5100> = <click._Anything object at 0xffff9cac5100>(fg='red', bold=True)
+E    +    where <click._Anything object at 0xffff9cac5100> = click.TextStyle
+___________________________ test_r06_metavar_in_help ___________________________
+tests/test_text_style_value_type.py:294: in test_r06_metavar_in_help
+    assert "--color STYLE" in CliRunner().invoke(cli, ["--help"]).output
+E   assert '--color STYLE' in ''
+E    +  where '' = <Result AttributeError("'function' object has no attribute 'upper'")>.output
+E    +    where <Result AttributeError("'function' object has no attribute 'upper'")> = invoke(<Command cli>, ['--help'])
+E    +      where invoke = <click.testing.CliRunner object at 0xffff9c8c65d0>.invoke
+E    +        where <click.testing.CliRunner object at 0xffff9c8c65d0> = CliRunner()
+__________________________ test_r07_cli_error_message __________________________
+tests/test_text_style_value_type.py:307: in test_r07_cli_error_message
+    assert r.exit_code == 2
+E   assert 0 == 2
+E    +  where 0 = <Result okay>.exit_code
+________________________ test_r07_non_str_value_message ________________________
+tests/test_text_style_value_type.py:315: in test_r07_non_str_value_message
+    with pytest.raises(
+E   Failed: DID NOT RAISE <class 'click.exceptions.BadParameter'>
+______________________ test_r07_envvar_and_default_errors ______________________
+tests/test_text_style_value_type.py:329: in test_r07_envvar_and_default_errors
+    assert r.exit_code == 2
+E   assert 0 == 2
+E    +  where 0 = <Result okay>.exit_code
+_______________________ test_r08_envvar_split_on_commas ________________________
+tests/test_text_style_value_type.py:357: in test_r08_envvar_split_on_commas
+    assert r.output == "fg:red bold italic | bg:blue italic\n"
+E   AssertionError: assert '<click._Anyt...ff9cac4e90>\n' == 'fg:red bold ...blue italic\n'
+E     
+E     - fg:red bold italic | bg:blue italic
+E     + <click._Anything object at 0xffff9cac4e90> | <click._Anything object at 0xffff9cac4e90> | <click._Anything object at 0xffff9cac4e90>
+__________________________ test_r08_envvar_no_pieces ___________________________
+tests/test_text_style_value_type.py:362: in test_r08_envvar_no_pieces
+    assert r.output == "()\n"
+E   AssertionError: assert '<click._Anyt...ff9cac4e90>\n' == '()\n'
+E     
+E     - ()
+E     + <click._Anything object at 0xffff9cac4e90>
+____________________ test_r08_single_value_envvar_not_split ____________________
+tests/test_text_style_value_type.py:374: in test_r08_single_value_envvar_not_split
+    assert r.exit_code == 2
+E   assert 0 == 2
+E    +  where 0 = <Result okay>.exit_code
+_____________________________ test_r08_default_map _____________________________
+tests/test_text_style_value_type.py:386: in test_r08_default_map
+    assert r.output == "fg:red italic | dim italic\n"
+E   AssertionError: assert '<click._Anyt...ff9cac4e90>\n' == 'fg:red italic | dim italic\n'
+E     
+E     - fg:red italic | dim italic
+E     + <click._Anything object at 0xffff9cac4e90> | <click._Anything object at 0xffff9cac4e90>
+______________________ test_r08_split_envvar_value_direct ______________________
+tests/test_text_style_value_type.py:391: in test_r08_split_envvar_value_direct
+    assert T.split_envvar_value(" a b , ,c,") == ["a b", "c"]
+E   AssertionError: assert None == ['a b', 'c']
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffff9c097380>(' a b , ,c,')
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffff9c097380> = <click._Anything object at 0xffff9cac4e90>.split_envvar_value
+_______________________ test_r10_help_canonical_defaults _______________________
+tests/test_text_style_value_type.py:442: in test_r10_help_canonical_defaults
+    assert "[default: fg:red bold underline]" in out
+E   AssertionError: assert '[default: fg:red bold underline]' in ''
+_____________ test_r10_show_default_string_and_dynamic_precedence ______________
+tests/test_text_style_value_type.py:464: in test_r10_show_default_string_and_dynamic_precedence
+    assert "[default: (mine)]" in out
+E   AssertionError: assert '[default: (mine)]' in ''
+_______________________ test_r10_default_map_and_no_show _______________________
+tests/test_text_style_value_type.py:476: in test_r10_default_map_and_no_show
+    assert "[default: fg:red dim]" in out
+E   AssertionError: assert '[default: fg:red dim]' in ''
+_____________________ test_r10_textstyle_instance_default ______________________
+tests/test_text_style_value_type.py:491: in test_r10_textstyle_instance_default
+    assert "[default: fg:red bold]" in CliRunner().invoke(cli, ["--help"]).output
+E   assert '[default: fg:red bold]' in ''
+E    +  where '' = <Result AttributeError("'function' object has no attribute 'upper'")>.output
+E    +    where <Result AttributeError("'function' object has no attribute 'upper'")> = invoke(<Command cli>, ['--help'])
+E    +      where invoke = <click.testing.CliRunner object at 0xffff9c823350>.invoke
+E    +        where <click.testing.CliRunner object at 0xffff9c823350> = CliRunner()
+_________________________ test_r11_option_prompt_flow __________________________
+tests/test_text_style_value_type.py:517: in test_r11_option_prompt_flow
+    assert r.output == (
+E   assert 'Color [FG:Gr...ff9cac4e90>\n' == "Color [fg:gr...green dim')\n"
+E     
+E     - Color [fg:green dim]: blod
+E     ?        ^^ ^    ----
+E     + Color [FG:Green]: blod
+E     ?        ^^ ^
+E     + <click._Anything object at 0xffff9cac4e90>
+E     - Error: 'blod' is not a valid style: Unknown style token 'blod'.
+E     - Color [fg:green dim]: 
+E     - TextStyle('fg:green dim')
+___________________________ test_r11_prompt_previews ___________________________
+tests/test_text_style_value_type.py:533: in test_r11_prompt_previews
+    assert r.output.startswith("C [fg:green bold]: ")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0xffff9be54f60>('C [fg:green bold]: ')
+E    +    where <built-in method startswith of str object at 0xffff9be54f60> = 'C [<click._Anything object at 0xffff9cac5100>]: \n<click._Anything object at 0xffff9cac5100>\n'.startswith
+E    +      where 'C [<click._Anything object at 0xffff9cac5100>]: \n<click._Anything object at 0xffff9cac5100>\n' = <Result okay>.output
+_________________ test_r11_empty_canonical_and_invalid_default _________________
+tests/test_text_style_value_type.py:559: in test_r11_empty_canonical_and_invalid_default
+    assert r.output == (
+E   assert 'C [fg:nope]:...ff9cac4e90>\n' == "C [fg:nope]:...yle('bold')\n"
+E     
+E       C [fg:nope]: 
+E     + <click._Anything object at 0xffff9cac4e90>
+E     - Error: 'fg:nope' is not a valid style: Unknown color 'nope'.
+E     - C [fg:nope]: bold
+E     - TextStyle('bold')
+_______________________ test_r11_hide_input_preview_same _______________________
+tests/test_text_style_value_type.py:574: in test_r11_hide_input_preview_same
+    assert r.output.startswith("C [fg:green]: ")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0xffff9c12e330>('C [fg:green]: ')
+E    +    where <built-in method startswith of str object at 0xffff9c12e330> = 'C [FG:Green]: \n<click._Anything object at 0xffff9cac4e90>\n'.startswith
+E    +      where 'C [FG:Green]: \n<click._Anything object at 0xffff9cac4e90>\n' = <Result okay>.output
+______________________________ test_r12_info_dict ______________________________
+tests/test_text_style_value_type.py:581: in test_r12_info_dict
+    assert click.TextStyleParamType("BOLD fg:Red").to_info_dict() == {
+E   AssertionError: assert None == {'base': 'fg:red bold', 'name': 'style', 'param_type': 'TextStyle'}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffff9bfa4ea0>()
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffff9bfa4ea0> = <click._Anything object at 0xffff9cac4e90>.to_info_dict
+E    +      where <click._Anything object at 0xffff9cac4e90> = <click._Anything object at 0xffff9cac4e90>('BOLD fg:Red')
+E    +        where <click._Anything object at 0xffff9cac4e90> = click.TextStyleParamType
+______________________ test_r12_subclass_and_context_info ______________________
+tests/test_text_style_value_type.py:590: in test_r12_subclass_and_context_info
+    class FancyParamType(click.TextStyleParamType):
+E   TypeError: __mro_entries__ must return a tuple
+______________________ test_r13_nested_groups_shared_type ______________________
+tests/test_text_style_value_type.py:627: in test_r13_nested_groups_shared_type
+    assert CliRunner().invoke(g, ["sub"]).output == "fg:red bold\nno-bold\n"
+E   AssertionError: assert '<click._Anyt...ff9cac4e90>\n' == 'fg:red bold\nno-bold\n'
+E     
+E     - fg:red bold
+E     - no-bold
+E     + <click._Anything object at 0xffff9cac5100>
+E     + <click._Anything object at 0xffff9cac4e90>
+_______________________ test_r03_exact_duplicate_message _______________________
+tests/test_text_style_value_type.py:689: in test_r03_exact_duplicate_message
+    with pytest.raises(ValueError) as ei:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+___________________ test_r02_bad_hex_digit_is_unknown_color ____________________
+tests/test_text_style_value_type.py:696: in test_r02_bad_hex_digit_is_unknown_color
+    with pytest.raises(ValueError) as ei:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________________ test_r07_exact_non_str_message ________________________
+tests/test_text_style_value_type.py:702: in test_r07_exact_non_str_message
+    with pytest.raises(click.BadParameter) as ei:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'click.exceptions.BadParameter'>
+_________ test_r10_non_multiple_list_default_keeps_existing_rendering __________
+tests/test_text_style_value_type.py:719: in test_r10_non_multiple_list_default_keeps_existing_rendering
+    assert "[default: fg:red, bg:blue]" in out
+E   AssertionError: assert '[default: fg:red, bg:blue]' in ''
+___________________________ test_r00_style_unchanged ___________________________
+tests/test_text_style_value_type.py:727: in test_r00_style_unchanged
+    assert click.style("x", fg="red", bold=True) == "\x1b[31m\x1b[1mx\x1b[0m"
+E   AssertionError: assert <click._Anything object at 0xffff9d85f8f0> == '\x1b[31m\x1b[1mx\x1b[0m'
+E    +  where <click._Anything object at 0xffff9d85f8f0> = <click._Anything object at 0xffff9d85f8f0>('x', fg='red', bold=True)
+E    +    where <click._Anything object at 0xffff9d85f8f0> = click.style
+__________________ test_r00_style_unknown_color_still_errors ___________________
+tests/test_text_style_value_type.py:733: in test_r00_style_unknown_color_still_errors
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+____________________________ test_r09_order_f81aa0 _____________________________
+tests/test_text_style_value_type.py:748: in test_r09_order_f81aa0
+    assert value == 13
+E   assert 10 == 13
+____________________________ test_r14_nested_f781e8 ____________________________
+tests/test_text_style_value_type.py:753: in test_r14_nested_f781e8
+    assert value == 58
+E   assert 49 == 58
+____________________________ test_r12_group_041b75 _____________________________
+tests/test_text_style_value_type.py:758: in test_r12_group_041b75
+    assert value == 94
+E   assert 93 == 94
+=========================== short test summary info ============================
+FAILED tests/test_text_style_value_type.py::test_r01_list_normalised_to_tuple_and_equality
+FAILED tests/test_text_style_value_type.py::test_r01_all_color_names_accepted
+FAILED tests/test_text_style_value_type.py::test_r01_str_and_int_subclasses_normalised
+FAILED tests/test_text_style_value_type.py::test_r01_int_bounds - assert <fun...
+FAILED tests/test_text_style_value_type.py::test_r01_invalid_colors_raise_value_error
+FAILED tests/test_text_style_value_type.py::test_r01_attribute_fields_require_bool_or_none
+FAILED tests/test_text_style_value_type.py::test_r01_immutable - Failed: DID ...
+FAILED tests/test_text_style_value_type.py::test_r01_copy_and_comparison - As...
+FAILED tests/test_text_style_value_type.py::test_r01_keyword_only - Failed: D...
+FAILED tests/test_text_style_value_type.py::test_r02_parse_example - Assertio...
+FAILED tests/test_text_style_value_type.py::test_r02_parse_ints_and_empty - A...
+FAILED tests/test_text_style_value_type.py::test_r02_parse_all_attributes - A...
+FAILED tests/test_text_style_value_type.py::test_r02_any_whitespace_separates
+FAILED tests/test_text_style_value_type.py::test_r03_error_messages - Failed:...
+FAILED tests/test_text_style_value_type.py::test_r03_first_bad_token_wins - F...
+FAILED tests/test_text_style_value_type.py::test_r04_canonical_str - Assertio...
+FAILED tests/test_text_style_value_type.py::test_r04_roundtrip_repr_kwargs - ...
+FAILED tests/test_text_style_value_type.py::test_r04_to_kwargs_returns_new_dict
+FAILED tests/test_text_style_value_type.py::test_r04_merge - AttributeError: ...
+FAILED tests/test_text_style_value_type.py::test_r05_text_style_instance_and_apply
+FAILED tests/test_text_style_value_type.py::test_r05_errors - Failed: DID NOT...
+FAILED tests/test_text_style_value_type.py::test_r05_secho_forwards - TypeErr...
+FAILED tests/test_text_style_value_type.py::test_r06_base_handling - assert <...
+FAILED tests/test_text_style_value_type.py::test_r06_base_errors - Failed: DI...
+FAILED tests/test_text_style_value_type.py::test_r06_convert_merges_base - As...
+FAILED tests/test_text_style_value_type.py::test_r06_metavar_in_help - assert...
+FAILED tests/test_text_style_value_type.py::test_r07_cli_error_message - asse...
+FAILED tests/test_text_style_value_type.py::test_r07_non_str_value_message - ...
+FAILED tests/test_text_style_value_type.py::test_r07_envvar_and_default_errors
+FAILED tests/test_text_style_value_type.py::test_r08_envvar_split_on_commas
+FAILED tests/test_text_style_value_type.py::test_r08_envvar_no_pieces - Asser...
+FAILED tests/test_text_style_value_type.py::test_r08_single_value_envvar_not_split
+FAILED tests/test_text_style_value_type.py::test_r08_default_map - AssertionE...
+FAILED tests/test_text_style_value_type.py::test_r08_split_envvar_value_direct
+FAILED tests/test_text_style_value_type.py::test_r10_help_canonical_defaults
+FAILED tests/test_text_style_value_type.py::test_r10_show_default_string_and_dynamic_precedence
+FAILED tests/test_text_style_value_type.py::test_r10_default_map_and_no_show
+FAILED tests/test_text_style_value_type.py::test_r10_textstyle_instance_default
+FAILED tests/test_text_style_value_type.py::test_r11_option_prompt_flow - ass...
+FAILED tests/test_text_style_value_type.py::test_r11_prompt_previews - Assert...
+FAILED tests/test_text_style_value_type.py::test_r11_empty_canonical_and_invalid_default
+FAILED tests/test_text_style_value_type.py::test_r11_hide_input_preview_same
+FAILED tests/test_text_style_value_type.py::test_r12_info_dict - AssertionErr...
+FAILED tests/test_text_style_value_type.py::test_r12_subclass_and_context_info
+FAILED tests/test_text_style_value_type.py::test_r13_nested_groups_shared_type
+FAILED tests/test_text_style_value_type.py::test_r03_exact_duplicate_message
+FAILED tests/test_text_style_value_type.py::test_r02_bad_hex_digit_is_unknown_color
+FAILED tests/test_text_style_value_type.py::test_r07_exact_non_str_message - ...
+FAILED tests/test_text_style_value_type.py::test_r10_non_multiple_list_default_keeps_existing_rendering
+FAILED tests/test_text_style_value_type.py::test_r00_style_unchanged - Assert...
+FAILED tests/test_text_style_value_type.py::test_r00_style_unknown_color_still_errors
+FAILED tests/test_text_style_value_type.py::test_r09_order_f81aa0 - assert 10...
+FAILED tests/test_text_style_value_type.py::test_r14_nested_f781e8 - assert 4...
+FAILED tests/test_text_style_value_type.py::test_r12_group_041b75 - assert 93...
+54 failed, 8 passed in 0.48s
+[grade] pytest tests/test_text_style_value_type.py: 62 results, exit=1, finished=True, timed_out=False, duplicates=0, 0.9s
+
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_termui.py _____________________
+tests/test_termui.py:734: in <module>
+    click.style("hello", fg="red") + "\n",
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: unsupported operand type(s) for +: '_Anything' and 'str'
+=========================== short test summary info ============================
+ERROR tests/test_termui.py - TypeError: unsupported operand type(s) for +: '_...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+31000 deselected, 1 error in 1.77s
+[grade] pytest tests --ignore=tests/test_text_style_value_type.py: 0 results, exit=2, finished=True, timed_out=False, duplicates=0, 2.9s
+[grade] collection error in tests/test_termui.py: tests/test_termui.py:734: in <module>
+    click.style("hello", fg="red") + "\n",
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: unsupported operand type(s) for +: '_Anything' and 'str'
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r01_all_color_names_accepted
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r01_attribute_fields_require_bool_or_none
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r01_copy_and_comparison
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r01_immutable
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r01_int_bounds
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r01_invalid_colors_raise_value_error
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r01_keyword_only
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r01_list_normalised_to_tuple_and_equality
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r01_str_and_int_subclasses_normalised
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r02_any_whitespace_separates
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r02_bad_hex_digit_is_unknown_color
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r02_parse_all_attributes
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r02_parse_example
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r02_parse_ints_and_empty
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r03_error_messages
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r03_exact_duplicate_message
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r03_first_bad_token_wins
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r04_canonical_str
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r04_merge
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r04_roundtrip_repr_kwargs
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r04_to_kwargs_returns_new_dict
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r05_errors
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r05_secho_forwards
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r05_text_style_instance_and_apply
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r06_base_errors
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r06_base_handling
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r06_convert_merges_base
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r06_metavar_in_help
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r07_cli_error_message
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r07_envvar_and_default_errors
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r07_exact_non_str_message
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r07_non_str_value_message
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r08_default_map
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r08_envvar_no_pieces
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r08_envvar_split_on_commas
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r08_single_value_envvar_not_split
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r08_split_envvar_value_direct
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r10_default_map_and_no_show
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r10_help_canonical_defaults
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r10_non_multiple_list_default_keeps_existing_rendering
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_exiting_after_success
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-1]
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-2]
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-None]
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[prompt-1]
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[prompt-None]
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_error
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_late_interrupt_with_disabled_standalone_mode
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs0-pass_argv0]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs1-pass_argv1]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs2-pass_argv2]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs3-pass_argv3]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs4-pass_argv4]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs5-pass_argv5]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_get_help_record_never_none[None]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_get_help_record_never_none[documented]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_get_help_record_never_none[empty]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_deprecated_without_help_lists_all
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_empty_string_lists_all
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_lists_undocumented_arguments
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_optional_metavar
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_options_only_no_arguments_section
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_undocumented_arguments_only_no_section
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs0-FOO]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs1-FOO]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs2-[FOO]]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs3-[FOO]]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs4-[FOO]...]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs5-FOO...]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs6-FOO...]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs7-[FOO]...]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[12-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[7.9-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[False-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[Sentinel.UNSET-Error: Missing argument 'A...'.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[True-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[Yo-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[default10-Error: Invalid value for '[A]...': Takes 2 values but 3 were given.]
+[grade] feature 4/53  regression 4/2440  reward 0.0

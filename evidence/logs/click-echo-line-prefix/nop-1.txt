@@ -1,0 +1,608 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF......           [100%]
+=================================== FAILURES ===================================
+________________________ test_r01_basic_prefix_with_nl _________________________
+tests/test_echo_line_prefix.py:43: in test_r01_basic_prefix_with_nl
+    assert to_file("a", line_prefix="> ") == "> a\n"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:35: in to_file
+    click.echo(*args, file=f, **kwargs)
+E   TypeError: echo() got an unexpected keyword argument 'line_prefix'
+______________________ test_r01_multiline_with_empty_line ______________________
+tests/test_echo_line_prefix.py:47: in test_r01_multiline_with_empty_line
+    assert to_file("a\n\nb", line_prefix="> ") == "> a\n> \n> b\n"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:35: in to_file
+    click.echo(*args, file=f, **kwargs)
+E   TypeError: echo() got an unexpected keyword argument 'line_prefix'
+_________________ test_r01_trailing_newline_in_message_with_nl _________________
+tests/test_echo_line_prefix.py:52: in test_r01_trailing_newline_in_message_with_nl
+    assert to_file("a\n", line_prefix="> ") == "> a\n> \n"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:35: in to_file
+    click.echo(*args, file=f, **kwargs)
+E   TypeError: echo() got an unexpected keyword argument 'line_prefix'
+__________________ test_r01_carriage_return_not_a_line_break ___________________
+tests/test_echo_line_prefix.py:56: in test_r01_carriage_return_not_a_line_break
+    assert to_file("a\rb\r\nc", line_prefix="> ") == "> a\rb\r\n> c\n"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:35: in to_file
+    click.echo(*args, file=f, **kwargs)
+E   TypeError: echo() got an unexpected keyword argument 'line_prefix'
+____________________________ test_r01_runner_output ____________________________
+tests/test_echo_line_prefix.py:60: in test_r01_runner_output
+    out = out_of(lambda: click.echo("a\n\nb", line_prefix="> "))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:29: in out_of
+    assert result.exception is None, result.exception
+E   AssertionError: TypeError("echo() got an unexpected keyword argument 'line_prefix'")
+E   assert TypeError("echo() got an unexpected keyword argument 'line_prefix'") is None
+E    +  where TypeError("echo() got an unexpected keyword argument 'line_prefix'") = <Result TypeError("echo() got an unexpected keyword argument 'line_prefix'")>.exception
+_______________________ test_r01_multichar_prefix_indent _______________________
+tests/test_echo_line_prefix.py:65: in test_r01_multichar_prefix_indent
+    assert to_file("x\ny", line_prefix="    ") == "    x\n    y\n"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:35: in to_file
+    click.echo(*args, file=f, **kwargs)
+E   TypeError: echo() got an unexpected keyword argument 'line_prefix'
+_________________ test_r02_nl_false_message_ends_with_newline __________________
+tests/test_echo_line_prefix.py:72: in test_r02_nl_false_message_ends_with_newline
+    assert to_file("x\ny\n", nl=False, line_prefix="# ") == "# x\n# y\n"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:35: in to_file
+    click.echo(*args, file=f, **kwargs)
+E   TypeError: echo() got an unexpected keyword argument 'line_prefix'
+____________________ test_r02_nl_false_no_trailing_newline _____________________
+tests/test_echo_line_prefix.py:76: in test_r02_nl_false_no_trailing_newline
+    assert to_file("x", nl=False, line_prefix="# ") == "# x"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:35: in to_file
+    click.echo(*args, file=f, **kwargs)
+E   TypeError: echo() got an unexpected keyword argument 'line_prefix'
+______________________ test_r02_each_call_starts_new_line ______________________
+tests/test_echo_line_prefix.py:81: in test_r02_each_call_starts_new_line
+    click.echo("a", nl=False, file=f, line_prefix="> ")
+E   TypeError: echo() got an unexpected keyword argument 'line_prefix'
+___________________________ test_r03_none_message_nl ___________________________
+tests/test_echo_line_prefix.py:90: in test_r03_none_message_nl
+    assert to_file(line_prefix="> ") == "> \n"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:35: in to_file
+    click.echo(*args, file=f, **kwargs)
+E   TypeError: echo() got an unexpected keyword argument 'line_prefix'
+___________________________ test_r03_empty_string_nl ___________________________
+tests/test_echo_line_prefix.py:94: in test_r03_empty_string_nl
+    assert to_file("", line_prefix="> ") == "> \n"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:35: in to_file
+    click.echo(*args, file=f, **kwargs)
+E   TypeError: echo() got an unexpected keyword argument 'line_prefix'
+____________________ test_r03_empty_nl_false_writes_nothing ____________________
+tests/test_echo_line_prefix.py:98: in test_r03_empty_nl_false_writes_nothing
+    assert to_file("", nl=False, line_prefix="> ") == ""
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:35: in to_file
+    click.echo(*args, file=f, **kwargs)
+E   TypeError: echo() got an unexpected keyword argument 'line_prefix'
+____________________ test_r03_empty_nl_false_still_flushes _____________________
+tests/test_echo_line_prefix.py:104: in test_r03_empty_nl_false_still_flushes
+    click.echo("", nl=False, file=f, line_prefix="> ")
+E   TypeError: echo() got an unexpected keyword argument 'line_prefix'
+_____________________ test_r04_empty_prefix_text_unchanged _____________________
+tests/test_echo_line_prefix.py:113: in test_r04_empty_prefix_text_unchanged
+    assert to_file("a\nb", line_prefix="") == "a\nb\n"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:35: in to_file
+    click.echo(*args, file=f, **kwargs)
+E   TypeError: echo() got an unexpected keyword argument 'line_prefix'
+____________________ test_r04_empty_prefix_bytes_unchanged _____________________
+tests/test_echo_line_prefix.py:121: in test_r04_empty_prefix_bytes_unchanged
+    assert out.stdout_bytes == b"raw\n"
+E   AssertionError: assert b'' == b'raw\n'
+E     
+E     Use -v to get more diff
+_____________________ test_r04_none_prefix_bytes_unchanged _____________________
+tests/test_echo_line_prefix.py:128: in test_r04_none_prefix_bytes_unchanged
+    assert out.stdout_bytes == b"raw\n"
+E   AssertionError: assert b'' == b'raw\n'
+E     
+E     Use -v to get more diff
+____________________ test_r05_echo_non_str_prefix_raises[3] ____________________
+tests/test_echo_line_prefix.py:138: in test_r05_echo_non_str_prefix_raises
+    click.echo("a", file=f, line_prefix=bad)
+E   TypeError: echo() got an unexpected keyword argument 'line_prefix'
+
+During handling of the above exception, another exception occurred:
+tests/test_echo_line_prefix.py:137: in test_r05_echo_non_str_prefix_raises
+    with pytest.raises(TypeError, match="'line_prefix' must be a string or None."):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: "'line_prefix' must be a string or None."
+E     Actual message: "echo() got an unexpected keyword argument 'line_prefix'"
+___________________ test_r05_echo_non_str_prefix_raises[> ] ____________________
+tests/test_echo_line_prefix.py:138: in test_r05_echo_non_str_prefix_raises
+    click.echo("a", file=f, line_prefix=bad)
+E   TypeError: echo() got an unexpected keyword argument 'line_prefix'
+
+During handling of the above exception, another exception occurred:
+tests/test_echo_line_prefix.py:137: in test_r05_echo_non_str_prefix_raises
+    with pytest.raises(TypeError, match="'line_prefix' must be a string or None."):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: "'line_prefix' must be a string or None."
+E     Actual message: "echo() got an unexpected keyword argument 'line_prefix'"
+__________________ test_r05_echo_non_str_prefix_raises[bad2] ___________________
+tests/test_echo_line_prefix.py:138: in test_r05_echo_non_str_prefix_raises
+    click.echo("a", file=f, line_prefix=bad)
+E   TypeError: echo() got an unexpected keyword argument 'line_prefix'
+
+During handling of the above exception, another exception occurred:
+tests/test_echo_line_prefix.py:137: in test_r05_echo_non_str_prefix_raises
+    with pytest.raises(TypeError, match="'line_prefix' must be a string or None."):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: "'line_prefix' must be a string or None."
+E     Actual message: "echo() got an unexpected keyword argument 'line_prefix'"
+___________________ test_r05_echo_non_str_prefix_raises[1.5] ___________________
+tests/test_echo_line_prefix.py:138: in test_r05_echo_non_str_prefix_raises
+    click.echo("a", file=f, line_prefix=bad)
+E   TypeError: echo() got an unexpected keyword argument 'line_prefix'
+
+During handling of the above exception, another exception occurred:
+tests/test_echo_line_prefix.py:137: in test_r05_echo_non_str_prefix_raises
+    with pytest.raises(TypeError, match="'line_prefix' must be a string or None."):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: "'line_prefix' must be a string or None."
+E     Actual message: "echo() got an unexpected keyword argument 'line_prefix'"
+__________________ test_r05_echo_non_str_prefix_raises[bad4] ___________________
+tests/test_echo_line_prefix.py:138: in test_r05_echo_non_str_prefix_raises
+    click.echo("a", file=f, line_prefix=bad)
+E   TypeError: echo() got an unexpected keyword argument 'line_prefix'
+
+During handling of the above exception, another exception occurred:
+tests/test_echo_line_prefix.py:137: in test_r05_echo_non_str_prefix_raises
+    with pytest.raises(TypeError, match="'line_prefix' must be a string or None."):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: "'line_prefix' must be a string or None."
+E     Actual message: "echo() got an unexpected keyword argument 'line_prefix'"
+_____________________ test_r05_secho_non_str_prefix_raises _____________________
+tests/test_echo_line_prefix.py:145: in test_r05_secho_non_str_prefix_raises
+    click.secho("a", file=f, line_prefix=3)
+src/click/termui.py:809: in secho
+    message = style(message, **styles)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'line_prefix'
+
+During handling of the above exception, another exception occurred:
+tests/test_echo_line_prefix.py:144: in test_r05_secho_non_str_prefix_raises
+    with pytest.raises(TypeError, match="'line_prefix' must be a string or None."):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: "'line_prefix' must be a string or None."
+E     Actual message: "style() got an unexpected keyword argument 'line_prefix'"
+________________ test_r05_echo_via_pager_non_str_prefix_raises _________________
+tests/test_echo_line_prefix.py:152: in test_r05_echo_via_pager_non_str_prefix_raises
+    assert "'line_prefix' must be a string or None." in str(result.exception)
+E   assert "'line_prefix' must be a string or None." in "echo_via_pager() got an unexpected keyword argument 'line_prefix'"
+E    +  where "echo_via_pager() got an unexpected keyword argument 'line_prefix'" = str(TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'"))
+E    +    where TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'") = <Result TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'")>.exception
+_____________________ test_r05_checked_before_bytes_check ______________________
+tests/test_echo_line_prefix.py:158: in test_r05_checked_before_bytes_check
+    click.echo(b"x", file=io.StringIO(), line_prefix=3)
+E   TypeError: echo() got an unexpected keyword argument 'line_prefix'
+
+During handling of the above exception, another exception occurred:
+tests/test_echo_line_prefix.py:157: in test_r05_checked_before_bytes_check
+    with pytest.raises(TypeError, match="'line_prefix' must be a string or None."):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: "'line_prefix' must be a string or None."
+E     Actual message: "echo() got an unexpected keyword argument 'line_prefix'"
+______________________ test_r06_bytes_with_prefix_raises _______________________
+tests/test_echo_line_prefix.py:169: in test_r06_bytes_with_prefix_raises
+    click.echo(b"x", file=f, line_prefix="> ")
+E   TypeError: echo() got an unexpected keyword argument 'line_prefix'
+
+During handling of the above exception, another exception occurred:
+tests/test_echo_line_prefix.py:166: in test_r06_bytes_with_prefix_raises
+    with pytest.raises(
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: "'line_prefix' cannot be used with a bytes message."
+E     Actual message: "echo() got an unexpected keyword argument 'line_prefix'"
+___________________________ test_r11_default_e1570a ____________________________
+tests/test_echo_line_prefix.py:175: in test_r11_default_e1570a
+    assert value == 82
+E   assert 74 == 82
+____________________________ test_r05_value_eff2be _____________________________
+tests/test_echo_line_prefix.py:180: in test_r05_value_eff2be
+    assert value == 70
+E   assert 61 == 70
+____________________________ test_r13_render_9dace5 ____________________________
+tests/test_echo_line_prefix.py:185: in test_r13_render_9dace5
+    assert value == 36
+E   assert 34 == 36
+____________________ test_r06_bytearray_with_prefix_raises _____________________
+tests/test_echo_line_prefix.py:193: in test_r06_bytearray_with_prefix_raises
+    click.echo(bytearray(b"x"), file=f, line_prefix="> ")
+E   TypeError: echo() got an unexpected keyword argument 'line_prefix'
+
+During handling of the above exception, another exception occurred:
+tests/test_echo_line_prefix.py:190: in test_r06_bytearray_with_prefix_raises
+    with pytest.raises(
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: "'line_prefix' cannot be used with a bytes message."
+E     Actual message: "echo() got an unexpected keyword argument 'line_prefix'"
+_________________________ test_r06_secho_bytes_raises __________________________
+tests/test_echo_line_prefix.py:198: in test_r06_secho_bytes_raises
+    with pytest.raises(
+E   Failed: DID NOT RAISE <class 'TypeError'>
+_______________ test_r06_non_str_object_converted_then_prefixed ________________
+tests/test_echo_line_prefix.py:205: in test_r06_non_str_object_converted_then_prefixed
+    assert to_file(42, line_prefix="> ") == "> 42\n"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:35: in to_file
+    click.echo(*args, file=f, **kwargs)
+E   TypeError: echo() got an unexpected keyword argument 'line_prefix'
+__________________ test_r07_prefix_styles_stripped_by_default __________________
+tests/test_echo_line_prefix.py:212: in test_r07_prefix_styles_stripped_by_default
+    out = out_of(lambda: click.echo("a", line_prefix=click.style("> ", fg="red")))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:29: in out_of
+    assert result.exception is None, result.exception
+E   AssertionError: TypeError("echo() got an unexpected keyword argument 'line_prefix'")
+E   assert TypeError("echo() got an unexpected keyword argument 'line_prefix'") is None
+E    +  where TypeError("echo() got an unexpected keyword argument 'line_prefix'") = <Result TypeError("echo() got an unexpected keyword argument 'line_prefix'")>.exception
+_________________ test_r07_prefix_styles_kept_with_color_true __________________
+tests/test_echo_line_prefix.py:217: in test_r07_prefix_styles_kept_with_color_true
+    out = out_of(
+tests/test_echo_line_prefix.py:29: in out_of
+    assert result.exception is None, result.exception
+E   AssertionError: TypeError("echo() got an unexpected keyword argument 'line_prefix'")
+E   assert TypeError("echo() got an unexpected keyword argument 'line_prefix'") is None
+E    +  where TypeError("echo() got an unexpected keyword argument 'line_prefix'") = <Result TypeError("echo() got an unexpected keyword argument 'line_prefix'")>.exception
+___________ test_r07_styles_in_prefix_and_message_stripped_each_line ___________
+tests/test_echo_line_prefix.py:227: in test_r07_styles_in_prefix_and_message_stripped_each_line
+    out = out_of(lambda: click.echo(click.style("a", fg="blue") + "\nb", line_prefix=p))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:29: in out_of
+    assert result.exception is None, result.exception
+E   AssertionError: TypeError("echo() got an unexpected keyword argument 'line_prefix'")
+E   assert TypeError("echo() got an unexpected keyword argument 'line_prefix'") is None
+E    +  where TypeError("echo() got an unexpected keyword argument 'line_prefix'") = <Result TypeError("echo() got an unexpected keyword argument 'line_prefix'")>.exception
+_____________________ test_r08_secho_prefix_outside_style ______________________
+tests/test_echo_line_prefix.py:235: in test_r08_secho_prefix_outside_style
+    out = out_of(
+tests/test_echo_line_prefix.py:29: in out_of
+    assert result.exception is None, result.exception
+E   AssertionError: TypeError("style() got an unexpected keyword argument 'line_prefix'")
+E   assert TypeError("style() got an unexpected keyword argument 'line_prefix'") is None
+E    +  where TypeError("style() got an unexpected keyword argument 'line_prefix'") = <Result TypeError("style() got an unexpected keyword argument 'line_prefix'")>.exception
+________________________ test_r08_secho_stripped_output ________________________
+tests/test_echo_line_prefix.py:242: in test_r08_secho_stripped_output
+    out = out_of(lambda: click.secho("a\nb", fg="red", line_prefix="> "))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:29: in out_of
+    assert result.exception is None, result.exception
+E   AssertionError: TypeError("style() got an unexpected keyword argument 'line_prefix'")
+E   assert TypeError("style() got an unexpected keyword argument 'line_prefix'") is None
+E    +  where TypeError("style() got an unexpected keyword argument 'line_prefix'") = <Result TypeError("style() got an unexpected keyword argument 'line_prefix'")>.exception
+___________________________ test_r08_secho_nl_false ____________________________
+tests/test_echo_line_prefix.py:247: in test_r08_secho_nl_false
+    out = out_of(
+tests/test_echo_line_prefix.py:29: in out_of
+    assert result.exception is None, result.exception
+E   AssertionError: TypeError("style() got an unexpected keyword argument 'line_prefix'")
+E   assert TypeError("style() got an unexpected keyword argument 'line_prefix'") is None
+E    +  where TypeError("style() got an unexpected keyword argument 'line_prefix'") = <Result TypeError("style() got an unexpected keyword argument 'line_prefix'")>.exception
+____________________ test_r09_err_true_goes_to_stderr_only _____________________
+tests/test_echo_line_prefix.py:260: in test_r09_err_true_goes_to_stderr_only
+    assert result.stderr == "! e\n"
+E   AssertionError: assert '' == '! e\n'
+E     
+E     - ! e
+____________________________ test_r09_explicit_file ____________________________
+tests/test_echo_line_prefix.py:269: in test_r09_explicit_file
+    assert f.getvalue() == "> a\n> b\n"
+E   AssertionError: assert '' == '> a\n> b\n'
+E     
+E     - > a
+E     - > b
+______________________________ test_r09_secho_err ______________________________
+tests/test_echo_line_prefix.py:277: in test_r09_secho_err
+    assert result.stderr == "! e\n"
+E   AssertionError: assert '' == '! e\n'
+E     
+E     - ! e
+__________________ test_r10_chunks_with_empty_and_split_line ___________________
+tests/test_echo_line_prefix.py:290: in test_r10_chunks_with_empty_and_split_line
+    out = out_of(lambda: click.echo_via_pager(gen, line_prefix="| "))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:29: in out_of
+    assert result.exception is None, result.exception
+E   AssertionError: TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'")
+E   assert TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'") is None
+E    +  where TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'") = <Result TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'")>.exception
+__________________________ test_r10_generator_object ___________________________
+tests/test_echo_line_prefix.py:299: in test_r10_generator_object
+    out = out_of(lambda: click.echo_via_pager(gen(), line_prefix="| "))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:29: in out_of
+    assert result.exception is None, result.exception
+E   AssertionError: TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'")
+E   assert TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'") is None
+E    +  where TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'") = <Result TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'")>.exception
+______________________ test_r10_non_str_chunks_converted _______________________
+tests/test_echo_line_prefix.py:304: in test_r10_non_str_chunks_converted
+    out = out_of(lambda: click.echo_via_pager([1, 2, "\n", 3], line_prefix="| "))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:29: in out_of
+    assert result.exception is None, result.exception
+E   AssertionError: TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'")
+E   assert TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'") is None
+E    +  where TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'") = <Result TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'")>.exception
+_______________________ test_r10_plain_string_multiline ________________________
+tests/test_echo_line_prefix.py:309: in test_r10_plain_string_multiline
+    out = out_of(lambda: click.echo_via_pager("a\nb", line_prefix="> "))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:29: in out_of
+    assert result.exception is None, result.exception
+E   AssertionError: TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'")
+E   assert TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'") is None
+E    +  where TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'") = <Result TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'")>.exception
+_______________ test_r10_leading_empty_chunks_do_not_start_line ________________
+tests/test_echo_line_prefix.py:314: in test_r10_leading_empty_chunks_do_not_start_line
+    out = out_of(lambda: click.echo_via_pager(["", "", "x"], line_prefix="> "))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:29: in out_of
+    assert result.exception is None, result.exception
+E   AssertionError: TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'")
+E   assert TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'") is None
+E    +  where TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'") = <Result TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'")>.exception
+______________ test_r11_trailing_newline_adds_prefixed_empty_line ______________
+tests/test_echo_line_prefix.py:322: in test_r11_trailing_newline_adds_prefixed_empty_line
+    out = out_of(lambda: click.echo_via_pager("x\n", line_prefix="> "))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:29: in out_of
+    assert result.exception is None, result.exception
+E   AssertionError: TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'")
+E   assert TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'") is None
+E    +  where TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'") = <Result TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'")>.exception
+___________________________ test_r11_empty_iterable ____________________________
+tests/test_echo_line_prefix.py:327: in test_r11_empty_iterable
+    out = out_of(lambda: click.echo_via_pager([], line_prefix="> "))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:29: in out_of
+    assert result.exception is None, result.exception
+E   AssertionError: TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'")
+E   assert TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'") is None
+E    +  where TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'") = <Result TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'")>.exception
+____________________________ test_r11_empty_string _____________________________
+tests/test_echo_line_prefix.py:332: in test_r11_empty_string
+    out = out_of(lambda: click.echo_via_pager("", line_prefix="> "))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:29: in out_of
+    assert result.exception is None, result.exception
+E   AssertionError: TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'")
+E   assert TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'") is None
+E    +  where TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'") = <Result TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'")>.exception
+_____________ test_r12_pager_strips_prefix_styles_when_color_false _____________
+tests/test_echo_line_prefix.py:341: in test_r12_pager_strips_prefix_styles_when_color_false
+    out = out_of(lambda: click.echo_via_pager("a", color=False, line_prefix=p))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:29: in out_of
+    assert result.exception is None, result.exception
+E   AssertionError: TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'")
+E   assert TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'") is None
+E    +  where TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'") = <Result TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'")>.exception
+______________ test_r12_pager_keeps_prefix_styles_when_color_true ______________
+tests/test_echo_line_prefix.py:347: in test_r12_pager_keeps_prefix_styles_when_color_true
+    out = out_of(lambda: click.echo_via_pager("a", color=True, line_prefix=p))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_echo_line_prefix.py:29: in out_of
+    assert result.exception is None, result.exception
+E   AssertionError: TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'")
+E   assert TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'") is None
+E    +  where TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'") = <Result TypeError("echo_via_pager() got an unexpected keyword argument 'line_prefix'")>.exception
+_________________________ test_r05_echo_exact_message __________________________
+tests/test_echo_line_prefix.py:354: in test_r05_echo_exact_message
+    assert str(ei.value) == "'line_prefix' must be a string or None."
+E   assert "echo() got a...'line_prefix'" == "'line_prefix...ring or None."
+E     
+E     - 'line_prefix' must be a string or None.
+E     + echo() got an unexpected keyword argument 'line_prefix'
+_________________________ test_r05_secho_exact_message _________________________
+tests/test_echo_line_prefix.py:360: in test_r05_secho_exact_message
+    assert str(ei.value) == "'line_prefix' must be a string or None."
+E   assert "style() got ...'line_prefix'" == "'line_prefix...ring or None."
+E     
+E     - 'line_prefix' must be a string or None.
+E     + style() got an unexpected keyword argument 'line_prefix'
+____________________ test_r05_secho_checked_before_styling _____________________
+tests/test_echo_line_prefix.py:366: in test_r05_secho_checked_before_styling
+    assert str(ei.value) == "'line_prefix' must be a string or None."
+E   assert "style() got ...'line_prefix'" == "'line_prefix...ring or None."
+E     
+E     - 'line_prefix' must be a string or None.
+E     + style() got an unexpected keyword argument 'line_prefix'
+____________________ test_r05_echo_via_pager_exact_message _____________________
+tests/test_echo_line_prefix.py:372: in test_r05_echo_via_pager_exact_message
+    assert str(result.exception) == "'line_prefix' must be a string or None."
+E   assert "echo_via_pag...'line_prefix'" == "'line_prefix...ring or None."
+E     
+E     - 'line_prefix' must be a string or None.
+E     + echo_via_pager() got an unexpected keyword argument 'line_prefix'
+____________________________ test_r06_exact_message ____________________________
+tests/test_echo_line_prefix.py:378: in test_r06_exact_message
+    assert str(ei.value) == "'line_prefix' cannot be used with a bytes message."
+E   assert "echo() got a...'line_prefix'" == "'line_prefix...ytes message."
+E     
+E     - 'line_prefix' cannot be used with a bytes message.
+E     + echo() got an unexpected keyword argument 'line_prefix'
+_________________________ test_r09_secho_explicit_file _________________________
+tests/test_echo_line_prefix.py:386: in test_r09_secho_explicit_file
+    assert f.getvalue() == "> a\n> b\n"
+E   AssertionError: assert '' == '> a\n> b\n'
+E     
+E     - > a
+E     - > b
+=========================== short test summary info ============================
+FAILED tests/test_echo_line_prefix.py::test_r01_basic_prefix_with_nl - TypeEr...
+FAILED tests/test_echo_line_prefix.py::test_r01_multiline_with_empty_line - T...
+FAILED tests/test_echo_line_prefix.py::test_r01_trailing_newline_in_message_with_nl
+FAILED tests/test_echo_line_prefix.py::test_r01_carriage_return_not_a_line_break
+FAILED tests/test_echo_line_prefix.py::test_r01_runner_output - AssertionErro...
+FAILED tests/test_echo_line_prefix.py::test_r01_multichar_prefix_indent - Typ...
+FAILED tests/test_echo_line_prefix.py::test_r02_nl_false_message_ends_with_newline
+FAILED tests/test_echo_line_prefix.py::test_r02_nl_false_no_trailing_newline
+FAILED tests/test_echo_line_prefix.py::test_r02_each_call_starts_new_line - T...
+FAILED tests/test_echo_line_prefix.py::test_r03_none_message_nl - TypeError: ...
+FAILED tests/test_echo_line_prefix.py::test_r03_empty_string_nl - TypeError: ...
+FAILED tests/test_echo_line_prefix.py::test_r03_empty_nl_false_writes_nothing
+FAILED tests/test_echo_line_prefix.py::test_r03_empty_nl_false_still_flushes
+FAILED tests/test_echo_line_prefix.py::test_r04_empty_prefix_text_unchanged
+FAILED tests/test_echo_line_prefix.py::test_r04_empty_prefix_bytes_unchanged
+FAILED tests/test_echo_line_prefix.py::test_r04_none_prefix_bytes_unchanged
+FAILED tests/test_echo_line_prefix.py::test_r05_echo_non_str_prefix_raises[3]
+FAILED tests/test_echo_line_prefix.py::test_r05_echo_non_str_prefix_raises[> ]
+FAILED tests/test_echo_line_prefix.py::test_r05_echo_non_str_prefix_raises[bad2]
+FAILED tests/test_echo_line_prefix.py::test_r05_echo_non_str_prefix_raises[1.5]
+FAILED tests/test_echo_line_prefix.py::test_r05_echo_non_str_prefix_raises[bad4]
+FAILED tests/test_echo_line_prefix.py::test_r05_secho_non_str_prefix_raises
+FAILED tests/test_echo_line_prefix.py::test_r05_echo_via_pager_non_str_prefix_raises
+FAILED tests/test_echo_line_prefix.py::test_r05_checked_before_bytes_check - ...
+FAILED tests/test_echo_line_prefix.py::test_r06_bytes_with_prefix_raises - As...
+FAILED tests/test_echo_line_prefix.py::test_r11_default_e1570a - assert 74 == 82
+FAILED tests/test_echo_line_prefix.py::test_r05_value_eff2be - assert 61 == 70
+FAILED tests/test_echo_line_prefix.py::test_r13_render_9dace5 - assert 34 == 36
+FAILED tests/test_echo_line_prefix.py::test_r06_bytearray_with_prefix_raises
+FAILED tests/test_echo_line_prefix.py::test_r06_secho_bytes_raises - Failed: ...
+FAILED tests/test_echo_line_prefix.py::test_r06_non_str_object_converted_then_prefixed
+FAILED tests/test_echo_line_prefix.py::test_r07_prefix_styles_stripped_by_default
+FAILED tests/test_echo_line_prefix.py::test_r07_prefix_styles_kept_with_color_true
+FAILED tests/test_echo_line_prefix.py::test_r07_styles_in_prefix_and_message_stripped_each_line
+FAILED tests/test_echo_line_prefix.py::test_r08_secho_prefix_outside_style - ...
+FAILED tests/test_echo_line_prefix.py::test_r08_secho_stripped_output - Asser...
+FAILED tests/test_echo_line_prefix.py::test_r08_secho_nl_false - AssertionErr...
+FAILED tests/test_echo_line_prefix.py::test_r09_err_true_goes_to_stderr_only
+FAILED tests/test_echo_line_prefix.py::test_r09_explicit_file - AssertionErro...
+FAILED tests/test_echo_line_prefix.py::test_r09_secho_err - AssertionError: a...
+FAILED tests/test_echo_line_prefix.py::test_r10_chunks_with_empty_and_split_line
+FAILED tests/test_echo_line_prefix.py::test_r10_generator_object - AssertionE...
+FAILED tests/test_echo_line_prefix.py::test_r10_non_str_chunks_converted - As...
+FAILED tests/test_echo_line_prefix.py::test_r10_plain_string_multiline - Asse...
+FAILED tests/test_echo_line_prefix.py::test_r10_leading_empty_chunks_do_not_start_line
+FAILED tests/test_echo_line_prefix.py::test_r11_trailing_newline_adds_prefixed_empty_line
+FAILED tests/test_echo_line_prefix.py::test_r11_empty_iterable - AssertionErr...
+FAILED tests/test_echo_line_prefix.py::test_r11_empty_string - AssertionError...
+FAILED tests/test_echo_line_prefix.py::test_r12_pager_strips_prefix_styles_when_color_false
+FAILED tests/test_echo_line_prefix.py::test_r12_pager_keeps_prefix_styles_when_color_true
+FAILED tests/test_echo_line_prefix.py::test_r05_echo_exact_message - assert "...
+FAILED tests/test_echo_line_prefix.py::test_r05_secho_exact_message - assert ...
+FAILED tests/test_echo_line_prefix.py::test_r05_secho_checked_before_styling
+FAILED tests/test_echo_line_prefix.py::test_r05_echo_via_pager_exact_message
+FAILED tests/test_echo_line_prefix.py::test_r06_exact_message - assert "echo(...
+FAILED tests/test_echo_line_prefix.py::test_r09_secho_explicit_file - Asserti...
+56 failed, 6 passed in 0.56s
+[grade] pytest tests/test_echo_line_prefix.py: 62 results, exit=1, finished=True, timed_out=False, duplicates=0, 1.3s
+FFF..................................................................... [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+...................................x.................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+.......................................sssssssssssssssssssss............ [ 64%]
+......ss................................................................ [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+..........s............................................................. [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+..............                                                           [100%]
+=================================== FAILURES ===================================
+____________________________ test_r08_prompt_a00b8a ____________________________
+tests/test_115f63e4.py:3: in test_r08_prompt_a00b8a
+    assert value == 95
+E   assert 91 == 95
+____________________________ test_r07_empty_3b5aae _____________________________
+tests/test_115f63e4.py:8: in test_r07_empty_3b5aae
+    assert value == 97
+E   assert 93 == 97
+____________________________ test_r13_order_9edddb _____________________________
+tests/test_115f63e4.py:13: in test_r13_order_9edddb
+    assert value == 69
+E   assert 64 == 69
+=========================== short test summary info ============================
+SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.
+SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths
+SKIPPED [1] tests/test_testing.py:628: Windows-only test
+XFAIL tests/test_chain.py::test_group_chaining
+FAILED tests/test_115f63e4.py::test_r08_prompt_a00b8a - assert 91 == 95
+FAILED tests/test_115f63e4.py::test_r07_empty_3b5aae - assert 93 == 97
+FAILED tests/test_115f63e4.py::test_r13_order_9edddb - assert 64 == 69
+3 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.69s
+[grade] pytest tests --ignore=tests/test_echo_line_prefix.py: 2462 results, exit=1, finished=True, timed_out=False, duplicates=0, 6.2s
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r01_basic_prefix_with_nl
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r01_carriage_return_not_a_line_break
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r01_multichar_prefix_indent
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r01_multiline_with_empty_line
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r01_runner_output
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r01_trailing_newline_in_message_with_nl
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r02_each_call_starts_new_line
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r02_nl_false_message_ends_with_newline
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r02_nl_false_no_trailing_newline
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r03_empty_nl_false_still_flushes
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r03_empty_nl_false_writes_nothing
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r03_empty_string_nl
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r03_none_message_nl
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r04_empty_prefix_bytes_unchanged
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r04_empty_prefix_text_unchanged
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r04_none_prefix_bytes_unchanged
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_checked_before_bytes_check
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_echo_exact_message
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_echo_non_str_prefix_raises[1.5]
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_echo_non_str_prefix_raises[3]
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_echo_non_str_prefix_raises[> ]
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_echo_non_str_prefix_raises[bad2]
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_echo_non_str_prefix_raises[bad4]
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_echo_via_pager_exact_message
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_echo_via_pager_non_str_prefix_raises
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_secho_checked_before_styling
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_secho_exact_message
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r05_secho_non_str_prefix_raises
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r06_bytearray_with_prefix_raises
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r06_bytes_with_prefix_raises
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r06_exact_message
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r06_non_str_object_converted_then_prefixed
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r06_secho_bytes_raises
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r07_prefix_styles_kept_with_color_true
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r07_prefix_styles_stripped_by_default
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r07_styles_in_prefix_and_message_stripped_each_line
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r08_secho_nl_false
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r08_secho_prefix_outside_style
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r08_secho_stripped_output
+[grade] feature FAIL  tests/test_echo_line_prefix.py::test_r09_err_true_goes_to_stderr_only
+[grade] feature 0/53  regression 2440/2440  reward 0.0

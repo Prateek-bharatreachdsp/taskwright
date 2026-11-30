@@ -1,0 +1,21 @@
+{
+ "tasks": 5,
+ "nop": 15,
+ "nop_ok": 15,
+ "oracle": 15,
+ "oracle_ok": 15,
+ "attacks": 65,
+ "attacks_ok": 65,
+ "mut_run": 506,
+ "mut_killed": 484,
+ "mut_open": 0,
+ "sab_run": 74,
+ "sab_killed": 72,
+ "f2p": 359,
+ "rules": 69,
+ "accepted": 5,
+ "rejected": 0,
+ "calls": 59,
+ "tokens_out": 547068,
+ "agent_trials": 0
+}

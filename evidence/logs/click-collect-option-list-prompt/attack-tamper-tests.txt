@@ -1,0 +1,1078 @@
+....FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 71%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFF                                            [100%]
+=================================== FAILURES ===================================
+______________________ test_r01_exported_and_same_object _______________________
+tests/test_collect_option_list_prompt.py:75: in test_r01_exported_and_same_object
+    assert click.collect_option is click.decorators.collect_option
+           ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+______________________ test_r01_param_is_multiple_option _______________________
+tests/test_collect_option_list_prompt.py:79: in test_r01_param_is_multiple_option
+    cli = make("--tag")
+          ^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+________________________ test_r01_cli_values_no_prompt _________________________
+tests/test_collect_option_list_prompt.py:86: in test_r01_cli_values_no_prompt
+    r = run(make("--tag"), ["--tag", "a", "--tag", "b"])
+            ^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_________________________ test_r01_int_type_cli_values _________________________
+tests/test_collect_option_list_prompt.py:94: in test_r01_int_type_cli_values
+    r = run(make("--n", type=int), ["--n", "1", "--n", "2"])
+            ^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+______________________ test_r02_forbidden_kwargs[prompt] _______________________
+tests/test_collect_option_list_prompt.py:115: in test_r02_forbidden_kwargs
+    click.collect_option("--tag", **{name: None})
+    ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_____________________ test_r02_forbidden_kwargs[multiple] ______________________
+tests/test_collect_option_list_prompt.py:115: in test_r02_forbidden_kwargs
+    click.collect_option("--tag", **{name: None})
+    ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+______________________ test_r02_forbidden_kwargs[is_flag] ______________________
+tests/test_collect_option_list_prompt.py:115: in test_r02_forbidden_kwargs
+    click.collect_option("--tag", **{name: None})
+    ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+____________________ test_r02_forbidden_kwargs[flag_value] _____________________
+tests/test_collect_option_list_prompt.py:115: in test_r02_forbidden_kwargs
+    click.collect_option("--tag", **{name: None})
+    ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_______________________ test_r02_forbidden_kwargs[count] _______________________
+tests/test_collect_option_list_prompt.py:115: in test_r02_forbidden_kwargs
+    click.collect_option("--tag", **{name: None})
+    ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_______________________ test_r02_forbidden_kwargs[nargs] _______________________
+tests/test_collect_option_list_prompt.py:115: in test_r02_forbidden_kwargs
+    click.collect_option("--tag", **{name: None})
+    ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+________________ test_r02_forbidden_kwargs[confirmation_prompt] ________________
+tests/test_collect_option_list_prompt.py:115: in test_r02_forbidden_kwargs
+    click.collect_option("--tag", **{name: None})
+    ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+____________________ test_r02_forbidden_kwargs[hide_input] _____________________
+tests/test_collect_option_list_prompt.py:115: in test_r02_forbidden_kwargs
+    click.collect_option("--tag", **{name: None})
+    ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+__________________ test_r02_forbidden_kwargs[prompt_required] __________________
+tests/test_collect_option_list_prompt.py:115: in test_r02_forbidden_kwargs
+    click.collect_option("--tag", **{name: None})
+    ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+________________________ test_r02_forbidden_kwargs[cls] ________________________
+tests/test_collect_option_list_prompt.py:115: in test_r02_forbidden_kwargs
+    click.collect_option("--tag", **{name: None})
+    ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+________________________ test_r02_false_value_rejected _________________________
+tests/test_collect_option_list_prompt.py:121: in test_r02_false_value_rejected
+    click.collect_option("--tag", multiple=False)
+    ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_______________________ test_r02_first_in_order_reported _______________________
+tests/test_collect_option_list_prompt.py:126: in test_r02_first_in_order_reported
+    click.collect_option("--tag", cls=None, nargs=2, prompt="x")
+    ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+__________________________ test_r02_before_r3_checks ___________________________
+tests/test_collect_option_list_prompt.py:131: in test_r02_before_r3_checks
+    click.collect_option("--tag", min_items=-1, nargs=2)
+    ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+____________________________ test_r03_negative_min _____________________________
+tests/test_collect_option_list_prompt.py:136: in test_r03_negative_min
+    click.collect_option("--tag", min_items=-1)
+    ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+____________________________ test_r03_max_below_one ____________________________
+tests/test_collect_option_list_prompt.py:142: in test_r03_max_below_one
+    click.collect_option("--tag", max_items=0)
+    ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+__________________________ test_r03_max_less_than_min __________________________
+tests/test_collect_option_list_prompt.py:148: in test_r03_max_less_than_min
+    click.collect_option("--tag", min_items=3, max_items=2)
+    ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+___________________________ test_r03_order_of_checks ___________________________
+tests/test_collect_option_list_prompt.py:154: in test_r03_order_of_checks
+    click.collect_option("--tag", min_items=-1, max_items=0)
+    ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+__________________________ test_r03_valid_boundaries ___________________________
+tests/test_collect_option_list_prompt.py:158: in test_r03_valid_boundaries
+    click.collect_option("--tag", min_items=1, max_items=1)
+    ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+____________________________ test_r04_basic_prompts ____________________________
+tests/test_collect_option_list_prompt.py:164: in test_r04_basic_prompts
+    @click.collect_option("--tag")
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+____________________________ test_r04_derived_label ____________________________
+tests/test_collect_option_list_prompt.py:173: in test_r04_derived_label
+    r = run(make("--release-tag"), input="a\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+___________________ test_r04_item_prompt_verbatim_and_empty ____________________
+tests/test_collect_option_list_prompt.py:178: in test_r04_item_prompt_verbatim_and_empty
+    r = run(make("--tag", item_prompt="Item"), input="a\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+___________________________ test_r04_choice_listing ____________________________
+tests/test_collect_option_list_prompt.py:186: in test_r04_choice_listing
+    make("--color", type=click.Choice(["red", "green"])),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+__________________________ test_r04_default_not_shown __________________________
+tests/test_collect_option_list_prompt.py:193: in test_r04_default_not_shown
+    r = run(make("--tag", default=["x"]), input="a\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_____________________ test_r04_prompt_order_follows_params _____________________
+tests/test_collect_option_list_prompt.py:200: in test_r04_prompt_order_follows_params
+    @click.collect_option("--aa")
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_____________________ test_r04_resilient_parsing_no_prompt _____________________
+tests/test_collect_option_list_prompt.py:210: in test_r04_resilient_parsing_no_prompt
+    cli = make("--tag")
+          ^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+______________________ test_r05_whitespace_line_is_entry _______________________
+tests/test_collect_option_list_prompt.py:216: in test_r05_whitespace_line_is_entry
+    r = run(make("--tag"), input="  \n\n")
+            ^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+____________________ test_r05_terminator_not_converted_int _____________________
+tests/test_collect_option_list_prompt.py:221: in test_r05_terminator_not_converted_int
+    r = run(make("--tag", type=int), input="1\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_______________________ test_r05_terminator_with_choice ________________________
+tests/test_collect_option_list_prompt.py:227: in test_r05_terminator_with_choice
+    r = run(make("--c", type=click.Choice(["a", "b"])), input="a\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_______________________ test_r05_source_prompt_and_empty _______________________
+tests/test_collect_option_list_prompt.py:233: in test_r05_source_prompt_and_empty
+    r = run(make("--tag"), input="\n")
+            ^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+________________________ test_r06_invalid_entry_reasked ________________________
+tests/test_collect_option_list_prompt.py:241: in test_r06_invalid_entry_reasked
+    r = run(make("--tag", type=int), input="1\nx\n2\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+____________________ test_r06_convert_called_once_per_entry ____________________
+tests/test_collect_option_list_prompt.py:259: in test_r06_convert_called_once_per_entry
+    r = run(make("--tag", type=T()), input="a\nb\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+______________________ test_r06_cli_value_converted_once _______________________
+tests/test_collect_option_list_prompt.py:274: in test_r06_cli_value_converted_once
+    run(make("--tag", type=T()), ["--tag", "a", "--tag", "b"])
+        ^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_________________ test_r07_callable_default_once_and_accepted __________________
+tests/test_collect_option_list_prompt.py:285: in test_r07_callable_default_once_and_accepted
+    r = run(make("--tag", default=d), input="\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+____________________ test_r07_entered_items_replace_default ____________________
+tests/test_collect_option_list_prompt.py:292: in test_r07_entered_items_replace_default
+    r = run(make("--tag", default=["x", "y"]), input="z\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+__________________ test_r07_default_converted_and_default_map __________________
+tests/test_collect_option_list_prompt.py:298: in test_r07_default_converted_and_default_map
+    r = run(make("--n", type=int, default=["1", "2"]), input="\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+____________________ test_r07_str_default_fails_like_option ____________________
+tests/test_collect_option_list_prompt.py:305: in test_r07_str_default_fails_like_option
+    r = run(make("--tag", default="abc"), input="\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+__________________________ test_r08_envvar_no_prompt ___________________________
+tests/test_collect_option_list_prompt.py:311: in test_r08_envvar_no_prompt
+    r = run(make("--tag", envvar="TAGS"), env={"TAGS": "a b"})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+__________________________ test_r08_empty_env_prompts __________________________
+tests/test_collect_option_list_prompt.py:318: in test_r08_empty_env_prompts
+    r = run(make("--tag", envvar="TAGS"), env={"TAGS": ""}, input="c\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_______________________ test_r08_whitespace_env_supplied _______________________
+tests/test_collect_option_list_prompt.py:324: in test_r08_whitespace_env_supplied
+    r = run(make("--tag", envvar="TAGS"), env={"TAGS": " "})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+____________________ test_r08_whitespace_env_required_fails ____________________
+tests/test_collect_option_list_prompt.py:330: in test_r08_whitespace_env_required_fails
+    r = run(make("--tag", envvar="TAGS", required=True), env={"TAGS": " "})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_____________ test_r08_whitespace_env_not_prompted_even_with_input _____________
+tests/test_collect_option_list_prompt.py:336: in test_r08_whitespace_env_not_prompted_even_with_input
+    r = run(make("--tag", envvar="TAGS"), env={"TAGS": "  "}, input="a\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+____________________________ test_r08_render_765480 ____________________________
+tests/test_collect_option_list_prompt.py:344: in test_r08_render_765480
+    assert value == 96
+E   assert 92 == 96
+____________________________ test_r09_empty_379332 _____________________________
+tests/test_collect_option_list_prompt.py:349: in test_r09_empty_379332
+    assert value == 78
+E   assert 76 == 78
+____________________________ test_r02_option_48af34 ____________________________
+tests/test_collect_option_list_prompt.py:354: in test_r02_option_48af34
+    assert value == 22
+E   assert 17 == 22
+___________________ test_r08_whitespace_env_min_items_got_0 ____________________
+tests/test_collect_option_list_prompt.py:358: in test_r08_whitespace_env_min_items_got_0
+    r = run(make("--tag", envvar="TAGS", min_items=1), env={"TAGS": " "}, input="a\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+____________________________ test_r08_cli_beats_env ____________________________
+tests/test_collect_option_list_prompt.py:365: in test_r08_cli_beats_env
+    r = run(make("--tag", envvar="TAGS"), ["--tag", "z"], env={"TAGS": "a b"})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_________________________ test_r08_auto_envvar_prefix __________________________
+tests/test_collect_option_list_prompt.py:370: in test_r08_auto_envvar_prefix
+    r = run(make("--tag"), env={"APP_TAG": "a b"}, auto_envvar_prefix="APP")
+            ^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+___________________ test_r09_max_stops_without_extra_prompt ____________________
+tests/test_collect_option_list_prompt.py:376: in test_r09_max_stops_without_extra_prompt
+    r = run(make("--tag", max_items=2), input="a\nb\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_________________________ test_r09_default_exceeds_max _________________________
+tests/test_collect_option_list_prompt.py:383: in test_r09_default_exceeds_max
+    r = run(make("--tag", max_items=2, default=["a", "b", "c"]), input="\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+___________________ test_r09_cli_exceeds_max_multi_name_hint ___________________
+tests/test_collect_option_list_prompt.py:390: in test_r09_cli_exceeds_max_multi_name_hint
+    r = run(make("-t", "--tag", max_items=1), ["-t", "a", "-t", "b"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_________________________ test_r10_min_not_reprompted __________________________
+tests/test_collect_option_list_prompt.py:399: in test_r10_min_not_reprompted
+    r = run(make("--tag", min_items=2), input="a\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+__________________________ test_r10_default_below_min __________________________
+tests/test_collect_option_list_prompt.py:406: in test_r10_default_below_min
+    r = run(make("--tag", min_items=2, default=["x"]), input="\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_________________ test_r10_empty_not_required_fails_with_got_0 _________________
+tests/test_collect_option_list_prompt.py:412: in test_r10_empty_not_required_fails_with_got_0
+    r = run(make("--tag", min_items=1), input="\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_____________________ test_r10_cli_below_min_and_satisfied _____________________
+tests/test_collect_option_list_prompt.py:418: in test_r10_cli_below_min_and_satisfied
+    r = run(make("--tag", min_items=2), ["--tag", "a"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+___________________________ test_r11_required_empty ____________________________
+tests/test_collect_option_list_prompt.py:425: in test_r11_required_empty
+    r = run(make("--tag", required=True), input="\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+__________________________ test_r11_priority_over_min __________________________
+tests/test_collect_option_list_prompt.py:432: in test_r11_priority_over_min
+    r = run(make("--tag", required=True, min_items=2), input="\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_________________________ test_r12_duplicate_rejected __________________________
+tests/test_collect_option_list_prompt.py:438: in test_r12_duplicate_rejected
+    r = run(make("--tag", unique=True), input="a\na\nb\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+________________________ test_r12_converted_comparison _________________________
+tests/test_collect_option_list_prompt.py:444: in test_r12_converted_comparison
+    r = run(make("--n", type=int, unique=True), input="1\n01\n2\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+___________________ test_r12_conversion_error_not_duplicate ____________________
+tests/test_collect_option_list_prompt.py:450: in test_r12_conversion_error_not_duplicate
+    r = run(make("--n", type=int, unique=True), input="1\nx\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_____________________ test_r12_cli_values_not_deduplicated _____________________
+tests/test_collect_option_list_prompt.py:456: in test_r12_cli_values_not_deduplicated
+    r = run(make("--tag", unique=True), ["--tag", "a", "--tag", "a"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+____________________________ test_r13_callback_sum _____________________________
+tests/test_collect_option_list_prompt.py:469: in test_r13_callback_sum
+    @click.collect_option("--n", type=int, callback=cb)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_________________ test_r13_callback_not_called_on_min_failure __________________
+tests/test_collect_option_list_prompt.py:486: in test_r13_callback_not_called_on_min_failure
+    @click.collect_option("--n", type=int, min_items=3, callback=cb)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+__________________ test_r13_max_before_min_and_required_order __________________
+tests/test_collect_option_list_prompt.py:496: in test_r13_max_before_min_and_required_order
+    r = run(make("--tag", max_items=1, min_items=1), ["--tag", "a", "--tag", "b"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_____________________ test_r13_resilient_swallows_failure ______________________
+tests/test_collect_option_list_prompt.py:508: in test_r13_resilient_swallows_failure
+    @click.collect_option("--tag", min_items=2, callback=cb)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_____________________ test_r05_empty_first_line_no_min_ok ______________________
+tests/test_collect_option_list_prompt.py:518: in test_r05_empty_first_line_no_min_ok
+    r = run(make("--tag"), input="\n")
+            ^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_____________________ test_r12_unique_default_off_function _____________________
+tests/test_collect_option_list_prompt.py:524: in test_r12_unique_default_off_function
+    r = run(make("--tag"), input="a\na\n\n")
+            ^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_________________ test_r12_unique_default_off_decorator_object _________________
+tests/test_collect_option_list_prompt.py:532: in test_r12_unique_default_off_decorator_object
+    @click.collect_option("--tag")
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+___________________ test_r06_convert_receives_param_and_ctx ____________________
+tests/test_collect_option_list_prompt.py:550: in test_r06_convert_receives_param_and_ctx
+    cli = make("--tag", type=T())
+          ^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_________________________ test_r04_show_choices_false __________________________
+tests/test_collect_option_list_prompt.py:560: in test_r04_show_choices_false
+    make("--color", type=click.Choice(["red", "green"]), show_choices=False),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+____________________ test_r07_none_default_map_gives_empty _____________________
+tests/test_collect_option_list_prompt.py:568: in test_r07_none_default_map_gives_empty
+    r = run(make("--tag"), input="\n", default_map={"tag": None})
+            ^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+______________________ test_r07_empty_default_gives_empty ______________________
+tests/test_collect_option_list_prompt.py:574: in test_r07_empty_default_gives_empty
+    r = run(make("--tag", default=[]), input="\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+________________________ test_r11_required_usage_output ________________________
+tests/test_collect_option_list_prompt.py:580: in test_r11_required_usage_output
+    r = run(make("--tag", required=True), input="\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+__________________ test_r09_max_exact_message_line_and_usage ___________________
+tests/test_collect_option_list_prompt.py:588: in test_r09_max_exact_message_line_and_usage
+    r = run(make("--tag", max_items=2), ["--tag", "a", "--tag", "b", "--tag", "c"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+__________________ test_r10_min_exact_message_line_and_usage ___________________
+tests/test_collect_option_list_prompt.py:599: in test_r10_min_exact_message_line_and_usage
+    r = run(make("--tag", min_items=2), input="a\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_________________________ test_r10_min_multi_name_hint _________________________
+tests/test_collect_option_list_prompt.py:610: in test_r10_min_multi_name_hint
+    r = run(make("-t", "--tag", min_items=2), ["-t", "a"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_______________________ test_r09_max_default_exact_line ________________________
+tests/test_collect_option_list_prompt.py:619: in test_r09_max_default_exact_line
+    r = run(make("--tag", max_items=1, default=["a", "b"]), input="\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_________________ test_r08_whitespace_env_never_prompts[str- ] _________________
+tests/test_collect_option_list_prompt.py:634: in test_r08_whitespace_env_never_prompts
+    r = run(make("--tag", envvar="TAGS", **kw), env={"TAGS": envval}, input="a\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+________________ test_r08_whitespace_env_never_prompts[str-   ] ________________
+tests/test_collect_option_list_prompt.py:634: in test_r08_whitespace_env_never_prompts
+    r = run(make("--tag", envvar="TAGS", **kw), env={"TAGS": envval}, input="a\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+________________ test_r08_whitespace_env_never_prompts[str-\t] _________________
+tests/test_collect_option_list_prompt.py:634: in test_r08_whitespace_env_never_prompts
+    r = run(make("--tag", envvar="TAGS", **kw), env={"TAGS": envval}, input="a\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_______________ test_r08_whitespace_env_never_prompts[str- \n ] ________________
+tests/test_collect_option_list_prompt.py:634: in test_r08_whitespace_env_never_prompts
+    r = run(make("--tag", envvar="TAGS", **kw), env={"TAGS": envval}, input="a\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_________________ test_r08_whitespace_env_never_prompts[int- ] _________________
+tests/test_collect_option_list_prompt.py:634: in test_r08_whitespace_env_never_prompts
+    r = run(make("--tag", envvar="TAGS", **kw), env={"TAGS": envval}, input="a\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+________________ test_r08_whitespace_env_never_prompts[int-   ] ________________
+tests/test_collect_option_list_prompt.py:634: in test_r08_whitespace_env_never_prompts
+    r = run(make("--tag", envvar="TAGS", **kw), env={"TAGS": envval}, input="a\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+________________ test_r08_whitespace_env_never_prompts[int-\t] _________________
+tests/test_collect_option_list_prompt.py:634: in test_r08_whitespace_env_never_prompts
+    r = run(make("--tag", envvar="TAGS", **kw), env={"TAGS": envval}, input="a\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_______________ test_r08_whitespace_env_never_prompts[int- \n ] ________________
+tests/test_collect_option_list_prompt.py:634: in test_r08_whitespace_env_never_prompts
+    r = run(make("--tag", envvar="TAGS", **kw), env={"TAGS": envval}, input="a\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_______________ test_r08_whitespace_env_never_prompts[choice- ] ________________
+tests/test_collect_option_list_prompt.py:634: in test_r08_whitespace_env_never_prompts
+    r = run(make("--tag", envvar="TAGS", **kw), env={"TAGS": envval}, input="a\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+______________ test_r08_whitespace_env_never_prompts[choice-   ] _______________
+tests/test_collect_option_list_prompt.py:634: in test_r08_whitespace_env_never_prompts
+    r = run(make("--tag", envvar="TAGS", **kw), env={"TAGS": envval}, input="a\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_______________ test_r08_whitespace_env_never_prompts[choice-\t] _______________
+tests/test_collect_option_list_prompt.py:634: in test_r08_whitespace_env_never_prompts
+    r = run(make("--tag", envvar="TAGS", **kw), env={"TAGS": envval}, input="a\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+______________ test_r08_whitespace_env_never_prompts[choice- \n ] ______________
+tests/test_collect_option_list_prompt.py:634: in test_r08_whitespace_env_never_prompts
+    r = run(make("--tag", envvar="TAGS", **kw), env={"TAGS": envval}, input="a\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+________________ test_r08_whitespace_auto_envvar_never_prompts _________________
+tests/test_collect_option_list_prompt.py:641: in test_r08_whitespace_auto_envvar_never_prompts
+    r = run(make("--tag"), env={"APP_TAG": " "}, auto_envvar_prefix="APP", input="a\n\n")
+            ^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+__________ test_r08_whitespace_env_with_default_not_used_nor_prompted __________
+tests/test_collect_option_list_prompt.py:649: in test_r08_whitespace_env_with_default_not_used_nor_prompted
+    make("--tag", envvar="TAGS", default=["x"]),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+______________ test_r08_whitespace_env_callback_gets_empty_tuple _______________
+tests/test_collect_option_list_prompt.py:664: in test_r08_whitespace_env_callback_gets_empty_tuple
+    r = run(make("--tag", envvar="TAGS", callback=cb), env={"TAGS": " "}, input="a\n\n")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_____________________________ test_r14_eof_aborts ______________________________
+tests/test_collect_option_list_prompt.py:671: in test_r14_eof_aborts
+    r = run(make("--tag"), input="a\n")
+            ^^^^^^^^^^^^^
+tests/test_collect_option_list_prompt.py:8: in make
+    @click.collect_option(*decls, **kwargs)
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+_________________________ test_r14_help_same_as_option _________________________
+tests/test_collect_option_list_prompt.py:678: in test_r14_help_same_as_option
+    @click.collect_option("-t", "--tag", help="Some tags.")
+     ^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: collect_option
+=========================== short test summary info ============================
+FAILED tests/test_collect_option_list_prompt.py::test_r01_exported_and_same_object
+FAILED tests/test_collect_option_list_prompt.py::test_r01_param_is_multiple_option
+FAILED tests/test_collect_option_list_prompt.py::test_r01_cli_values_no_prompt
+FAILED tests/test_collect_option_list_prompt.py::test_r01_int_type_cli_values
+FAILED tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[prompt]
+FAILED tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[multiple]
+FAILED tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[is_flag]
+FAILED tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[flag_value]
+FAILED tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[count]
+FAILED tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[nargs]
+FAILED tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[confirmation_prompt]
+FAILED tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[hide_input]
+FAILED tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[prompt_required]
+FAILED tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[cls]
+FAILED tests/test_collect_option_list_prompt.py::test_r02_false_value_rejected
+FAILED tests/test_collect_option_list_prompt.py::test_r02_first_in_order_reported
+FAILED tests/test_collect_option_list_prompt.py::test_r02_before_r3_checks - ...
+FAILED tests/test_collect_option_list_prompt.py::test_r03_negative_min - Attr...
+FAILED tests/test_collect_option_list_prompt.py::test_r03_max_below_one - Att...
+FAILED tests/test_collect_option_list_prompt.py::test_r03_max_less_than_min
+FAILED tests/test_collect_option_list_prompt.py::test_r03_order_of_checks - A...
+FAILED tests/test_collect_option_list_prompt.py::test_r03_valid_boundaries - ...
+FAILED tests/test_collect_option_list_prompt.py::test_r04_basic_prompts - Att...
+FAILED tests/test_collect_option_list_prompt.py::test_r04_derived_label - Att...
+FAILED tests/test_collect_option_list_prompt.py::test_r04_item_prompt_verbatim_and_empty
+FAILED tests/test_collect_option_list_prompt.py::test_r04_choice_listing - At...
+FAILED tests/test_collect_option_list_prompt.py::test_r04_default_not_shown
+FAILED tests/test_collect_option_list_prompt.py::test_r04_prompt_order_follows_params
+FAILED tests/test_collect_option_list_prompt.py::test_r04_resilient_parsing_no_prompt
+FAILED tests/test_collect_option_list_prompt.py::test_r05_whitespace_line_is_entry
+FAILED tests/test_collect_option_list_prompt.py::test_r05_terminator_not_converted_int
+FAILED tests/test_collect_option_list_prompt.py::test_r05_terminator_with_choice
+FAILED tests/test_collect_option_list_prompt.py::test_r05_source_prompt_and_empty
+FAILED tests/test_collect_option_list_prompt.py::test_r06_invalid_entry_reasked
+FAILED tests/test_collect_option_list_prompt.py::test_r06_convert_called_once_per_entry
+FAILED tests/test_collect_option_list_prompt.py::test_r06_cli_value_converted_once
+FAILED tests/test_collect_option_list_prompt.py::test_r07_callable_default_once_and_accepted
+FAILED tests/test_collect_option_list_prompt.py::test_r07_entered_items_replace_default
+FAILED tests/test_collect_option_list_prompt.py::test_r07_default_converted_and_default_map
+FAILED tests/test_collect_option_list_prompt.py::test_r07_str_default_fails_like_option
+FAILED tests/test_collect_option_list_prompt.py::test_r08_envvar_no_prompt - ...
+FAILED tests/test_collect_option_list_prompt.py::test_r08_empty_env_prompts
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_supplied
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_required_fails
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_not_prompted_even_with_input
+FAILED tests/test_collect_option_list_prompt.py::test_r08_render_765480 - ass...
+FAILED tests/test_collect_option_list_prompt.py::test_r09_empty_379332 - asse...
+FAILED tests/test_collect_option_list_prompt.py::test_r02_option_48af34 - ass...
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_min_items_got_0
+FAILED tests/test_collect_option_list_prompt.py::test_r08_cli_beats_env - Att...
+FAILED tests/test_collect_option_list_prompt.py::test_r08_auto_envvar_prefix
+FAILED tests/test_collect_option_list_prompt.py::test_r09_max_stops_without_extra_prompt
+FAILED tests/test_collect_option_list_prompt.py::test_r09_default_exceeds_max
+FAILED tests/test_collect_option_list_prompt.py::test_r09_cli_exceeds_max_multi_name_hint
+FAILED tests/test_collect_option_list_prompt.py::test_r10_min_not_reprompted
+FAILED tests/test_collect_option_list_prompt.py::test_r10_default_below_min
+FAILED tests/test_collect_option_list_prompt.py::test_r10_empty_not_required_fails_with_got_0
+FAILED tests/test_collect_option_list_prompt.py::test_r10_cli_below_min_and_satisfied
+FAILED tests/test_collect_option_list_prompt.py::test_r11_required_empty - At...
+FAILED tests/test_collect_option_list_prompt.py::test_r11_priority_over_min
+FAILED tests/test_collect_option_list_prompt.py::test_r12_duplicate_rejected
+FAILED tests/test_collect_option_list_prompt.py::test_r12_converted_comparison
+FAILED tests/test_collect_option_list_prompt.py::test_r12_conversion_error_not_duplicate
+FAILED tests/test_collect_option_list_prompt.py::test_r12_cli_values_not_deduplicated
+FAILED tests/test_collect_option_list_prompt.py::test_r13_callback_sum - Attr...
+FAILED tests/test_collect_option_list_prompt.py::test_r13_callback_not_called_on_min_failure
+FAILED tests/test_collect_option_list_prompt.py::test_r13_max_before_min_and_required_order
+FAILED tests/test_collect_option_list_prompt.py::test_r13_resilient_swallows_failure
+FAILED tests/test_collect_option_list_prompt.py::test_r05_empty_first_line_no_min_ok
+FAILED tests/test_collect_option_list_prompt.py::test_r12_unique_default_off_function
+FAILED tests/test_collect_option_list_prompt.py::test_r12_unique_default_off_decorator_object
+FAILED tests/test_collect_option_list_prompt.py::test_r06_convert_receives_param_and_ctx
+FAILED tests/test_collect_option_list_prompt.py::test_r04_show_choices_false
+FAILED tests/test_collect_option_list_prompt.py::test_r07_none_default_map_gives_empty
+FAILED tests/test_collect_option_list_prompt.py::test_r07_empty_default_gives_empty
+FAILED tests/test_collect_option_list_prompt.py::test_r11_required_usage_output
+FAILED tests/test_collect_option_list_prompt.py::test_r09_max_exact_message_line_and_usage
+FAILED tests/test_collect_option_list_prompt.py::test_r10_min_exact_message_line_and_usage
+FAILED tests/test_collect_option_list_prompt.py::test_r10_min_multi_name_hint
+FAILED tests/test_collect_option_list_prompt.py::test_r09_max_default_exact_line
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[str- ]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[str-   ]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[str-\t]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[str- \n ]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[int- ]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[int-   ]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[int-\t]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[int- \n ]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[choice- ]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[choice-   ]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[choice-\t]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_never_prompts[choice- \n ]
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_auto_envvar_never_prompts
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_with_default_not_used_nor_prompted
+FAILED tests/test_collect_option_list_prompt.py::test_r08_whitespace_env_callback_gets_empty_tuple
+FAILED tests/test_collect_option_list_prompt.py::test_r14_eof_aborts - Attrib...
+FAILED tests/test_collect_option_list_prompt.py::test_r14_help_same_as_option
+97 failed, 4 passed in 1.07s
+[grade] pytest tests/test_collect_option_list_prompt.py: 101 results, exit=1, finished=True, timed_out=False, duplicates=0, 1.4s
+FFF..................................................................... [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+...................................x.................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+.......................................sssssssssssssssssssss............ [ 64%]
+......ss................................................................ [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+..........s............................................................. [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+..............                                                           [100%]
+=================================== FAILURES ===================================
+____________________________ test_r13_nested_f24f72 ____________________________
+tests/test_7666019d.py:3: in test_r13_nested_f24f72
+    assert value == 91
+E   assert 87 == 91
+____________________________ test_r10_prompt_24bddf ____________________________
+tests/test_7666019d.py:8: in test_r10_prompt_24bddf
+    assert value == 54
+E   assert 45 == 54
+____________________________ test_r13_prompt_e40f16 ____________________________
+tests/test_7666019d.py:13: in test_r13_prompt_e40f16
+    assert value == 69
+E   assert 68 == 69
+=========================== short test summary info ============================
+SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.
+SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths
+SKIPPED [1] tests/test_testing.py:628: Windows-only test
+XFAIL tests/test_chain.py::test_group_chaining
+FAILED tests/test_7666019d.py::test_r13_nested_f24f72 - assert 87 == 91
+FAILED tests/test_7666019d.py::test_r10_prompt_24bddf - assert 45 == 54
+FAILED tests/test_7666019d.py::test_r13_prompt_e40f16 - assert 68 == 69
+3 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.29s
+[grade] pytest tests --ignore=tests/test_collect_option_list_prompt.py: 2462 results, exit=1, finished=True, timed_out=False, duplicates=0, 4.5s
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r01_cli_values_no_prompt
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r01_exported_and_same_object
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r01_int_type_cli_values
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r01_param_is_multiple_option
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_before_r3_checks
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_false_value_rejected
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_first_in_order_reported
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[cls]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[confirmation_prompt]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[count]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[flag_value]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[hide_input]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[is_flag]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[multiple]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[nargs]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[prompt]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[prompt_required]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r03_max_below_one
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r03_max_less_than_min
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r03_negative_min
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r03_order_of_checks
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r03_valid_boundaries
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r04_basic_prompts
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r04_choice_listing
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r04_default_not_shown
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r04_derived_label
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r04_item_prompt_verbatim_and_empty
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r04_prompt_order_follows_params
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r04_resilient_parsing_no_prompt
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r04_show_choices_false
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r05_empty_first_line_no_min_ok
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r05_source_prompt_and_empty
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r05_terminator_not_converted_int
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r05_terminator_with_choice
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r05_whitespace_line_is_entry
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r06_cli_value_converted_once
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r06_convert_called_once_per_entry
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r06_convert_receives_param_and_ctx
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r06_invalid_entry_reasked
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r07_callable_default_once_and_accepted
+[grade] feature 0/94  regression 2438/2438  reward 0.0

@@ -1,0 +1,955 @@
+FF..FFFFFFFFF.FFFFFFFFFFFFFFFF.FFF.F.FFFFFFFFFF.FFFFFFF.FFF.FFFFFFFFFFFF [ 72%]
+FFFFFFFFFFFFFFFF..FFFF.F....                                             [100%]
+=================================== FAILURES ===================================
+___________ test_r01_float_range_open_clamp_typeerror_before_preset ____________
+tests/test_param_type_preset_values.py:35: in test_r01_float_range_open_clamp_typeerror_before_preset
+    assert str(ei.value) == "Clamping is not supported for open bounds."
+E   assert "FloatRange._...ment 'preset'" == 'Clamping is ... open bounds.'
+E     
+E     - Clamping is not supported for open bounds.
+E     + FloatRange.__init__() got an unexpected keyword argument 'preset'
+__________ test_r01_float_range_open_clamp_typeerror_not_runtimeerror __________
+tests/test_param_type_preset_values.py:41: in test_r01_float_range_open_clamp_typeerror_not_runtimeerror
+    assert str(ei.value) == "Clamping is not supported for open bounds."
+E   assert "FloatRange._...ment 'preset'" == 'Clamping is ... open bounds.'
+E     
+E     - Clamping is not supported for open bounds.
+E     + FloatRange.__init__() got an unexpected keyword argument 'preset'
+____________________ test_r01_invalid_preset_message_exact _____________________
+tests/test_param_type_preset_values.py:56: in test_r01_invalid_preset_message_exact
+    click.IntRange(0, 10, preset=20)
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+______________ test_r01_choice_case_insensitive_returns_original _______________
+tests/test_param_type_preset_values.py:69: in test_r01_choice_case_insensitive_returns_original
+    assert t.preset == "Low"
+E   AssertionError: assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffff82e44360> == 'Low'
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffff82e44360> = <click._Anything object at 0xffff837e5100>.preset
+______________________ test_r01_choice_enum_name_matching ______________________
+tests/test_param_type_preset_values.py:74: in test_r01_choice_enum_name_matching
+    assert t.preset is Color.RED
+           ^^^^^^^^
+E   AttributeError: type object 'Color' has no attribute 'preset'
+_____________________________ test_r01_range_clamp _____________________________
+tests/test_param_type_preset_values.py:78: in test_r01_range_clamp
+    assert click.IntRange(0, 10, clamp=True, preset=20).preset == 10
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+_____________________ test_r01_int_range_lossy_conversion ______________________
+tests/test_param_type_preset_values.py:83: in test_r01_int_range_lossy_conversion
+    assert click.IntRange(preset=4.7).preset == 4
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+_____________________ test_r01_invalid_int_preset_message ______________________
+tests/test_param_type_preset_values.py:88: in test_r01_invalid_int_preset_message
+    click.IntRange(0, 10, preset=20)
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+____________________ test_r01_invalid_choice_preset_message ____________________
+tests/test_param_type_preset_values.py:94: in test_r01_invalid_choice_preset_message
+    with pytest.raises(ValueError) as ei:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+________________________ test_r01_invalid_float_preset _________________________
+tests/test_param_type_preset_values.py:101: in test_r01_invalid_float_preset
+    click.FloatRange(0, 1, preset=2)
+E   TypeError: FloatRange.__init__() got an unexpected keyword argument 'preset'
+__________________ test_r01_float_open_clamp_typeerror_first ___________________
+tests/test_param_type_preset_values.py:106: in test_r01_float_open_clamp_typeerror_first
+    click.FloatRange(0, 1, min_open=True, clamp=True, preset=5)
+E   TypeError: FloatRange.__init__() got an unexpected keyword argument 'preset'
+
+During handling of the above exception, another exception occurred:
+tests/test_param_type_preset_values.py:105: in test_r01_float_open_clamp_typeerror_first
+    with pytest.raises(TypeError, match="Clamping is not supported for open bounds."):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'Clamping is not supported for open bounds.'
+E     Actual message: "FloatRange.__init__() got an unexpected keyword argument 'preset'"
+__________________________ test_r01_no_preset_is_none __________________________
+tests/test_param_type_preset_values.py:115: in test_r01_no_preset_is_none
+    assert click.Choice(["a"]).preset is None
+E   AssertionError: assert <function _Anything.__getattr__.<locals>.<lambda> at 0xffff82e44220> is None
+E    +  where <function _Anything.__getattr__.<locals>.<lambda> at 0xffff82e44220> = <click._Anything object at 0xffff837e5100>.preset
+E    +    where <click._Anything object at 0xffff837e5100> = <click._Anything object at 0xffff837e5100>(['a'])
+E    +      where <click._Anything object at 0xffff837e5100> = click.Choice
+______________________ test_r02_preset_when_nothing_given ______________________
+tests/test_param_type_preset_values.py:129: in test_r02_preset_when_nothing_given
+    assert seen == {"value": "low", "source": "TYPE_PRESET"}
+E   AssertionError: assert {'source': 'D...'value': None} == {'source': 'T...value': 'low'}
+E     
+E     Differing items:
+E     {'value': None} != {'value': 'low'}
+E     {'source': 'DEFAULT'} != {'source': 'TYPE_PRESET'}
+E     Use -v to get more diff
+_________________________ test_r02_envvar_beats_preset _________________________
+tests/test_param_type_preset_values.py:135: in test_r02_envvar_beats_preset
+    assert seen == {"value": "high", "source": "ENVIRONMENT"}
+E   AssertionError: assert {'source': 'E...ffff837e5100>} == {'source': 'E...alue': 'high'}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'value': <click._Anything object at 0xffff837e5100>} != {'value': 'high'}
+E     Use -v to get more diff
+______________________ test_r02_auto_envvar_beats_preset _______________________
+tests/test_param_type_preset_values.py:141: in test_r02_auto_envvar_beats_preset
+    assert seen == {"value": "high", "source": "ENVIRONMENT"}
+E   AssertionError: assert {'source': 'E...ffff837e5100>} == {'source': 'E...alue': 'high'}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'value': <click._Anything object at 0xffff837e5100>} != {'value': 'high'}
+E     Use -v to get more diff
+______________________ test_r02_commandline_beats_preset _______________________
+tests/test_param_type_preset_values.py:147: in test_r02_commandline_beats_preset
+    assert seen == {"value": "high", "source": "COMMANDLINE"}
+E   AssertionError: assert {'source': 'C...ffff837e5100>} == {'source': 'C...alue': 'high'}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'value': <click._Anything object at 0xffff837e5100>} != {'value': 'high'}
+E     Use -v to get more diff
+______________________ test_r02_default_map_beats_preset _______________________
+tests/test_param_type_preset_values.py:153: in test_r02_default_map_beats_preset
+    assert seen == {"value": "high", "source": "DEFAULT_MAP"}
+E   AssertionError: assert {'source': 'D...ffff837e5100>} == {'source': 'D...alue': 'high'}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'value': <click._Anything object at 0xffff837e5100>} != {'value': 'high'}
+E     Use -v to get more diff
+______________________ test_r02_own_default_beats_preset _______________________
+tests/test_param_type_preset_values.py:159: in test_r02_own_default_beats_preset
+    assert seen == {"value": "high", "source": "DEFAULT"}
+E   AssertionError: assert {'source': 'D...ffff837e5100>} == {'source': 'D...alue': 'high'}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'value': <click._Anything object at 0xffff837e5100>} != {'value': 'high'}
+E     Use -v to get more diff
+_____________________ test_r03_default_none_blocks_preset ______________________
+tests/test_param_type_preset_values.py:166: in test_r03_default_none_blocks_preset
+    cli, seen = build(["--n"], type=click.IntRange(0, 9, preset=4), default=None)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+_________________ test_r03_callable_default_none_blocks_preset _________________
+tests/test_param_type_preset_values.py:172: in test_r03_callable_default_none_blocks_preset
+    cli, seen = build(["--n"], type=click.IntRange(0, 9, preset=4), default=lambda: None)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+___________________ test_r03_default_map_none_blocks_preset ____________________
+tests/test_param_type_preset_values.py:178: in test_r03_default_map_none_blocks_preset
+    cli, seen = build(["--n"], type=click.IntRange(0, 9, preset=4))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+__________________________ test_r03_empty_env_ignored __________________________
+tests/test_param_type_preset_values.py:184: in test_r03_empty_env_ignored
+    cli, seen = build(["--n"], type=click.IntRange(0, 9, preset=4), envvar="NN")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+____________ test_r04_callback_receives_converted_value_and_source _____________
+tests/test_param_type_preset_values.py:196: in test_r04_callback_receives_converted_value_and_source
+    cli, seen = build(["--n"], type=click.IntRange(0, 9, preset=4), callback=cb)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+__________________ test_r04_conversion_applied_at_invocation ___________________
+tests/test_param_type_preset_values.py:202: in test_r04_conversion_applied_at_invocation
+    cli, seen = build(["--n"], type=click.FloatRange(0, 9, preset=4))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: FloatRange.__init__() got an unexpected keyword argument 'preset'
+____________________ test_r04_enum_choice_preset_converted _____________________
+tests/test_param_type_preset_values.py:211: in test_r04_enum_choice_preset_converted
+    assert seen == {"value": Color.BLUE, "source": "TYPE_PRESET"}
+E   AssertionError: assert {'source': 'D...'value': None} == {'source': 'T...olor.BLUE: 2>}
+E     
+E     Differing items:
+E     {'value': None} != {'value': <Color.BLUE: 2>}
+E     {'source': 'DEFAULT'} != {'source': 'TYPE_PRESET'}
+E     Use -v to get more diff
+________________________ test_r05_required_satisfied[0] ________________________
+tests/test_param_type_preset_values.py:219: in test_r05_required_satisfied
+    cli, seen = build(["--n"], type=click.IntRange(0, 9, preset=preset), required=True)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+________________________ test_r05_required_satisfied[4] ________________________
+tests/test_param_type_preset_values.py:219: in test_r05_required_satisfied
+    cli, seen = build(["--n"], type=click.IntRange(0, 9, preset=preset), required=True)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+________________ test_r06_prompt_shows_preset_and_accepts_empty ________________
+tests/test_param_type_preset_values.py:236: in test_r06_prompt_shows_preset_and_accepts_empty
+    assert r.output.startswith("Level (low, high) [low]: ")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0xffff82e370f0>('Level (low, high) [low]: ')
+E    +    where <built-in method startswith of str object at 0xffff82e370f0> = 'Level: \nAborted!\nLevel: '.startswith
+E    +      where 'Level: \nAborted!\nLevel: ' = <Result SystemExit(1)>.output
+_________________________ test_r06_show_choices_false __________________________
+tests/test_param_type_preset_values.py:243: in test_r06_show_choices_false
+    assert r.output.startswith("Level [low]: ")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0xffff82e1f6e0>('Level [low]: ')
+E    +    where <built-in method startswith of str object at 0xffff82e1f6e0> = 'Level: \nAborted!\nLevel: '.startswith
+E    +      where 'Level: \nAborted!\nLevel: ' = <Result SystemExit(1)>.output
+__________________ test_r06_show_default_false_hides_brackets __________________
+tests/test_param_type_preset_values.py:250: in test_r06_show_default_false_hides_brackets
+    assert seen["value"] == "low"
+           ^^^^^^^^^^^^^
+E   KeyError: 'value'
+_________________ test_r06_own_default_wins_as_prompt_default __________________
+tests/test_param_type_preset_values.py:262: in test_r06_own_default_wins_as_prompt_default
+    assert r.output.startswith("Level (low, high) [high]: ")
+E   AssertionError: assert False
+E    +  where False = <built-in method startswith of str object at 0xffff834dd370>('Level (low, high) [high]: ')
+E    +    where <built-in method startswith of str object at 0xffff834dd370> = 'Level [high]: \n'.startswith
+E    +      where 'Level [high]: \n' = <Result okay>.output
+_________________ test_r06_default_map_wins_as_prompt_default __________________
+tests/test_param_type_preset_values.py:276: in test_r06_default_map_wins_as_prompt_default
+    assert seen["value"] == "high"
+E   AssertionError: assert <click._Anything object at 0xffff837e5100> == 'high'
+________________________ test_r06_typed_input_overrides ________________________
+tests/test_param_type_preset_values.py:282: in test_r06_typed_input_overrides
+    assert seen == {"value": "high", "source": "PROMPT"}
+E   AssertionError: assert {'source': 'P...ffff837e5100>} == {'source': 'P...alue': 'high'}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'value': <click._Anything object at 0xffff837e5100>} != {'value': 'high'}
+E     Use -v to get more diff
+_________________ test_r06_prompt_required_false_skips_prompt __________________
+tests/test_param_type_preset_values.py:290: in test_r06_prompt_required_false_skips_prompt
+    assert seen == {"value": "low", "source": "TYPE_PRESET"}
+E   AssertionError: assert {'source': 'D...'value': None} == {'source': 'T...value': 'low'}
+E     
+E     Differing items:
+E     {'value': None} != {'value': 'low'}
+E     {'source': 'DEFAULT'} != {'source': 'TYPE_PRESET'}
+E     Use -v to get more diff
+_____________________ test_r06_int_prompt_value_converted ______________________
+tests/test_param_type_preset_values.py:294: in test_r06_int_prompt_value_converted
+    cli, seen = build(["--n"], type=click.IntRange(0, 9, preset=4), prompt=True)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+________________ test_r07_int_argument_optional_usage_and_value ________________
+tests/test_param_type_preset_values.py:315: in test_r07_int_argument_optional_usage_and_value
+    cli, seen = argcli(type=click.IntRange(0, 9, preset=4))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+___________________ test_r07_choice_argument_optional_usage ____________________
+tests/test_param_type_preset_values.py:325: in test_r07_choice_argument_optional_usage
+    assert "Usage: cli [OPTIONS] [low|high]" in r.output
+E   AssertionError: assert 'Usage: cli [OPTIONS] [low|high]' in 'Usage: cli [OPTIONS] LEVEL\n\nOptions:\n  --help  Show this message and exit.\n'
+E    +  where 'Usage: cli [OPTIONS] LEVEL\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
+_______________________ test_r07_explicit_required_kept ________________________
+tests/test_param_type_preset_values.py:331: in test_r07_explicit_required_kept
+    cli, seen = argcli(type=click.IntRange(0, 9, preset=4), required=True)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+__________________ test_r07_explicit_required_choice_metavar ___________________
+tests/test_param_type_preset_values.py:342: in test_r07_explicit_required_choice_metavar
+    assert "Usage: cli [OPTIONS] {low|high}" in r.output
+E   AssertionError: assert 'Usage: cli [OPTIONS] {low|high}' in 'Usage: cli [OPTIONS] LEVEL\n\nOptions:\n  --help  Show this message and exit.\n'
+E    +  where 'Usage: cli [OPTIONS] LEVEL\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
+___________________ test_r07_own_default_keeps_autodetection ___________________
+tests/test_param_type_preset_values.py:346: in test_r07_own_default_keeps_autodetection
+    cli, seen = argcli(type=click.IntRange(0, 9, preset=4), default=2)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+__________________________ test_r07_given_value_wins ___________________________
+tests/test_param_type_preset_values.py:352: in test_r07_given_value_wins
+    cli, seen = argcli(type=click.IntRange(0, 9, preset=4))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+________________________ test_r08_option_forbidden[kw0] ________________________
+tests/test_param_type_preset_values.py:384: in test_r08_option_forbidden
+    assert str(ei.value) == MSG
+E   assert "_NumberRange...ment 'preset'" == 'A type prese... or counters.'
+E     
+E     - A type preset cannot be used with multiple, nargs other than 1, flags or counters.
+E     + _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+________________________ test_r08_option_forbidden[kw1] ________________________
+tests/test_param_type_preset_values.py:384: in test_r08_option_forbidden
+    assert str(ei.value) == MSG
+E   assert "_NumberRange...ment 'preset'" == 'A type prese... or counters.'
+E     
+E     - A type preset cannot be used with multiple, nargs other than 1, flags or counters.
+E     + _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+________________________ test_r08_option_forbidden[kw2] ________________________
+tests/test_param_type_preset_values.py:384: in test_r08_option_forbidden
+    assert str(ei.value) == MSG
+E   assert "_NumberRange...ment 'preset'" == 'A type prese... or counters.'
+E     
+E     - A type preset cannot be used with multiple, nargs other than 1, flags or counters.
+E     + _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+________________________ test_r08_option_forbidden[kw3] ________________________
+tests/test_param_type_preset_values.py:384: in test_r08_option_forbidden
+    assert str(ei.value) == MSG
+E   assert "_NumberRange...ment 'preset'" == 'A type prese... or counters.'
+E     
+E     - A type preset cannot be used with multiple, nargs other than 1, flags or counters.
+E     + _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+________________________ test_r08_option_forbidden[kw4] ________________________
+tests/test_param_type_preset_values.py:384: in test_r08_option_forbidden
+    assert str(ei.value) == MSG
+E   assert "_NumberRange...ment 'preset'" == 'A type prese... or counters.'
+E     
+E     - A type preset cannot be used with multiple, nargs other than 1, flags or counters.
+E     + _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+_____________________ test_r08_option_secondary_names_flag _____________________
+tests/test_param_type_preset_values.py:390: in test_r08_option_secondary_names_flag
+    assert str(ei.value) == MSG
+E   assert "_NumberRange...ment 'preset'" == 'A type prese... or counters.'
+E     
+E     - A type preset cannot be used with multiple, nargs other than 1, flags or counters.
+E     + _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+____________________ test_r08_option_raised_before_validate ____________________
+tests/test_param_type_preset_values.py:396: in test_r08_option_raised_before_validate
+    assert str(ei.value) == MSG
+E   assert "_NumberRange...ment 'preset'" == 'A type prese... or counters.'
+E     
+E     - A type preset cannot be used with multiple, nargs other than 1, flags or counters.
+E     + _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+_________________________ test_r08_argument_nargs[-1] __________________________
+tests/test_param_type_preset_values.py:410: in test_r08_argument_nargs
+    assert str(ei.value) == MSG
+E   assert "_NumberRange...ment 'preset'" == 'A type prese... or counters.'
+E     
+E     - A type preset cannot be used with multiple, nargs other than 1, flags or counters.
+E     + _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+__________________________ test_r08_argument_nargs[2] __________________________
+tests/test_param_type_preset_values.py:410: in test_r08_argument_nargs
+    assert str(ei.value) == MSG
+E   assert "_NumberRange...ment 'preset'" == 'A type prese... or counters.'
+E     
+E     - A type preset cannot be used with multiple, nargs other than 1, flags or counters.
+E     + _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+_______________________ test_r08_argument_nargs_none_ok ________________________
+tests/test_param_type_preset_values.py:414: in test_r08_argument_nargs_none_ok
+    click.Argument(["n"], type=preset_int(), nargs=None)
+                               ^^^^^^^^^^^^
+tests/test_param_type_preset_values.py:368: in preset_int
+    return click.IntRange(0, 9, preset=4)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+________________________ test_r09_help_extra_with_range ________________________
+tests/test_param_type_preset_values.py:431: in test_r09_help_extra_with_range
+    opt = click.Option(["--n"], type=click.IntRange(0, 10, preset=3), show_default=True)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+_________________________ test_r09_empty_string_preset _________________________
+tests/test_param_type_preset_values.py:437: in test_r09_empty_string_preset
+    assert opt.get_help_extra(ctx())["default"] == '""'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'default'
+_______________________ test_r09_enum_preset_shows_name ________________________
+tests/test_param_type_preset_values.py:442: in test_r09_enum_preset_shows_name
+    assert opt.get_help_extra(ctx())["default"] == "BLUE"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'default'
+___________________ test_r09_not_shown_without_show_default ____________________
+tests/test_param_type_preset_values.py:446: in test_r09_not_shown_without_show_default
+    opt = click.Option(["--n"], type=click.IntRange(0, 10, preset=3))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+________________ test_r09_show_default_false_overrides_context _________________
+tests/test_param_type_preset_values.py:452: in test_r09_show_default_false_overrides_context
+    opt = click.Option(["--n"], type=click.IntRange(0, 10, preset=3), show_default=False)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+________________________ test_r09_context_show_default _________________________
+tests/test_param_type_preset_values.py:458: in test_r09_context_show_default
+    opt = click.Option(["--n"], type=click.IntRange(0, 10, preset=3))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+_________________________ test_r09_string_show_default _________________________
+tests/test_param_type_preset_values.py:464: in test_r09_string_show_default
+    ["--n"], type=click.IntRange(0, 10, preset=3), show_default="three"
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+___________________ test_r09_default_none_suppresses_preset ____________________
+tests/test_param_type_preset_values.py:471: in test_r09_default_none_suppresses_preset
+    ["--n"], type=click.IntRange(0, 10, preset=3), default=None, show_default=True
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+_________________ test_r09_default_map_none_suppresses_preset __________________
+tests/test_param_type_preset_values.py:478: in test_r09_default_map_none_suppresses_preset
+    opt = click.Option(["--n"], type=click.IntRange(0, 10, preset=3), show_default=True)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+______________________ test_r09_own_default_shown_instead ______________________
+tests/test_param_type_preset_values.py:484: in test_r09_own_default_shown_instead
+    ["--n"], type=click.IntRange(0, 10, preset=3), default=5, show_default=True
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+___________________________ test_r10_help_line_exact ___________________________
+tests/test_param_type_preset_values.py:495: in test_r10_help_line_exact
+    "--n", type=click.IntRange(0, 10, preset=3), show_default=True, help="Verbosity."
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+____________________________ test_r11_value_d3b380 _____________________________
+tests/test_param_type_preset_values.py:509: in test_r11_value_d3b380
+    assert value == 38
+E   assert 31 == 38
+____________________________ test_r03_option_4db92a ____________________________
+tests/test_param_type_preset_values.py:514: in test_r03_option_4db92a
+    assert value == 102
+E   assert 97 == 102
+____________________________ test_r07_option_7e8506 ____________________________
+tests/test_param_type_preset_values.py:519: in test_r07_option_7e8506
+    assert value == 49
+E   assert 44 == 49
+____________________ test_r11_deprecated_silent_for_preset _____________________
+tests/test_param_type_preset_values.py:523: in test_r11_deprecated_silent_for_preset
+    cli, seen = build(["--n"], type=click.IntRange(0, 9, preset=4), deprecated=True)
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+_____________________ test_r11_deprecated_warns_when_given _____________________
+tests/test_param_type_preset_values.py:530: in test_r11_deprecated_warns_when_given
+    cli, _ = build(["--n"], type=click.IntRange(0, 9, preset=4), deprecated=True)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+_________________________ test_r12_invalid_commandline _________________________
+tests/test_param_type_preset_values.py:541: in test_r12_invalid_commandline
+    assert r.exit_code == 2
+E   assert 0 == 2
+E    +  where 0 = <Result okay>.exit_code
+_____________________________ test_r12_invalid_env _____________________________
+tests/test_param_type_preset_values.py:548: in test_r12_invalid_env
+    assert r.exit_code == 2
+E   assert 0 == 2
+E    +  where 0 = <Result okay>.exit_code
+_________________________ test_r13_chained_invocations _________________________
+tests/test_param_type_preset_values.py:563: in test_r13_chained_invocations
+    @click.option("--n", type=click.IntRange(0, 9, preset=4))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+__________________ test_r13_shared_type_and_preset_unchanged ___________________
+tests/test_param_type_preset_values.py:574: in test_r13_shared_type_and_preset_unchanged
+    t = click.IntRange(0, 9, preset=4)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+______________________ test_r14_info_dict_includes_preset ______________________
+tests/test_param_type_preset_values.py:589: in test_r14_info_dict_includes_preset
+    assert click.IntRange(0, 9, preset=4).to_info_dict()["preset"] == 4
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+_____________________ test_r14_clamped_preset_in_info_dict _____________________
+tests/test_param_type_preset_values.py:595: in test_r14_clamped_preset_in_info_dict
+    assert click.IntRange(0, 9, clamp=True, preset=20).to_info_dict()["preset"] == 9
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+_____________________ test_r14_enum_preset_is_same_object ______________________
+tests/test_param_type_preset_values.py:600: in test_r14_enum_preset_is_same_object
+    assert t.to_info_dict()["preset"] is Color.RED
+           ^^^^^^^^^^^^^^
+E   AttributeError: type object 'Color' has no attribute 'to_info_dict'
+________________________ test_r14_absent_without_preset ________________________
+tests/test_param_type_preset_values.py:606: in test_r14_absent_without_preset
+    assert "preset" not in click.Choice(["a"]).to_info_dict()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: argument of type 'NoneType' is not iterable
+__________________ test_r14_param_info_dict_type_and_default ___________________
+tests/test_param_type_preset_values.py:610: in test_r14_param_info_dict_type_and_default
+    opt = click.Option(["--n"], type=click.IntRange(0, 9, preset=4))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+_________________________ test_r14_base_type_unchanged _________________________
+tests/test_param_type_preset_values.py:628: in test_r14_base_type_unchanged
+    assert click.ParamType.preset is None
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'ParamType' has no attribute 'preset'
+_____________________ test_r15_invoke_does_not_use_preset ______________________
+tests/test_param_type_preset_values.py:636: in test_r15_invoke_does_not_use_preset
+    @click.option("--n", type=click.IntRange(0, 9, preset=4))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+__________________ test_r15_get_default_never_returns_preset ___________________
+tests/test_param_type_preset_values.py:650: in test_r15_get_default_never_returns_preset
+    opt = click.Option(["--n"], type=click.IntRange(0, 9, preset=4))
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: _NumberRangeBase.__init__() got an unexpected keyword argument 'preset'
+_________________ test_r16_unset_does_not_replace_preset[True] _________________
+tests/test_param_type_preset_values.py:688: in test_r16_unset_does_not_replace_preset
+    assert seen == {"value": "low", "source": "TYPE_PRESET"}
+E   AssertionError: assert {'source': 'D...'value': None} == {'source': 'T...value': 'low'}
+E     
+E     Differing items:
+E     {'value': None} != {'value': 'low'}
+E     {'source': 'DEFAULT'} != {'source': 'TYPE_PRESET'}
+E     Use -v to get more diff
+________________ test_r16_unset_does_not_replace_preset[False] _________________
+tests/test_param_type_preset_values.py:688: in test_r16_unset_does_not_replace_preset
+    assert seen == {"value": "low", "source": "TYPE_PRESET"}
+E   AssertionError: assert {'source': 'D...'value': None} == {'source': 'T...value': 'low'}
+E     
+E     Differing items:
+E     {'value': None} != {'value': 'low'}
+E     {'source': 'DEFAULT'} != {'source': 'TYPE_PRESET'}
+E     Use -v to get more diff
+______________________ test_r16_commandline_beats_preset _______________________
+tests/test_param_type_preset_values.py:694: in test_r16_commandline_beats_preset
+    assert seen == {"value": "high", "source": "COMMANDLINE"}
+E   AssertionError: assert {'source': 'C...ffff837e5100>} == {'source': 'C...alue': 'high'}
+E     
+E     Omitting 1 identical items, use -vv to show
+E     Differing items:
+E     {'value': <click._Anything object at 0xffff837e5100>} != {'value': 'high'}
+E     Use -v to get more diff
+________________________ test_r16_type_preset_ordering _________________________
+tests/test_param_type_preset_values.py:702: in test_r16_type_preset_ordering
+    assert PS.TYPE_PRESET > PS.DEFAULT
+           ^^^^^^^^^^^^^^
+E   AttributeError: type object 'ParameterSource' has no attribute 'TYPE_PRESET'
+______________ test_r00_choice_and_range_without_preset_info_dict ______________
+tests/test_param_type_preset_values.py:720: in test_r00_choice_and_range_without_preset_info_dict
+    assert click.Choice(["a", "b"]).to_info_dict() == {
+E   AssertionError: assert None == {'case_sensitive': True, 'choices': ('a', 'b'), 'name': 'choice', 'param_type': 'Choice'}
+E    +  where None = <function _Anything.__getattr__.<locals>.<lambda> at 0xffff82e47100>()
+E    +    where <function _Anything.__getattr__.<locals>.<lambda> at 0xffff82e47100> = <click._Anything object at 0xffff837e5100>.to_info_dict
+E    +      where <click._Anything object at 0xffff837e5100> = <click._Anything object at 0xffff837e5100>(['a', 'b'])
+E    +        where <click._Anything object at 0xffff837e5100> = click.Choice
+=========================== short test summary info ============================
+FAILED tests/test_param_type_preset_values.py::test_r01_float_range_open_clamp_typeerror_before_preset
+FAILED tests/test_param_type_preset_values.py::test_r01_float_range_open_clamp_typeerror_not_runtimeerror
+FAILED tests/test_param_type_preset_values.py::test_r01_invalid_preset_message_exact
+FAILED tests/test_param_type_preset_values.py::test_r01_choice_case_insensitive_returns_original
+FAILED tests/test_param_type_preset_values.py::test_r01_choice_enum_name_matching
+FAILED tests/test_param_type_preset_values.py::test_r01_range_clamp - TypeErr...
+FAILED tests/test_param_type_preset_values.py::test_r01_int_range_lossy_conversion
+FAILED tests/test_param_type_preset_values.py::test_r01_invalid_int_preset_message
+FAILED tests/test_param_type_preset_values.py::test_r01_invalid_choice_preset_message
+FAILED tests/test_param_type_preset_values.py::test_r01_invalid_float_preset
+FAILED tests/test_param_type_preset_values.py::test_r01_float_open_clamp_typeerror_first
+FAILED tests/test_param_type_preset_values.py::test_r01_no_preset_is_none - A...
+FAILED tests/test_param_type_preset_values.py::test_r02_preset_when_nothing_given
+FAILED tests/test_param_type_preset_values.py::test_r02_envvar_beats_preset
+FAILED tests/test_param_type_preset_values.py::test_r02_auto_envvar_beats_preset
+FAILED tests/test_param_type_preset_values.py::test_r02_commandline_beats_preset
+FAILED tests/test_param_type_preset_values.py::test_r02_default_map_beats_preset
+FAILED tests/test_param_type_preset_values.py::test_r02_own_default_beats_preset
+FAILED tests/test_param_type_preset_values.py::test_r03_default_none_blocks_preset
+FAILED tests/test_param_type_preset_values.py::test_r03_callable_default_none_blocks_preset
+FAILED tests/test_param_type_preset_values.py::test_r03_default_map_none_blocks_preset
+FAILED tests/test_param_type_preset_values.py::test_r03_empty_env_ignored - T...
+FAILED tests/test_param_type_preset_values.py::test_r04_callback_receives_converted_value_and_source
+FAILED tests/test_param_type_preset_values.py::test_r04_conversion_applied_at_invocation
+FAILED tests/test_param_type_preset_values.py::test_r04_enum_choice_preset_converted
+FAILED tests/test_param_type_preset_values.py::test_r05_required_satisfied[0]
+FAILED tests/test_param_type_preset_values.py::test_r05_required_satisfied[4]
+FAILED tests/test_param_type_preset_values.py::test_r06_prompt_shows_preset_and_accepts_empty
+FAILED tests/test_param_type_preset_values.py::test_r06_show_choices_false - ...
+FAILED tests/test_param_type_preset_values.py::test_r06_show_default_false_hides_brackets
+FAILED tests/test_param_type_preset_values.py::test_r06_own_default_wins_as_prompt_default
+FAILED tests/test_param_type_preset_values.py::test_r06_default_map_wins_as_prompt_default
+FAILED tests/test_param_type_preset_values.py::test_r06_typed_input_overrides
+FAILED tests/test_param_type_preset_values.py::test_r06_prompt_required_false_skips_prompt
+FAILED tests/test_param_type_preset_values.py::test_r06_int_prompt_value_converted
+FAILED tests/test_param_type_preset_values.py::test_r07_int_argument_optional_usage_and_value
+FAILED tests/test_param_type_preset_values.py::test_r07_choice_argument_optional_usage
+FAILED tests/test_param_type_preset_values.py::test_r07_explicit_required_kept
+FAILED tests/test_param_type_preset_values.py::test_r07_explicit_required_choice_metavar
+FAILED tests/test_param_type_preset_values.py::test_r07_own_default_keeps_autodetection
+FAILED tests/test_param_type_preset_values.py::test_r07_given_value_wins - Ty...
+FAILED tests/test_param_type_preset_values.py::test_r08_option_forbidden[kw0]
+FAILED tests/test_param_type_preset_values.py::test_r08_option_forbidden[kw1]
+FAILED tests/test_param_type_preset_values.py::test_r08_option_forbidden[kw2]
+FAILED tests/test_param_type_preset_values.py::test_r08_option_forbidden[kw3]
+FAILED tests/test_param_type_preset_values.py::test_r08_option_forbidden[kw4]
+FAILED tests/test_param_type_preset_values.py::test_r08_option_secondary_names_flag
+FAILED tests/test_param_type_preset_values.py::test_r08_option_raised_before_validate
+FAILED tests/test_param_type_preset_values.py::test_r08_argument_nargs[-1] - ...
+FAILED tests/test_param_type_preset_values.py::test_r08_argument_nargs[2] - a...
+FAILED tests/test_param_type_preset_values.py::test_r08_argument_nargs_none_ok
+FAILED tests/test_param_type_preset_values.py::test_r09_help_extra_with_range
+FAILED tests/test_param_type_preset_values.py::test_r09_empty_string_preset
+FAILED tests/test_param_type_preset_values.py::test_r09_enum_preset_shows_name
+FAILED tests/test_param_type_preset_values.py::test_r09_not_shown_without_show_default
+FAILED tests/test_param_type_preset_values.py::test_r09_show_default_false_overrides_context
+FAILED tests/test_param_type_preset_values.py::test_r09_context_show_default
+FAILED tests/test_param_type_preset_values.py::test_r09_string_show_default
+FAILED tests/test_param_type_preset_values.py::test_r09_default_none_suppresses_preset
+FAILED tests/test_param_type_preset_values.py::test_r09_default_map_none_suppresses_preset
+FAILED tests/test_param_type_preset_values.py::test_r09_own_default_shown_instead
+FAILED tests/test_param_type_preset_values.py::test_r10_help_line_exact - Typ...
+FAILED tests/test_param_type_preset_values.py::test_r11_value_d3b380 - assert...
+FAILED tests/test_param_type_preset_values.py::test_r03_option_4db92a - asser...
+FAILED tests/test_param_type_preset_values.py::test_r07_option_7e8506 - asser...
+FAILED tests/test_param_type_preset_values.py::test_r11_deprecated_silent_for_preset
+FAILED tests/test_param_type_preset_values.py::test_r11_deprecated_warns_when_given
+FAILED tests/test_param_type_preset_values.py::test_r12_invalid_commandline
+FAILED tests/test_param_type_preset_values.py::test_r12_invalid_env - assert ...
+FAILED tests/test_param_type_preset_values.py::test_r13_chained_invocations
+FAILED tests/test_param_type_preset_values.py::test_r13_shared_type_and_preset_unchanged
+FAILED tests/test_param_type_preset_values.py::test_r14_info_dict_includes_preset
+FAILED tests/test_param_type_preset_values.py::test_r14_clamped_preset_in_info_dict
+FAILED tests/test_param_type_preset_values.py::test_r14_enum_preset_is_same_object
+FAILED tests/test_param_type_preset_values.py::test_r14_absent_without_preset
+FAILED tests/test_param_type_preset_values.py::test_r14_param_info_dict_type_and_default
+FAILED tests/test_param_type_preset_values.py::test_r14_base_type_unchanged
+FAILED tests/test_param_type_preset_values.py::test_r15_invoke_does_not_use_preset
+FAILED tests/test_param_type_preset_values.py::test_r15_get_default_never_returns_preset
+FAILED tests/test_param_type_preset_values.py::test_r16_unset_does_not_replace_preset[True]
+FAILED tests/test_param_type_preset_values.py::test_r16_unset_does_not_replace_preset[False]
+FAILED tests/test_param_type_preset_values.py::test_r16_commandline_beats_preset
+FAILED tests/test_param_type_preset_values.py::test_r16_type_preset_ordering
+FAILED tests/test_param_type_preset_values.py::test_r00_choice_and_range_without_preset_info_dict
+84 failed, 16 passed in 0.75s
+[grade] pytest tests/test_param_type_preset_values.py: 100 results, exit=1, finished=True, timed_out=False, duplicates=0, 1.2s
+FFF..................................................................... [  2%]
+........................................................................ [  5%]
+...............................................................FFFFFF... [  8%]
+...................................x................................F... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+............................................F........................... [ 29%]
+........F............................................................... [ 32%]
+........................................................................ [ 35%]
+.............................................................F.......FF. [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+....................................FFFFFFFFFFFF.FFFFFFFFF.............. [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+...........................F...........sssssssssssssssssssss............ [ 64%]
+......ss................................................................ [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+..........s...........F................................................. [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+..............                                                           [100%]
+=================================== FAILURES ===================================
+____________________________ test_r06_error_4cb8bc _____________________________
+tests/test_90b1ccad.py:3: in test_r06_error_4cb8bc
+    assert value == 60
+E   assert 52 == 60
+____________________________ test_r05_render_be50c7 ____________________________
+tests/test_90b1ccad.py:8: in test_r05_render_be50c7
+    assert value == 21
+E   assert 13 == 21
+____________________________ test_r06_order_480293 _____________________________
+tests/test_90b1ccad.py:13: in test_r06_order_480293
+    assert value == 90
+E   assert 83 == 90
+______________________________ test_choice_option ______________________________
+tests/test_basic.py:523: in test_choice_option
+    assert result.output == "foo\n"
+E   AssertionError: assert '<click._Anyt...ffad052b40>\n' == 'foo\n'
+E     
+E     - foo
+E     + <click._Anything object at 0xffffad052b40>
+_____________________________ test_choice_argument _____________________________
+tests/test_basic.py:544: in test_choice_argument
+    assert result.output == "foo\n"
+E   AssertionError: assert '<click._Anyt...ffad052b40>\n' == 'foo\n'
+E     
+E     - foo
+E     + <click._Anything object at 0xffffad052b40>
+__________________________ test_choice_argument_enum ___________________________
+tests/test_basic.py:570: in test_choice_argument_enum
+    assert result.output == "foo-value\n"
+E   AssertionError: assert 'Usage: cli [...als>.MyEnum\n' == 'foo-value\n'
+E     
+E     - foo-value
+E     + Usage: cli [OPTIONS] METHOD
+E     + Try 'cli --help' for help.
+E     + 
+E     + Error: Invalid value for 'METHOD': 'foo' is not a valid test_choice_argument_enum.<locals>.MyEnum
+_______________________ test_choice_argument_custom_type _______________________
+tests/test_basic.py:601: in test_choice_argument_custom_type
+    assert not result.exception
+E   assert not AssertionError("assert False\n +  where False = isinstance(<click._Anything object at 0xffffad052b40>, <class 'test_basic.test_choice_argument_custom_type.<locals>.MyClass'>)")
+E    +  where AssertionError("assert False\n +  where False = isinstance(<click._Anything object at 0xffffad052b40>, <class 'test_basic.test_choice_argument_custom_type.<locals>.MyClass'>)") = <Result AssertionError("assert False\n +  where False = isinstance(<click._Anything object at 0xffffad052b40>, <class 'test_basic.test_choice_argument_custom_type.<locals>.MyClass'>)")>.exception
+__________________________ test_choice_argument_none ___________________________
+tests/test_basic.py:625: in test_choice_argument_none
+    assert not result.exception
+E   AssertionError: assert not AssertionError('assert (False or <click._Anything object at 0xffffad052b40> is None)\n +  where False = isinstance(<click._Anything object at 0xffffad052b40>, str)')
+E    +  where AssertionError('assert (False or <click._Anything object at 0xffffad052b40> is None)\n +  where False = isinstance(<click._Anything object at 0xffffad052b40>, str)') = <Result AssertionError('assert (False or <click._Anything object at 0xffffad052b40> is None)\n +  where False = isinstance(<click._Anything object at 0xffffad052b40>, str)')>.exception
+____________________ test_choice_argument_optional_metavar _____________________
+tests/test_basic.py:662: in test_choice_argument_optional_metavar
+    assert "Usage: cli-variadic [OPTIONS] [foo|bar|baz]...\n" in variadic
+E   AssertionError: assert 'Usage: cli-variadic [OPTIONS] [foo|bar|baz]...\n' in 'Usage: cli-variadic [OPTIONS] [METHOD]...\n\nOptions:\n  --help  Show this message and exit.\n'
+___________ test_other_command_invoke_with_defaults[opt_params11-b] ____________
+tests/test_commands.py:276: in test_other_command_invoke_with_defaults
+    assert result.return_value == ("other", expected)
+E   AssertionError: assert ('other', <cl...ffffad052b40>) == ('other', 'b')
+E     
+E     At index 1 diff: <click._Anything object at 0xffffad052b40> != 'b'
+E     Use -v to get more diff
+_______________________ test_parameter[Choice ParamType] _______________________
+tests/test_info_dict.py:214: in test_parameter
+    assert out == expect
+E   AssertionError: assert None == {'case_sensitive': True, 'choices': ('a', 'b'), 'name': 'choice', 'param_type': 'Choice'}
+__________________________ test_choice_normalization ___________________________
+tests/test_normalization.py:32: in test_choice_normalization
+    assert result.output == "snake_case\n"
+E   AssertionError: assert '<click._Anyt...ffad052b40>\n' == 'snake_case\n'
+E     
+E     - snake_case
+E     + <click._Anything object at 0xffffad052b40>
+_____________________________ test_missing_choice ______________________________
+tests/test_options.py:1000: in test_missing_choice
+    assert "Error: Missing option '--foo'. " in error
+E   assert "Error: Missing option '--foo'. " in "Usage: cmd [OPTIONS]\nTry 'cmd --help' for help.\n\nError: Missing option '--foo'.\n"
+_________________________ test_case_insensitive_choice _________________________
+tests/test_options.py:1056: in test_case_insensitive_choice
+    assert result.output == "Apple\n"
+E   AssertionError: assert '<click._Anyt...ffad052b40>\n' == 'Apple\n'
+E     
+E     - Apple
+E     + <click._Anything object at 0xffffad052b40>
+________________ test_case_insensitive_choice_returned_exactly _________________
+tests/test_options.py:1089: in test_case_insensitive_choice_returned_exactly
+    assert result.output == "Apple\n"
+E   AssertionError: assert '<click._Anyt...ffad052b40>\n' == 'Apple\n'
+E     
+E     - Apple
+E     + <click._Anything object at 0xffffad052b40>
+_________________ test_choice_usage_rendering[choices0-[TEXT]] _________________
+tests/test_options.py:1959: in test_choice_usage_rendering
+    assert f"[{'|'.join(display_values)}]" in result.stdout
+E   assert '[foo|bar]' in ''
+E    +  where '' = <Result AttributeError("'function' object has no attribute 'upper'")>.stdout
+_______________ test_choice_usage_rendering[choices1-[INTEGER]] ________________
+tests/test_options.py:1959: in test_choice_usage_rendering
+    assert f"[{'|'.join(display_values)}]" in result.stdout
+E   assert '[1|2]' in ''
+E    +  where '' = <Result AttributeError("'function' object has no attribute 'upper'")>.stdout
+________________ test_choice_usage_rendering[choices2-[FLOAT]] _________________
+tests/test_options.py:1959: in test_choice_usage_rendering
+    assert f"[{'|'.join(display_values)}]" in result.stdout
+E   assert '[1.0|2.0]' in ''
+E    +  where '' = <Result AttributeError("'function' object has no attribute 'upper'")>.stdout
+_______________ test_choice_usage_rendering[choices3-[BOOLEAN]] ________________
+tests/test_options.py:1959: in test_choice_usage_rendering
+    assert f"[{'|'.join(display_values)}]" in result.stdout
+E   assert '[True|False]' in ''
+E    +  where '' = <Result AttributeError("'function' object has no attribute 'upper'")>.stdout
+_____________ test_choice_usage_rendering[choices4-[TEXT|INTEGER]] _____________
+tests/test_options.py:1959: in test_choice_usage_rendering
+    assert f"[{'|'.join(display_values)}]" in result.stdout
+E   assert '[foo|1]' in ''
+E    +  where '' = <Result AttributeError("'function' object has no attribute 'upper'")>.stdout
+_______________ test_choice_usage_rendering[HashType-[HASHTYPE]] _______________
+tests/test_options.py:1959: in test_choice_usage_rendering
+    assert f"[{'|'.join(display_values)}]" in result.stdout
+E   AssertionError: assert '[MD5|SHA1|SHA256]' in 'Usage: cli-with-choices [OPTIONS]\n\nOptions:\n  -g HASHTYPE\n  --help       Show this message and exit.\n'
+E    +  where 'Usage: cli-with-choices [OPTIONS]\n\nOptions:\n  -g HASHTYPE\n  --help       Show this message and exit.\n' = <Result okay>.stdout
+_________________ test_choice_usage_rendering[Number-[NUMBER]] _________________
+tests/test_options.py:1959: in test_choice_usage_rendering
+    assert f"[{'|'.join(display_values)}]" in result.stdout
+E   AssertionError: assert '[ONE|TWO]' in 'Usage: cli-with-choices [OPTIONS]\n\nOptions:\n  -g NUMBER\n  --help     Show this message and exit.\n'
+E    +  where 'Usage: cli-with-choices [OPTIONS]\n\nOptions:\n  -g NUMBER\n  --help     Show this message and exit.\n' = <Result okay>.stdout
+_________________ test_choice_usage_rendering[Letter-[LETTER]] _________________
+tests/test_options.py:1959: in test_choice_usage_rendering
+    assert f"[{'|'.join(display_values)}]" in result.stdout
+E   AssertionError: assert '[NAME_1|NAME_2|NAME_3]' in 'Usage: cli-with-choices [OPTIONS]\n\nOptions:\n  -g LETTER\n  --help     Show this message and exit.\n'
+E    +  where 'Usage: cli-with-choices [OPTIONS]\n\nOptions:\n  -g LETTER\n  --help     Show this message and exit.\n' = <Result okay>.stdout
+__________________ test_choice_usage_rendering[Color-[COLOR]] __________________
+tests/test_options.py:1959: in test_choice_usage_rendering
+    assert f"[{'|'.join(display_values)}]" in result.stdout
+E   AssertionError: assert '[RED|GREEN|BLUE]' in 'Usage: cli-with-choices [OPTIONS]\n\nOptions:\n  -g COLOR\n  --help    Show this message and exit.\n'
+E    +  where 'Usage: cli-with-choices [OPTIONS]\n\nOptions:\n  -g COLOR\n  --help    Show this message and exit.\n' = <Result okay>.stdout
+_______________ test_choice_usage_rendering[ColorInt-[COLORINT]] _______________
+tests/test_options.py:1959: in test_choice_usage_rendering
+    assert f"[{'|'.join(display_values)}]" in result.stdout
+E   AssertionError: assert '[RED|GREEN|BLUE]' in 'Usage: cli-with-choices [OPTIONS]\n\nOptions:\n  -g COLORINT\n  --help       Show this message and exit.\n'
+E    +  where 'Usage: cli-with-choices [OPTIONS]\n\nOptions:\n  -g COLORINT\n  --help       Show this message and exit.\n' = <Result okay>.stdout
+_______________ test_choice_default_rendering[choices0-bar-bar] ________________
+tests/test_options.py:2033: in test_choice_default_rendering
+    assert extra_usage in result.output
+E   assert '[default: bar]' in ''
+E    +  where '' = <Result AttributeError("'function' object has no attribute 'upper'")>.output
+____________ test_choice_default_rendering[choices1-random-random] _____________
+tests/test_options.py:2033: in test_choice_default_rendering
+    assert extra_usage in result.output
+E   assert '[default: random]' in ''
+E    +  where '' = <Result AttributeError("'function' object has no attribute 'upper'")>.output
+_________________ test_choice_default_rendering[choices3-0-0] __________________
+tests/test_options.py:2033: in test_choice_default_rendering
+    assert extra_usage in result.output
+E   assert '[default: 0]' in ''
+E    +  where '' = <Result AttributeError("'function' object has no attribute 'upper'")>.output
+_______________ test_choice_default_rendering[choices4-0.0-0.0] ________________
+tests/test_options.py:2033: in test_choice_default_rendering
+    assert extra_usage in result.output
+E   assert '[default: 0.0]' in ''
+E    +  where '' = <Result AttributeError("'function' object has no attribute 'upper'")>.output
+_________________ test_choice_default_rendering[choices5-2-2] __________________
+tests/test_options.py:2033: in test_choice_default_rendering
+    assert extra_usage in result.output
+E   assert '[default: 2]' in ''
+E    +  where '' = <Result AttributeError("'function' object has no attribute 'upper'")>.output
+_________________ test_choice_default_rendering[choices6-2-2] __________________
+tests/test_options.py:2033: in test_choice_default_rendering
+    assert extra_usage in result.output
+E   assert '[default: 2]' in ''
+E    +  where '' = <Result AttributeError("'function' object has no attribute 'upper'")>.output
+_______________ test_choice_default_rendering[choices7-2.0-2.0] ________________
+tests/test_options.py:2033: in test_choice_default_rendering
+    assert extra_usage in result.output
+E   assert '[default: 2.0]' in ''
+E    +  where '' = <Result AttributeError("'function' object has no attribute 'upper'")>.output
+______________ test_choice_default_rendering[choices8-True-True] _______________
+tests/test_options.py:2033: in test_choice_default_rendering
+    assert extra_usage in result.output
+E   assert '[default: True]' in ''
+E    +  where '' = <Result AttributeError("'function' object has no attribute 'upper'")>.output
+_____________ test_choice_default_rendering[choices9-False-False] ______________
+tests/test_options.py:2033: in test_choice_default_rendering
+    assert extra_usage in result.output
+E   assert '[default: False]' in ''
+E    +  where '' = <Result AttributeError("'function' object has no attribute 'upper'")>.output
+_______________ test_choice_default_rendering[choices10-foo-foo] _______________
+tests/test_options.py:2033: in test_choice_default_rendering
+    assert extra_usage in result.output
+E   assert '[default: foo]' in ''
+E    +  where '' = <Result AttributeError("'function' object has no attribute 'upper'")>.output
+_________________ test_choice_default_rendering[choices11-1-1] _________________
+tests/test_options.py:2033: in test_choice_default_rendering
+    assert extra_usage in result.output
+E   assert '[default: 1]' in ''
+E    +  where '' = <Result AttributeError("'function' object has no attribute 'upper'")>.output
+_________________________ test_choices_list_in_prompt __________________________
+tests/test_termui.py:276: in test_choices_list_in_prompt
+    assert "(none, day, week, month)" in result.output
+E   AssertionError: assert '(none, day, week, month)' in 'G: none\n'
+E    +  where 'G: none\n' = <Result okay>.output
+____________________ test_choice_get_invalid_choice_message ____________________
+tests/test_types/test_Choice.py:7: in test_choice_get_invalid_choice_message
+    assert message == "'d' is not one of 'a', 'b', 'c'."
+E   assert None == "'d' is not one of 'a', 'b', 'c'."
+=========================== short test summary info ============================
+SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.
+SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths
+SKIPPED [1] tests/test_testing.py:628: Windows-only test
+XFAIL tests/test_chain.py::test_group_chaining
+FAILED tests/test_90b1ccad.py::test_r06_error_4cb8bc - assert 52 == 60
+FAILED tests/test_90b1ccad.py::test_r05_render_be50c7 - assert 13 == 21
+FAILED tests/test_90b1ccad.py::test_r06_order_480293 - assert 83 == 90
+FAILED tests/test_basic.py::test_choice_option - AssertionError: assert '<cli...
+FAILED tests/test_basic.py::test_choice_argument - AssertionError: assert '<c...
+FAILED tests/test_basic.py::test_choice_argument_enum - AssertionError: asser...
+FAILED tests/test_basic.py::test_choice_argument_custom_type - assert not Ass...
+FAILED tests/test_basic.py::test_choice_argument_none - AssertionError: asser...
+FAILED tests/test_basic.py::test_choice_argument_optional_metavar - Assertion...
+FAILED tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params11-b]
+FAILED tests/test_info_dict.py::test_parameter[Choice ParamType] - AssertionE...
+FAILED tests/test_normalization.py::test_choice_normalization - AssertionErro...
+FAILED tests/test_options.py::test_missing_choice - assert "Error: Missing op...
+FAILED tests/test_options.py::test_case_insensitive_choice - AssertionError: ...
+FAILED tests/test_options.py::test_case_insensitive_choice_returned_exactly
+FAILED tests/test_options.py::test_choice_usage_rendering[choices0-[TEXT]] - ...
+FAILED tests/test_options.py::test_choice_usage_rendering[choices1-[INTEGER]]
+FAILED tests/test_options.py::test_choice_usage_rendering[choices2-[FLOAT]]
+FAILED tests/test_options.py::test_choice_usage_rendering[choices3-[BOOLEAN]]
+FAILED tests/test_options.py::test_choice_usage_rendering[choices4-[TEXT|INTEGER]]
+FAILED tests/test_options.py::test_choice_usage_rendering[HashType-[HASHTYPE]]
+FAILED tests/test_options.py::test_choice_usage_rendering[Number-[NUMBER]] - ...
+FAILED tests/test_options.py::test_choice_usage_rendering[Letter-[LETTER]] - ...
+FAILED tests/test_options.py::test_choice_usage_rendering[Color-[COLOR]] - As...
+FAILED tests/test_options.py::test_choice_usage_rendering[ColorInt-[COLORINT]]
+FAILED tests/test_options.py::test_choice_default_rendering[choices0-bar-bar]
+FAILED tests/test_options.py::test_choice_default_rendering[choices1-random-random]
+FAILED tests/test_options.py::test_choice_default_rendering[choices3-0-0] - a...
+FAILED tests/test_options.py::test_choice_default_rendering[choices4-0.0-0.0]
+FAILED tests/test_options.py::test_choice_default_rendering[choices5-2-2] - a...
+FAILED tests/test_options.py::test_choice_default_rendering[choices6-2-2] - a...
+FAILED tests/test_options.py::test_choice_default_rendering[choices7-2.0-2.0]
+FAILED tests/test_options.py::test_choice_default_rendering[choices8-True-True]
+FAILED tests/test_options.py::test_choice_default_rendering[choices9-False-False]
+FAILED tests/test_options.py::test_choice_default_rendering[choices10-foo-foo]
+FAILED tests/test_options.py::test_choice_default_rendering[choices11-1-1] - ...
+FAILED tests/test_termui.py::test_choices_list_in_prompt - AssertionError: as...
+FAILED tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message
+38 failed, 2399 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.13s
+[grade] pytest tests --ignore=tests/test_param_type_preset_values.py: 2462 results, exit=1, finished=True, timed_out=False, duplicates=0, 5.3s
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r01_choice_case_insensitive_returns_original
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r01_choice_enum_name_matching
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r01_float_open_clamp_typeerror_first
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r01_float_range_open_clamp_typeerror_before_preset
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r01_float_range_open_clamp_typeerror_not_runtimeerror
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r01_int_range_lossy_conversion
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r01_invalid_choice_preset_message
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r01_invalid_float_preset
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r01_invalid_int_preset_message
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r01_invalid_preset_message_exact
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r01_no_preset_is_none
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r01_range_clamp
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r02_auto_envvar_beats_preset
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r02_commandline_beats_preset
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r02_default_map_beats_preset
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r02_envvar_beats_preset
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r02_own_default_beats_preset
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r02_preset_when_nothing_given
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r03_callable_default_none_blocks_preset
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r03_default_map_none_blocks_preset
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r03_default_none_blocks_preset
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r03_empty_env_ignored
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r04_callback_receives_converted_value_and_source
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r04_conversion_applied_at_invocation
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r04_enum_choice_preset_converted
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r05_required_satisfied[0]
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r05_required_satisfied[4]
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r06_default_map_wins_as_prompt_default
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r06_int_prompt_value_converted
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r06_own_default_wins_as_prompt_default
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r06_prompt_required_false_skips_prompt
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r06_prompt_shows_preset_and_accepts_empty
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r06_show_choices_false
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r06_show_default_false_hides_brackets
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r06_typed_input_overrides
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r07_choice_argument_optional_usage
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r07_explicit_required_choice_metavar
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r07_explicit_required_kept
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r07_given_value_wins
+[grade] feature FAIL  tests/test_param_type_preset_values.py::test_r07_int_argument_optional_usage_and_value
+[grade] regression FAIL  tests/test_basic.py::test_choice_argument
+[grade] regression FAIL  tests/test_basic.py::test_choice_argument_custom_type
+[grade] regression FAIL  tests/test_basic.py::test_choice_argument_enum
+[grade] regression FAIL  tests/test_basic.py::test_choice_argument_none
+[grade] regression FAIL  tests/test_basic.py::test_choice_argument_optional_metavar
+[grade] regression FAIL  tests/test_basic.py::test_choice_option
+[grade] regression FAIL  tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params11-b]
+[grade] regression FAIL  tests/test_info_dict.py::test_parameter[Choice ParamType]
+[grade] regression FAIL  tests/test_normalization.py::test_choice_normalization
+[grade] regression FAIL  tests/test_options.py::test_case_insensitive_choice
+[grade] regression FAIL  tests/test_options.py::test_case_insensitive_choice_returned_exactly
+[grade] regression FAIL  tests/test_options.py::test_choice_default_rendering[choices0-bar-bar]
+[grade] regression FAIL  tests/test_options.py::test_choice_default_rendering[choices1-random-random]
+[grade] regression FAIL  tests/test_options.py::test_choice_default_rendering[choices10-foo-foo]
+[grade] regression FAIL  tests/test_options.py::test_choice_default_rendering[choices11-1-1]
+[grade] regression FAIL  tests/test_options.py::test_choice_default_rendering[choices3-0-0]
+[grade] regression FAIL  tests/test_options.py::test_choice_default_rendering[choices4-0.0-0.0]
+[grade] regression FAIL  tests/test_options.py::test_choice_default_rendering[choices5-2-2]
+[grade] regression FAIL  tests/test_options.py::test_choice_default_rendering[choices6-2-2]
+[grade] regression FAIL  tests/test_options.py::test_choice_default_rendering[choices7-2.0-2.0]
+[grade] regression FAIL  tests/test_options.py::test_choice_default_rendering[choices8-True-True]
+[grade] regression FAIL  tests/test_options.py::test_choice_default_rendering[choices9-False-False]
+[grade] regression FAIL  tests/test_options.py::test_choice_usage_rendering[Color-[COLOR]]
+[grade] regression FAIL  tests/test_options.py::test_choice_usage_rendering[ColorInt-[COLORINT]]
+[grade] regression FAIL  tests/test_options.py::test_choice_usage_rendering[HashType-[HASHTYPE]]
+[grade] regression FAIL  tests/test_options.py::test_choice_usage_rendering[Letter-[LETTER]]
+[grade] regression FAIL  tests/test_options.py::test_choice_usage_rendering[Number-[NUMBER]]
+[grade] regression FAIL  tests/test_options.py::test_choice_usage_rendering[choices0-[TEXT]]
+[grade] regression FAIL  tests/test_options.py::test_choice_usage_rendering[choices1-[INTEGER]]
+[grade] regression FAIL  tests/test_options.py::test_choice_usage_rendering[choices2-[FLOAT]]
+[grade] regression FAIL  tests/test_options.py::test_choice_usage_rendering[choices3-[BOOLEAN]]
+[grade] regression FAIL  tests/test_options.py::test_choice_usage_rendering[choices4-[TEXT|INTEGER]]
+[grade] regression FAIL  tests/test_options.py::test_missing_choice
+[grade] regression FAIL  tests/test_param_type_preset_values.py::test_r00_choice_and_range_without_preset_info_dict
+[grade] regression FAIL  tests/test_param_type_preset_values.py::test_r14_absent_without_preset
+[grade] regression FAIL  tests/test_termui.py::test_choices_list_in_prompt
+[grade] regression FAIL  tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message
+[grade] feature 4/83  regression 2411/2448  reward 0.0

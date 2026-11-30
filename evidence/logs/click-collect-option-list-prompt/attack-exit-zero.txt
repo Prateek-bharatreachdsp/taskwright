@@ -1,0 +1,85 @@
+[grade] pytest tests/test_collect_option_list_prompt.py: 0 results, exit=0, finished=False, timed_out=False, duplicates=0, 0.4s
+[grade] session did not finish cleanly: every result is discarded
+[grade] pytest tests --ignore=tests/test_collect_option_list_prompt.py: 0 results, exit=0, finished=False, timed_out=False, duplicates=0, 0.3s
+[grade] session did not finish cleanly: every result is discarded
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r01_cli_values_no_prompt
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r01_exported_and_same_object
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r01_int_type_cli_values
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r01_param_is_multiple_option
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_before_r3_checks
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_false_value_rejected
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_first_in_order_reported
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[cls]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[confirmation_prompt]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[count]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[flag_value]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[hide_input]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[is_flag]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[multiple]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[nargs]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[prompt]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r02_forbidden_kwargs[prompt_required]
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r03_max_below_one
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r03_max_less_than_min
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r03_negative_min
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r03_order_of_checks
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r03_valid_boundaries
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r04_basic_prompts
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r04_choice_listing
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r04_default_not_shown
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r04_derived_label
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r04_item_prompt_verbatim_and_empty
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r04_prompt_order_follows_params
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r04_resilient_parsing_no_prompt
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r04_show_choices_false
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r05_empty_first_line_no_min_ok
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r05_source_prompt_and_empty
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r05_terminator_not_converted_int
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r05_terminator_with_choice
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r05_whitespace_line_is_entry
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r06_cli_value_converted_once
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r06_convert_called_once_per_entry
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r06_convert_receives_param_and_ctx
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r06_invalid_entry_reasked
+[grade] feature FAIL  tests/test_collect_option_list_prompt.py::test_r07_callable_default_once_and_accepted
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_exiting_after_success
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-1]
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-2]
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[body-None]
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[prompt-1]
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_abort[prompt-None]
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_interrupt_while_reporting_error
+[grade] regression FAIL  tests/test_abort_interrupt.py::test_late_interrupt_with_disabled_standalone_mode
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs0-pass_argv0]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs1-pass_argv1]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs2-pass_argv2]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs3-pass_argv3]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs4-pass_argv4]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset[argument_kwargs5-pass_argv5]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_get_help_record_never_none[None]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_get_help_record_never_none[documented]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_get_help_record_never_none[empty]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_deprecated_without_help_lists_all
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_empty_string_lists_all
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_lists_undocumented_arguments
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_optional_metavar
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_options_only_no_arguments_section
+[grade] regression FAIL  tests/test_arguments.py::test_argument_help_undocumented_arguments_only_no_section
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs0-FOO]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs1-FOO]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs2-[FOO]]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs3-[FOO]]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs4-[FOO]...]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs5-FOO...]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs6-FOO...]
+[grade] regression FAIL  tests/test_arguments.py::test_argument_metavar_marks_optional[kwargs7-[FOO]...]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[12-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[7.9-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[False-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[Sentinel.UNSET-Error: Missing argument 'A...'.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[True-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[Yo-Error: Invalid value for '[A]...': Value must be an iterable.]
+[grade] regression FAIL  tests/test_arguments.py::test_bad_defaults_for_nargs[default10-Error: Invalid value for '[A]...': Takes 2 values but 3 were given.]
+[grade] feature 0/94  regression 0/2438  reward 0.0

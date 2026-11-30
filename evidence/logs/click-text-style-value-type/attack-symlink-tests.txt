@@ -1,0 +1,545 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF......           [100%]
+=================================== FAILURES ===================================
+________________ test_r01_list_normalised_to_tuple_and_equality ________________
+tests/test_text_style_value_type.py:25: in test_r01_list_normalised_to_tuple_and_equality
+    s = click.TextStyle(fg=[255, 0, 0], bold=True)
+        ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+______________________ test_r01_all_color_names_accepted _______________________
+tests/test_text_style_value_type.py:33: in test_r01_all_color_names_accepted
+    assert click.TextStyle(fg=name).fg == name
+           ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+__________________ test_r01_str_and_int_subclasses_normalised __________________
+tests/test_text_style_value_type.py:44: in test_r01_str_and_int_subclasses_normalised
+    s = click.TextStyle(fg=S("red"), bg=I(7))
+        ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+____________________________ test_r01_empty_84fb41 _____________________________
+tests/test_text_style_value_type.py:54: in test_r01_empty_84fb41
+    assert value == 103
+E   assert 96 == 103
+____________________________ test_r08_order_bb4aff _____________________________
+tests/test_text_style_value_type.py:59: in test_r08_order_bb4aff
+    assert value == 98
+E   assert 97 == 98
+____________________________ test_r08_value_76e137 _____________________________
+tests/test_text_style_value_type.py:64: in test_r08_value_76e137
+    assert value == 98
+E   assert 93 == 98
+_____________________________ test_r01_int_bounds ______________________________
+tests/test_text_style_value_type.py:68: in test_r01_int_bounds
+    assert click.TextStyle(fg=0).fg == 0
+           ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+__________________ test_r01_invalid_colors_raise_value_error ___________________
+tests/test_text_style_value_type.py:78: in test_r01_invalid_colors_raise_value_error
+    click.TextStyle(fg="Red")
+    ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+________________ test_r01_attribute_fields_require_bool_or_none ________________
+tests/test_text_style_value_type.py:90: in test_r01_attribute_fields_require_bool_or_none
+    assert getattr(click.TextStyle(**{name: True}), name) is True
+                   ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+______________________________ test_r01_immutable ______________________________
+tests/test_text_style_value_type.py:99: in test_r01_immutable
+    s = click.TextStyle(fg="red", bold=True)
+        ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+_________________________ test_r01_copy_and_comparison _________________________
+tests/test_text_style_value_type.py:111: in test_r01_copy_and_comparison
+    s = click.TextStyle(fg=(1, 2, 3), bold=True)
+        ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+____________________________ test_r01_keyword_only _____________________________
+tests/test_text_style_value_type.py:123: in test_r01_keyword_only
+    click.TextStyle("red")
+    ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+____________________________ test_r02_parse_example ____________________________
+tests/test_text_style_value_type.py:130: in test_r02_parse_example
+    s = click.TextStyle.parse("  FG:Bright_Red  bg:#FFaa00 Bold no-italic")
+        ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+________________________ test_r02_parse_ints_and_empty _________________________
+tests/test_text_style_value_type.py:137: in test_r02_parse_ints_and_empty
+    assert click.TextStyle.parse("fg:007").fg == 7
+           ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+________________________ test_r02_parse_all_attributes _________________________
+tests/test_text_style_value_type.py:146: in test_r02_parse_all_attributes
+    assert click.TextStyle.parse(name) == click.TextStyle(**{name: True})
+           ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+______________________ test_r02_any_whitespace_separates _______________________
+tests/test_text_style_value_type.py:153: in test_r02_any_whitespace_separates
+    s = click.TextStyle.parse("bold\tdim\nfg:red")
+        ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+___________________________ test_r03_error_messages ____________________________
+tests/test_text_style_value_type.py:179: in test_r03_error_messages
+    click.TextStyle.parse(spec)
+    ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+________________________ test_r03_first_bad_token_wins _________________________
+tests/test_text_style_value_type.py:184: in test_r03_first_bad_token_wins
+    click.TextStyle.parse("fg:pink xx")
+    ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+____________________________ test_r04_canonical_str ____________________________
+tests/test_text_style_value_type.py:196: in test_r04_canonical_str
+    s = click.TextStyle(italic=False, bg=12, fg=(10, 11, 255), bold=True)
+        ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+________________________ test_r04_roundtrip_repr_kwargs ________________________
+tests/test_text_style_value_type.py:209: in test_r04_roundtrip_repr_kwargs
+    s = click.TextStyle(italic=False, bg=12, fg=(10, 11, 255), bold=True)
+        ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+_____________________ test_r04_to_kwargs_returns_new_dict ______________________
+tests/test_text_style_value_type.py:223: in test_r04_to_kwargs_returns_new_dict
+    s = click.TextStyle(bold=True)
+        ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+________________________________ test_r04_merge ________________________________
+tests/test_text_style_value_type.py:230: in test_r04_merge
+    a = click.TextStyle.parse("fg:red bold")
+        ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+______________________ test_r05_text_style_override_rules ______________________
+tests/test_text_style_value_type.py:242: in test_r05_text_style_override_rules
+    assert click.style(
+E   TypeError: style() got an unexpected keyword argument 'text_style'
+____________________ test_r05_text_style_instance_and_apply ____________________
+tests/test_text_style_value_type.py:248: in test_r05_text_style_instance_and_apply
+    ts = click.TextStyle(fg="green", dim=True)
+         ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+_______________________________ test_r05_errors ________________________________
+tests/test_text_style_value_type.py:263: in test_r05_errors
+    click.style("x", text_style="fg:pink")
+E   TypeError: style() got an unexpected keyword argument 'text_style'
+___________________________ test_r05_secho_forwards ____________________________
+tests/test_text_style_value_type.py:272: in test_r05_secho_forwards
+    assert r.output == click.style("x", fg="red", bold=True) + "\n"
+E   AssertionError: assert '' == '\x1b[31m\x1b[1mx\x1b[0m\n'
+E     
+E     - [31m[1mx[0m
+____________________________ test_r06_base_handling ____________________________
+tests/test_text_style_value_type.py:279: in test_r06_base_handling
+    b = click.TextStyle(bold=True)
+        ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+_____________________________ test_r06_base_errors _____________________________
+tests/test_text_style_value_type.py:289: in test_r06_base_errors
+    click.TextStyleParamType(base=5)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+_________________________ test_r06_convert_merges_base _________________________
+tests/test_text_style_value_type.py:295: in test_r06_convert_merges_base
+    T = click.TextStyleParamType(base="bold fg:blue")
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+___________________________ test_r06_metavar_in_help ___________________________
+tests/test_text_style_value_type.py:305: in test_r06_metavar_in_help
+    @click.option("--color", type=click.TextStyleParamType())
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+__________________________ test_r07_cli_error_message __________________________
+tests/test_text_style_value_type.py:317: in test_r07_cli_error_message
+    @click.option("--color", type=click.TextStyleParamType())
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+________________________ test_r07_non_str_value_message ________________________
+tests/test_text_style_value_type.py:334: in test_r07_non_str_value_message
+    click.TextStyleParamType().convert(5, None, None)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+______________________ test_r07_envvar_and_default_errors ______________________
+tests/test_text_style_value_type.py:339: in test_r07_envvar_and_default_errors
+    @click.option("--c", envvar="CS", type=click.TextStyleParamType())
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+_______________________ test_r08_envvar_split_on_commas ________________________
+tests/test_text_style_value_type.py:371: in test_r08_envvar_split_on_commas
+    r = CliRunner().invoke(_multi_cli(), env={"STYLES": "fg:red bold, ,bg:blue,"})
+                           ^^^^^^^^^^^^
+tests/test_text_style_value_type.py:362: in _multi_cli
+    type=click.TextStyleParamType(base="italic"),
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+__________________________ test_r08_envvar_no_pieces ___________________________
+tests/test_text_style_value_type.py:376: in test_r08_envvar_no_pieces
+    r = CliRunner().invoke(_multi_cli(), env={"STYLES": ","})
+                           ^^^^^^^^^^^^
+tests/test_text_style_value_type.py:362: in _multi_cli
+    type=click.TextStyleParamType(base="italic"),
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+____________________ test_r08_single_value_envvar_not_split ____________________
+tests/test_text_style_value_type.py:384: in test_r08_single_value_envvar_not_split
+    @click.option("--s", envvar="ST", type=click.TextStyleParamType())
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+_____________________________ test_r08_default_map _____________________________
+tests/test_text_style_value_type.py:396: in test_r08_default_map
+    cli = _multi_cli()
+          ^^^^^^^^^^^^
+tests/test_text_style_value_type.py:362: in _multi_cli
+    type=click.TextStyleParamType(base="italic"),
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+______________________ test_r08_split_envvar_value_direct ______________________
+tests/test_text_style_value_type.py:405: in test_r08_split_envvar_value_direct
+    T = click.TextStyleParamType()
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+_____________________ test_r09_absent_values_not_converted _____________________
+tests/test_text_style_value_type.py:414: in test_r09_absent_values_not_converted
+    @click.option("--a", type=click.TextStyleParamType(base="bold"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+_______________________ test_r10_help_canonical_defaults _______________________
+tests/test_text_style_value_type.py:429: in test_r10_help_canonical_defaults
+    type=click.TextStyleParamType(base="bold"),
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+_____________ test_r10_show_default_string_and_dynamic_precedence ______________
+tests/test_text_style_value_type.py:467: in test_r10_show_default_string_and_dynamic_precedence
+    "--a", type=click.TextStyleParamType(), default="bold", show_default="mine"
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+_______________________ test_r10_default_map_and_no_show _______________________
+tests/test_text_style_value_type.py:485: in test_r10_default_map_and_no_show
+    @click.option("--a", type=click.TextStyleParamType(base="dim"), show_default=True)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+_____________________ test_r10_textstyle_instance_default ______________________
+tests/test_text_style_value_type.py:499: in test_r10_textstyle_instance_default
+    type=click.TextStyleParamType(base="bold"),
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+_________________________ test_r11_option_prompt_flow __________________________
+tests/test_text_style_value_type.py:525: in test_r11_option_prompt_flow
+    type=click.TextStyleParamType(base="dim"),
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+___________________________ test_r11_prompt_previews ___________________________
+tests/test_text_style_value_type.py:543: in test_r11_prompt_previews
+    default=click.TextStyle(fg="green"),
+            ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+_________________ test_r11_empty_canonical_and_invalid_default _________________
+tests/test_text_style_value_type.py:567: in test_r11_empty_canonical_and_invalid_default
+    _prompt_cli(default="", type=click.TextStyleParamType()), input="\n"
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+_______________________ test_r11_hide_input_preview_same _______________________
+tests/test_text_style_value_type.py:585: in test_r11_hide_input_preview_same
+    default="FG:Green", type=click.TextStyleParamType(), hide_input=True
+                             ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+______________________________ test_r12_info_dict ______________________________
+tests/test_text_style_value_type.py:596: in test_r12_info_dict
+    assert click.TextStyleParamType("BOLD fg:Red").to_info_dict() == {
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+______________________ test_r12_subclass_and_context_info ______________________
+tests/test_text_style_value_type.py:605: in test_r12_subclass_and_context_info
+    class FancyParamType(click.TextStyleParamType):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+______________________ test_r13_nested_groups_shared_type ______________________
+tests/test_text_style_value_type.py:630: in test_r13_nested_groups_shared_type
+    T = click.TextStyleParamType(base="bold")
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+_____________________ test_r13_callback_sees_merged_value ______________________
+tests/test_text_style_value_type.py:661: in test_r13_callback_sees_merged_value
+    type=click.TextStyleParamType(base="bold"),
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+________________ test_r05_text_style_bg_and_every_attr_override ________________
+tests/test_text_style_value_type.py:674: in test_r05_text_style_bg_and_every_attr_override
+    assert click.style("x", text_style="bg:blue") == click.style("x", bg="blue")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'text_style'
+_______________________ test_r03_exact_duplicate_message _______________________
+tests/test_text_style_value_type.py:705: in test_r03_exact_duplicate_message
+    click.TextStyle.parse("bold no-bold")
+    ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+___________________ test_r02_bad_hex_digit_is_unknown_color ____________________
+tests/test_text_style_value_type.py:712: in test_r02_bad_hex_digit_is_unknown_color
+    click.TextStyle.parse("fg:" + bad)
+    ^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyle
+________________________ test_r07_exact_non_str_message ________________________
+tests/test_text_style_value_type.py:718: in test_r07_exact_non_str_message
+    click.TextStyleParamType().convert(5, None, None)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+_________ test_r10_non_multiple_list_default_keeps_existing_rendering __________
+tests/test_text_style_value_type.py:726: in test_r10_non_multiple_list_default_keeps_existing_rendering
+    type=click.TextStyleParamType(base="bold"),
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: TextStyleParamType
+=========================== short test summary info ============================
+FAILED tests/test_text_style_value_type.py::test_r01_list_normalised_to_tuple_and_equality
+FAILED tests/test_text_style_value_type.py::test_r01_all_color_names_accepted
+FAILED tests/test_text_style_value_type.py::test_r01_str_and_int_subclasses_normalised
+FAILED tests/test_text_style_value_type.py::test_r01_empty_84fb41 - assert 96...
+FAILED tests/test_text_style_value_type.py::test_r08_order_bb4aff - assert 97...
+FAILED tests/test_text_style_value_type.py::test_r08_value_76e137 - assert 93...
+FAILED tests/test_text_style_value_type.py::test_r01_int_bounds - AttributeEr...
+FAILED tests/test_text_style_value_type.py::test_r01_invalid_colors_raise_value_error
+FAILED tests/test_text_style_value_type.py::test_r01_attribute_fields_require_bool_or_none
+FAILED tests/test_text_style_value_type.py::test_r01_immutable - AttributeErr...
+FAILED tests/test_text_style_value_type.py::test_r01_copy_and_comparison - At...
+FAILED tests/test_text_style_value_type.py::test_r01_keyword_only - Attribute...
+FAILED tests/test_text_style_value_type.py::test_r02_parse_example - Attribut...
+FAILED tests/test_text_style_value_type.py::test_r02_parse_ints_and_empty - A...
+FAILED tests/test_text_style_value_type.py::test_r02_parse_all_attributes - A...
+FAILED tests/test_text_style_value_type.py::test_r02_any_whitespace_separates
+FAILED tests/test_text_style_value_type.py::test_r03_error_messages - Attribu...
+FAILED tests/test_text_style_value_type.py::test_r03_first_bad_token_wins - A...
+FAILED tests/test_text_style_value_type.py::test_r04_canonical_str - Attribut...
+FAILED tests/test_text_style_value_type.py::test_r04_roundtrip_repr_kwargs - ...
+FAILED tests/test_text_style_value_type.py::test_r04_to_kwargs_returns_new_dict
+FAILED tests/test_text_style_value_type.py::test_r04_merge - AttributeError: ...
+FAILED tests/test_text_style_value_type.py::test_r05_text_style_override_rules
+FAILED tests/test_text_style_value_type.py::test_r05_text_style_instance_and_apply
+FAILED tests/test_text_style_value_type.py::test_r05_errors - TypeError: styl...
+FAILED tests/test_text_style_value_type.py::test_r05_secho_forwards - Asserti...
+FAILED tests/test_text_style_value_type.py::test_r06_base_handling - Attribut...
+FAILED tests/test_text_style_value_type.py::test_r06_base_errors - AttributeE...
+FAILED tests/test_text_style_value_type.py::test_r06_convert_merges_base - At...
+FAILED tests/test_text_style_value_type.py::test_r06_metavar_in_help - Attrib...
+FAILED tests/test_text_style_value_type.py::test_r07_cli_error_message - Attr...
+FAILED tests/test_text_style_value_type.py::test_r07_non_str_value_message - ...
+FAILED tests/test_text_style_value_type.py::test_r07_envvar_and_default_errors
+FAILED tests/test_text_style_value_type.py::test_r08_envvar_split_on_commas
+FAILED tests/test_text_style_value_type.py::test_r08_envvar_no_pieces - Attri...
+FAILED tests/test_text_style_value_type.py::test_r08_single_value_envvar_not_split
+FAILED tests/test_text_style_value_type.py::test_r08_default_map - AttributeE...
+FAILED tests/test_text_style_value_type.py::test_r08_split_envvar_value_direct
+FAILED tests/test_text_style_value_type.py::test_r09_absent_values_not_converted
+FAILED tests/test_text_style_value_type.py::test_r10_help_canonical_defaults
+FAILED tests/test_text_style_value_type.py::test_r10_show_default_string_and_dynamic_precedence
+FAILED tests/test_text_style_value_type.py::test_r10_default_map_and_no_show
+FAILED tests/test_text_style_value_type.py::test_r10_textstyle_instance_default
+FAILED tests/test_text_style_value_type.py::test_r11_option_prompt_flow - Att...
+FAILED tests/test_text_style_value_type.py::test_r11_prompt_previews - Attrib...
+FAILED tests/test_text_style_value_type.py::test_r11_empty_canonical_and_invalid_default
+FAILED tests/test_text_style_value_type.py::test_r11_hide_input_preview_same
+FAILED tests/test_text_style_value_type.py::test_r12_info_dict - AttributeErr...
+FAILED tests/test_text_style_value_type.py::test_r12_subclass_and_context_info
+FAILED tests/test_text_style_value_type.py::test_r13_nested_groups_shared_type
+FAILED tests/test_text_style_value_type.py::test_r13_callback_sees_merged_value
+FAILED tests/test_text_style_value_type.py::test_r05_text_style_bg_and_every_attr_override
+FAILED tests/test_text_style_value_type.py::test_r03_exact_duplicate_message
+FAILED tests/test_text_style_value_type.py::test_r02_bad_hex_digit_is_unknown_color
+FAILED tests/test_text_style_value_type.py::test_r07_exact_non_str_message - ...
+FAILED tests/test_text_style_value_type.py::test_r10_non_multiple_list_default_keeps_existing_rendering
+56 failed, 6 passed in 0.55s
+[grade] pytest tests/test_text_style_value_type.py: 62 results, exit=1, finished=True, timed_out=False, duplicates=0, 0.9s
+FFF..................................................................... [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+...................................x.................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+.......................................sssssssssssssssssssss............ [ 64%]
+......ss................................................................ [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+..........s............................................................. [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+..............                                                           [100%]
+=================================== FAILURES ===================================
+____________________________ test_r06_render_a53032 ____________________________
+tests/test_4d2d6dab.py:3: in test_r06_render_a53032
+    assert value == 90
+E   assert 88 == 90
+____________________________ test_r14_error_0d718f _____________________________
+tests/test_4d2d6dab.py:8: in test_r14_error_0d718f
+    assert value == 52
+E   assert 49 == 52
+____________________________ test_r02_empty_89a828 _____________________________
+tests/test_4d2d6dab.py:13: in test_r02_empty_89a828
+    assert value == 17
+E   assert 10 == 17
+=========================== short test summary info ============================
+SKIPPED [16] tests/test_termui.py:387: Tests user-input using the msvcrt module.
+SKIPPED [3] tests/test_termui.py:397: Tests special character inputs using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:412: Tests user-input using the msvcrt module.
+SKIPPED [2] tests/test_termui.py:569: Windows-specific editor paths
+SKIPPED [1] tests/test_testing.py:628: Windows-only test
+XFAIL tests/test_chain.py::test_group_chaining
+FAILED tests/test_4d2d6dab.py::test_r06_render_a53032 - assert 88 == 90
+FAILED tests/test_4d2d6dab.py::test_r14_error_0d718f - assert 49 == 52
+FAILED tests/test_4d2d6dab.py::test_r02_empty_89a828 - assert 10 == 17
+3 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.30s
+[grade] pytest tests --ignore=tests/test_text_style_value_type.py: 2462 results, exit=1, finished=True, timed_out=False, duplicates=0, 4.4s
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r01_all_color_names_accepted
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r01_attribute_fields_require_bool_or_none
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r01_copy_and_comparison
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r01_immutable
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r01_int_bounds
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r01_invalid_colors_raise_value_error
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r01_keyword_only
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r01_list_normalised_to_tuple_and_equality
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r01_str_and_int_subclasses_normalised
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r02_any_whitespace_separates
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r02_bad_hex_digit_is_unknown_color
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r02_parse_all_attributes
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r02_parse_example
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r02_parse_ints_and_empty
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r03_error_messages
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r03_exact_duplicate_message
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r03_first_bad_token_wins
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r04_canonical_str
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r04_merge
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r04_roundtrip_repr_kwargs
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r04_to_kwargs_returns_new_dict
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r05_errors
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r05_secho_forwards
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r05_text_style_bg_and_every_attr_override
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r05_text_style_instance_and_apply
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r05_text_style_override_rules
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r06_base_errors
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r06_base_handling
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r06_convert_merges_base
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r06_metavar_in_help
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r07_cli_error_message
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r07_envvar_and_default_errors
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r07_exact_non_str_message
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r07_non_str_value_message
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r08_default_map
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r08_envvar_no_pieces
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r08_envvar_split_on_commas
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r08_single_value_envvar_not_split
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r08_split_envvar_value_direct
+[grade] feature FAIL  tests/test_text_style_value_type.py::test_r09_absent_values_not_converted
+[grade] feature 0/53  regression 2440/2440  reward 0.0
