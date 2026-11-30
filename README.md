@@ -4,7 +4,7 @@
 
 Innodata AI Hackathon, Coding Task Factory. Target repository: [`pallets/click`](https://github.com/pallets/click) 8.5.1 at commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`.
 
-Taskwright reads a repository and produces complete, validated feature-development tasks: requirements, reference implementation, hidden tests, regression list, Docker environment. Different models write the specification, the solution, the tests and a second solution without seeing each other's work. Their disagreements are run in Docker, settled against the written requirement, and recorded. Mutants, plausible wrong solutions and cheating agents then try to break the result.
+Taskwright reads a repository and produces complete, validated feature-development tasks: requirements, reference implementation, hidden tests, regression list, Docker environment. Separate model sessions, using three different models, write the specification, the solution, the tests and a second solution without seeing each other's work. Their disagreements are run in Docker, settled against the written requirement, and recorded. Mutants, plausible wrong solutions and cheating agents then try to break the result.
 
 <!-- results:start -->
 ## Results
@@ -66,6 +66,7 @@ taskwright report      # rebuild evidence/REPORT.md and evidence/dashboard.html
 | [`evidence/dashboard.html`](evidence/dashboard.html) | the same evidence as a page (open it locally) |
 | [`evidence/logs/`](evidence/logs) | verifier logs of every Harbor trial |
 | [`docs/TECHNICAL.md`](docs/TECHNICAL.md) | design decisions, assumptions, models, variation strategy, limits |
+| [`docs/FAILURES_AND_FIXES.md`](docs/FAILURES_AND_FIXES.md) | what went wrong while building this, and every manual intervention |
 | [`taskwright/`](taskwright) | the pipeline; the grader shipped in every task is in `taskwright/grader/` |
 | [`cassettes/`](cassettes) | every model call: prompt, answer, tokens |
 | [`tests/`](tests) | unit tests, and a full factory run with a scripted model |
