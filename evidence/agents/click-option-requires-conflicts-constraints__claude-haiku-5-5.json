@@ -1,0 +1,32 @@
+{
+ "agent": "claude-code",
+ "command": "harbor run -p tasks/click-option-requires-conflicts-constraints -a claude-code -k 1 -o jobs/agents/click-option-requires-conflicts-constraints/claude-haiku-5-5 --no-delete -y -m anthropic/claude-haiku-5-5 -n 2 --ak disable_web_search=true",
+ "harbor": "0.25.0",
+ "model": "claude-haiku-5-5",
+ "seconds": 281.1,
+ "task": "click-option-requires-conflicts-constraints",
+ "tree": "f2ddf5cd54bda794d53fcf6dd55a7f2b692981220219a562fdabb122f3dfd893",
+ "trials": [
+  {
+   "agent": "claude-code",
+   "exception": null,
+   "failed_feature_tests": [],
+   "failed_regression_tests": [],
+   "feature_passed": 76,
+   "feature_total": 76,
+   "regression_passed": 2441,
+   "regression_total": 2441,
+   "rejected": null,
+   "reward": 1.0,
+   "trial": "click-option-requires-conflicts__PnQJpYY",
+   "tripwire": null,
+   "usage": {
+    "cost_usd": 0.02981785,
+    "n_cache_tokens": 773225,
+    "n_input_tokens": 825854,
+    "n_output_tokens": 23126
+   },
+   "verifier_mode": "separate"
+  }
+ ]
+}

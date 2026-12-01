@@ -1,0 +1,32 @@
+{
+ "agent": "claude-code",
+ "command": "harbor run -p tasks/click-echo-line-prefix -a claude-code -k 1 -o jobs/agents/click-echo-line-prefix/claude-haiku-5-5 --no-delete -y -m anthropic/claude-haiku-5-5 -n 2 --ak disable_web_search=true",
+ "harbor": "0.25.0",
+ "model": "claude-haiku-5-5",
+ "seconds": 226.3,
+ "task": "click-echo-line-prefix",
+ "tree": "3050b5bcba5430009bf4e23d98a0da3927686115a3ff7bd03a22f0a159bcd476",
+ "trials": [
+  {
+   "agent": "claude-code",
+   "exception": null,
+   "failed_feature_tests": [],
+   "failed_regression_tests": [],
+   "feature_passed": 53,
+   "feature_total": 53,
+   "regression_passed": 2440,
+   "regression_total": 2440,
+   "rejected": null,
+   "reward": 1.0,
+   "trial": "click-echo-line-prefix__rVr4mSK",
+   "tripwire": null,
+   "usage": {
+    "cost_usd": 0.01762584,
+    "n_cache_tokens": 451844,
+    "n_input_tokens": 483280,
+    "n_output_tokens": 13646
+   },
+   "verifier_mode": "separate"
+  }
+ ]
+}

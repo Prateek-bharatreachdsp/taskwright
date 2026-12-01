@@ -21,6 +21,8 @@ Taskwright reads a repository and produces complete, validated feature-developme
 - Cheating agents run through Harbor: 65 of 65 blocked.
 - Mutants: 484 of 506 killed; 0 survivors without a recorded reason. Plausible wrong solutions: 72 of 74 caught.
 - Distinctness: 0 of 1436 feature tests pass on another task's solution.
+- Real agents (Claude Code through Harbor): claude-haiku-5-5: 5 of 5 solved.
+- Replay without a key: byte-identical packages: true.
 <!-- results:end -->
 
 ## Judge it in one command

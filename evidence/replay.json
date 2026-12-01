@@ -1,0 +1,6 @@
+{
+ "platform": "GitHub Actions, linux/amd64, commit 2bca109, run 46471333180",
+ "identical": true,
+ "minutes": "113 (whole job, including validation and cheating agents)",
+ "drift": "not printed by that version; 0 in a later one-task replay on arm64"
+}

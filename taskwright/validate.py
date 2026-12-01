@@ -127,7 +127,8 @@ def tasks_in(cfg: Config, names: list[str] | None = None, root: Path | None = No
 def compare(cfg: Config, a: Path, b: Path) -> dict:
     ta = {p.name: tree_hash(p) for p in tasks_in(cfg, root=a)}
     tb = {p.name: tree_hash(p) for p in tasks_in(cfg, root=b)}
-    return {"identical": bool(ta) and ta == tb, "committed": ta, "regenerated": tb}
+    same = [n for n in tb if tb[n] == ta.get(n)]
+    return {"identical": bool(tb) and len(same) == len(tb), "same": len(same), "regenerated": tb, "committed": ta}
 
 
 def load_results(path: Path) -> list[dict]:

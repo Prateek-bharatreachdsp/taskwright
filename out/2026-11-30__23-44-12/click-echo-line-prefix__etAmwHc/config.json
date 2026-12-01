@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/click-echo-line-prefix"
+    },
+    "trial_name": "click-echo-line-prefix__etAmwHc",
+    "trials_dir": "out/2026-11-30__23-44-12",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "ce803d1b-3ce3-44dd-bb39-aec8799e138c"
+}

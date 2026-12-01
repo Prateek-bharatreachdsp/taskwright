@@ -98,7 +98,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"accepted  {c.task_id}  f2p={len(c.f2p)} p2p={len(c.p2p)}  {c.spec['title']}")
         if mode == "replay":
             cmp = validate.compare(cfg, cfg.tasks, out)
-            print("byte-identical to the committed packages:", cmp["identical"])
+            drift = sum(len(c.llm.drift) for c in done)
+            print(f"byte-identical to the committed packages: {cmp['same']} of {len(cmp['regenerated'])}"
+                  f"  (committed: {len(cmp['committed'])}, prompts that differed from the recording: {drift})")
             return 0 if cmp["identical"] and len(done) == count else 1
         return 0 if len(done) == count else 1
     if args.cmd == "validate":

@@ -1,0 +1,20 @@
+[
+  {
+    "source": "/logs/artifacts",
+    "destination": "artifacts/logs/artifacts",
+    "type": "directory",
+    "status": "ok",
+    "service": null,
+    "exclude": []
+  },
+  {
+    "source": "/app/src/click",
+    "destination": "artifacts/src/click",
+    "type": "directory",
+    "status": "ok",
+    "service": null,
+    "exclude": [
+      "__pycache__"
+    ]
+  }
+]

@@ -55,11 +55,21 @@ Feature tests (rows) run against each reference solution (columns). Off the diag
 
 ## Real agents
 
-Not run.
+| task | claude-haiku-5-5 |
+| --- | --- |
+| click-collect-option-list-prompt | 1.0 (mean 1.0) |
+| click-echo-line-prefix | 1.0 (mean 1.0) |
+| click-option-requires-conflicts-constraints | 1.0 (mean 1.0) |
+| click-param-type-preset-values | 1.0 (mean 1.0) |
+| click-text-style-value-type | 1.0 (mean 1.0) |
 
 ## Replay
 
-Not recorded yet.
+Replayed without a key on GitHub Actions, linux/amd64, commit 2bca109, run 46471333180: byte-identical packages: **True** in 113 (whole job, including validation and cheating agents) minutes; prompts that differed from the recording: not printed by that version; 0 in a later one-task replay on arm64.
+
+## Independent machine
+
+GitHub Actions (linux/amd64), fresh clone, run 46471333180, `./judge.sh --full`: nop 0.0 and oracle 1.0 on all five tasks, 65 of 65 cheating agents blocked, replay byte-identical.
 
 ## Surviving mutants
 
